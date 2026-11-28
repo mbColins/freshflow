@@ -165,9 +165,9 @@ function LoginForm() {
             />
             Remember this terminal workstation
           </label>
-          <span className="text-[10px] font-semibold text-success">
+          {/* <span className="text-[10px] font-semibold text-success">
             Auto-locks after 30m idle
-          </span>
+          </span> */}
         </div>
 
         <button

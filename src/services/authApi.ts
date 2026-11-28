@@ -1,13 +1,13 @@
 import {
   logout,
   restartVerification,
-  setCredentials,
   setPasswordReset,
+  setPreAuth,
   setVerification,
+  startSession,
 } from '../store/slices/authSlice'
-import type { RootState } from '../store'
 import type { ApiResponse } from '../types/api'
-import { needsNewPassword } from '../types/auth'
+import { needsNewPassword, STEP_SIGNED_IN } from '../types/auth'
 import type {
   ForgotPasswordRequest,
   ForgotPasswordResponse,
@@ -56,14 +56,10 @@ export const authApi = api.injectEndpoints({
       async onQueryStarted({ remember }, { dispatch, queryFulfilled }) {
         try {
           const { data } = await queryFulfilled
-          dispatch(
-            setCredentials({
-              token: data.access_token,
-              refreshToken: data.refresh_token,
-              tokenType: data.token_type,
-              remember,
-            }),
-          )
+          // Only the OTP step uses this token, and only from memory
+          if (data.access_token) {
+            dispatch(setPreAuth({ token: data.access_token, remember }))
+          }
           dispatch(
             setVerification(
               data.verification &&
@@ -75,16 +71,11 @@ export const authApi = api.injectEndpoints({
         }
       },
     }),
-    // POST /auth/logout with { refresh_token }
+    // POST /auth/logout; the refresh cookie identifies the session and the
+    // server expires both cookies
     logout: build.mutation<void, void>({
-      queryFn: async (_arg, { getState }, _extra, baseQuery) => {
-        const { refreshToken } = (getState() as RootState).auth
-        if (!refreshToken) return { data: undefined }
-        const result = await baseQuery({
-          url: '/auth/logout',
-          method: 'POST',
-          body: { refresh_token: refreshToken },
-        })
+      queryFn: async (_arg, _api, _extra, baseQuery) => {
+        const result = await baseQuery({ url: '/auth/logout', method: 'POST' })
         return result.error ? { error: result.error } : { data: undefined }
       },
       async onQueryStarted(_, { dispatch, queryFulfilled }) {
@@ -116,15 +107,9 @@ export const authApi = api.injectEndpoints({
             dispatch(
               setPasswordReset({ uuid: data.uuid, token: data.access_token }),
             )
-          } else if (data.access_token) {
-            // Replace the PRE_AUTH token with the full session
-            dispatch(
-              setCredentials({
-                token: data.access_token,
-                refreshToken: data.refresh_token,
-                tokenType: data.token_type,
-              }),
-            )
+          } else if (data.step?.step === STEP_SIGNED_IN || data.access_token) {
+            // The server set the session cookies; drop the PRE_AUTH token
+            dispatch(startSession())
           }
         } catch {
           // The component reads the error from the mutation result

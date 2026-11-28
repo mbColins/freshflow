@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { dashboardCardsApi, toEvents } from '../services/dashboardCardsApi'
 import type { RawEvent } from '../services/dashboardCardsApi'
-import { PRE_AUTH } from '../store/slices/authSlice'
+import { selectIsAuthenticated } from '../store/slices/authSlice'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 import { readEvents } from '../utils/readEventStream'
 import type { StreamEvent } from '../utils/readEventStream'
@@ -12,18 +12,17 @@ const RETRY_MS = [1_000, 2_000, 5_000, 10_000, 30_000]
 const RECONNECT_MS = 500
 
 // Keeps the dashboard's event card live: opens GET /events/stream with the
-// session token and puts each pushed event at the top of the cached feed.
+// session cookie and puts each pushed event at the top of the cached feed.
 // The stream covers the caller's whole scope, so it is only used when no
 // branch is picked; a narrowed card relies on its polling instead.
-// fetch is used instead of EventSource because the stream needs the
-// Authorization header.
+// fetch is used instead of EventSource to read the status code and control
+// reconnects; the session cookie goes along with credentials: 'include'.
 function useDashboardEventStream(limit: number, enabled: boolean) {
   const dispatch = useAppDispatch()
-  const token = useAppSelector((state) => state.auth.token)
-  const tokenType = useAppSelector((state) => state.auth.tokenType)
+  const authenticated = useAppSelector(selectIsAuthenticated)
 
   useEffect(() => {
-    if (!enabled || !token || tokenType === PRE_AUTH) return
+    if (!enabled || !authenticated) return
     const controller = new AbortController()
     let attempt = 0
     let timer: number | undefined
@@ -59,13 +58,15 @@ function useDashboardEventStream(limit: number, enabled: boolean) {
     async function connect() {
       try {
         const response = await fetch(`${import.meta.env.VITE_API_URL}/events/stream`, {
-          headers: { Authorization: `Bearer ${token}`, Accept: 'text/event-stream' },
+          credentials: 'include',
+          headers: { Accept: 'text/event-stream' },
           signal: controller.signal,
         })
         if (response.status === 401) {
           // Any API call refreshes an expired token (see services/api.ts); the
-          // new token re-runs this effect and reconnects
+          // cookie is renewed, so reconnect shortly after
           dispatch(dashboardCardsApi.endpoints.getDashboardEvents.initiate({ limit }, { forceRefetch: true })).unsubscribe()
+          retry(RETRY_MS[0])
           return
         }
         if (!response.ok || !response.body) throw new Error(`Stream refused: ${response.status}`)
@@ -84,7 +85,7 @@ function useDashboardEventStream(limit: number, enabled: boolean) {
       controller.abort()
       window.clearTimeout(timer)
     }
-  }, [dispatch, token, tokenType, limit, enabled])
+  }, [dispatch, authenticated, limit, enabled])
 }
 
 export default useDashboardEventStream

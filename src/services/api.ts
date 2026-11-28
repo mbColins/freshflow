@@ -5,23 +5,22 @@ import type {
   FetchBaseQueryError,
   FetchBaseQueryMeta,
 } from '@reduxjs/toolkit/query'
-import { logout, PRE_AUTH, setCredentials } from '../store/slices/authSlice'
-import type { ApiResponse } from '../types/api'
-import type { RefreshResponse } from '../types/auth'
+import { logout } from '../store/slices/authSlice'
 
 type StateWithAuth = {
   auth: {
-    token: string | null
-    refreshToken: string | null
-    tokenType: string | null
+    preAuthToken: string | null
   }
 }
 
 const rawBaseQuery = fetchBaseQuery({
   baseUrl: import.meta.env.VITE_API_URL,
+  // The session tokens are HttpOnly cookies the browser attaches itself
+  credentials: 'include',
   prepareHeaders: (headers, { getState }) => {
-    const token = (getState() as StateWithAuth).auth.token
-    // A request may bring its own token (e.g. the set-password call)
+    // Only the short-lived PRE_AUTH token (OTP step, kept in memory) is sent as
+    // a header. A request may bring its own token (e.g. the set-password call)
+    const token = (getState() as StateWithAuth).auth.preAuthToken
     if (token && !headers.has('Authorization')) {
       headers.set('Authorization', `Bearer ${token}`)
     }
@@ -43,29 +42,14 @@ async function refreshSession(
   api: Parameters<BaseQueryFn>[1],
   extraOptions: object,
 ) {
-  const { refreshToken } = (api.getState() as StateWithAuth).auth
-  if (!refreshToken) return false
-  // The token goes in the body, never in the URL, so it stays out of logs
+  // The refresh token is an HttpOnly cookie, so the call has no body. The new
+  // tokens come back as cookies; any copy in the response is ignored
   const result = await rawBaseQuery(
-    {
-      url: '/auth/refresh',
-      method: 'POST',
-      body: { refresh_token: refreshToken },
-    },
+    { url: '/auth/refresh', method: 'POST' },
     api,
     extraOptions,
   )
-  if (!result.data) return false
-  const { content } = result.data as ApiResponse<RefreshResponse>
-  api.dispatch(
-    setCredentials({
-      token: content.access_token,
-      // Keep the current refresh token if the API doesn't rotate it
-      refreshToken: content.refresh_token ?? refreshToken,
-      tokenType: content.token_type,
-    }),
-  )
-  return true
+  return !result.error
 }
 
 // On a 401 from the app's own data, refresh the access token once and retry;
@@ -80,8 +64,8 @@ const baseQuery: BaseQueryFn<
   let result = await rawBaseQuery(args, api, extraOptions)
   if (result.error?.status !== 401 || isAuthFlowRequest(args)) return result
 
-  const { tokenType } = (api.getState() as StateWithAuth).auth
-  if (tokenType !== PRE_AUTH) {
+  const { preAuthToken } = (api.getState() as StateWithAuth).auth
+  if (!preAuthToken) {
     refreshing ??= refreshSession(api, extraOptions).finally(() => {
       refreshing = null
     })

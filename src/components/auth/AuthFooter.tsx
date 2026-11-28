@@ -13,9 +13,9 @@ function AuthFooter({ showAssistance = true }: AuthFooterProps) {
           256-bit SSL Hardware Encryption Active
         </p>
         <p className="flex items-center gap-1.5">
-          <span className="size-2 rounded-full bg-success" />
+          {/* <span className="size-2 rounded-full bg-success" />
           Core Ops:
-          <span className="font-bold text-success">Operational (99.98%)</span>
+          <span className="font-bold text-success">Operational (99.98%)</span> */}
         </p>
       </div>
       {showAssistance && (

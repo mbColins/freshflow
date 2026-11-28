@@ -11,10 +11,12 @@ export type OtpVerification = {
   email: string
 }
 
-// Token fields shared by the login and refresh responses
+// Token fields shared by the login and refresh responses. Past login, the
+// tokens arrive as HttpOnly cookies; the body copies are optional and the app
+// does not store them
 export type AuthTokens = {
-  access_token: string
-  refresh_token: string
+  access_token?: string
+  refresh_token?: string
   // Milliseconds
   expires_in: number
   // PRE_AUTH until the OTP is validated

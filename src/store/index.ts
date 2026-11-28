@@ -1,7 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit'
 import { setupListeners } from '@reduxjs/toolkit/query'
 import { api } from '../services/api'
-import authReducer, { logout, TOKEN_STORAGE_KEY } from './slices/authSlice'
+import authReducer, { logout, SESSION_STORAGE_KEY } from './slices/authSlice'
 
 export const store = configureStore({
   reducer: {
@@ -18,8 +18,8 @@ setupListeners(store.dispatch)
 // Signing out in one tab signs out every other tab of a remembered session
 // (sessionStorage is per tab, so it raises no event)
 window.addEventListener('storage', (event) => {
-  if (event.key === TOKEN_STORAGE_KEY && event.newValue === null) {
-    if (store.getState().auth.token !== null) {
+  if (event.key === SESSION_STORAGE_KEY && event.newValue === null) {
+    if (store.getState().auth.authenticated) {
       store.dispatch(logout())
       store.dispatch(api.util.resetApiState())
     }

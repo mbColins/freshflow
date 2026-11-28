@@ -1,10 +1,15 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
 import type { OtpVerification } from '../../types/auth'
-import { isTokenExpired } from '../../utils/jwt'
 
-export const TOKEN_STORAGE_KEY = 'freshflow.token'
-const REFRESH_TOKEN_STORAGE_KEY = 'freshflow.refreshToken'
+// Not a token: only a hint that this browser has a session. The tokens live in
+// HttpOnly cookies that scripts cannot read, so the app can't tell on its own
+// whether one exists after a reload. The first API call settles it: a 401 that
+// the refresh cookie can't fix signs the user out.
+export const SESSION_STORAGE_KEY = 'freshflow.session'
+
+// Keys an earlier version wrote tokens to; removed on load
+const LEGACY_TOKEN_KEYS = ['freshflow.token', 'freshflow.refreshToken']
 
 // A PRE_AUTH token only allows OTP verification; it is not a signed-in session
 export const PRE_AUTH = 'PRE_AUTH'
@@ -25,10 +30,12 @@ export type PendingVerification = OtpVerification & {
 }
 
 type AuthState = {
-  token: string | null
-  refreshToken: string | null
-  tokenType: string | null
-  // "Remember this workstation": keep the session after the browser closes
+  // A session exists (its tokens are in cookies). Set once the OTP is accepted
+  authenticated: boolean
+  // Short-lived token from /auth/login that only lets the OTP step through.
+  // Memory only: never written to storage, gone on reload
+  preAuthToken: string | null
+  // "Remember this workstation": keep the session hint after the browser closes
   remember: boolean
   verification: PendingVerification | null
 }
@@ -42,35 +49,40 @@ function storages() {
   }
 }
 
-// A remembered session lives in localStorage; otherwise in sessionStorage,
-// which the browser clears when the tab or window closes
-function loadSession() {
-  const store = storages()
-  const local = store?.local.getItem(TOKEN_STORAGE_KEY)
-  const session = store?.session.getItem(TOKEN_STORAGE_KEY)
-  const remember = Boolean(local)
-  const area = remember ? store?.local : store?.session
-  const token = local ?? session ?? null
-  const refreshToken = area?.getItem(REFRESH_TOKEN_STORAGE_KEY) ?? null
-  return { token, refreshToken, remember }
-}
-
-function saveSession(
-  token: string | null,
-  refreshToken: string | null,
-  remember: boolean,
-) {
+// Remove tokens an earlier version stored
+function removeLegacyTokens() {
   const store = storages()
   if (!store) return
   try {
     for (const area of [store.local, store.session]) {
-      area.removeItem(TOKEN_STORAGE_KEY)
-      area.removeItem(REFRESH_TOKEN_STORAGE_KEY)
+      for (const key of LEGACY_TOKEN_KEYS) area.removeItem(key)
     }
-    if (!token) return
+  } catch {
+    // Blocked storage has nothing to clean
+  }
+}
+
+// A remembered hint lives in localStorage; otherwise in sessionStorage, which
+// the browser clears when the tab or window closes
+function loadSession() {
+  removeLegacyTokens()
+  const store = storages()
+  const remember = store?.local.getItem(SESSION_STORAGE_KEY) != null
+  const authenticated =
+    remember || store?.session.getItem(SESSION_STORAGE_KEY) != null
+  return { authenticated, remember }
+}
+
+function saveSession(authenticated: boolean, remember: boolean) {
+  const store = storages()
+  if (!store) return
+  try {
+    for (const area of [store.local, store.session]) {
+      area.removeItem(SESSION_STORAGE_KEY)
+    }
+    if (!authenticated) return
     const area = remember ? store.local : store.session
-    area.setItem(TOKEN_STORAGE_KEY, token)
-    if (refreshToken) area.setItem(REFRESH_TOKEN_STORAGE_KEY, refreshToken)
+    area.setItem(SESSION_STORAGE_KEY, '1')
   } catch {
     // Quota or blocked storage; the session still works until reload
   }
@@ -78,7 +90,7 @@ function saveSession(
 
 const initialState: AuthState = {
   ...loadSession(),
-  tokenType: null,
+  preAuthToken: null,
   verification: null,
 }
 
@@ -86,24 +98,21 @@ const authSlice = createSlice({
   name: 'auth',
   initialState,
   reducers: {
-    setCredentials(
+    // After /auth/login: the password was right and a code is pending
+    setPreAuth(
       state,
-      action: PayloadAction<{
-        token: string
-        refreshToken: string | null
-        tokenType: string | null
-        // Omitted on refresh, which keeps the current choice
-        remember?: boolean
-      }>,
+      action: PayloadAction<{ token: string; remember: boolean }>,
     ) {
-      const { token, refreshToken, tokenType, remember } = action.payload
-      state.token = token
-      state.refreshToken = refreshToken
-      state.tokenType = tokenType
-      if (remember !== undefined) state.remember = remember
-      // Pre-auth tokens are short-lived, so they are kept in memory only
-      if (tokenType === PRE_AUTH) saveSession(null, null, false)
-      else saveSession(token, refreshToken, state.remember)
+      state.preAuthToken = action.payload.token
+      state.remember = action.payload.remember
+      state.authenticated = false
+      saveSession(false, false)
+    },
+    // After OTP validation: the server has set the session cookies
+    startSession(state) {
+      state.authenticated = true
+      state.preAuthToken = null
+      saveSession(true, state.remember)
     },
     setVerification(state, action: PayloadAction<PendingVerification | null>) {
       state.verification = action.payload
@@ -128,30 +137,24 @@ const authSlice = createSlice({
       }
     },
     logout(state) {
-      state.token = null
-      state.refreshToken = null
-      state.tokenType = null
+      state.authenticated = false
+      state.preAuthToken = null
       state.remember = false
       state.verification = null
-      saveSession(null, null, false)
+      saveSession(false, false)
     },
   },
   selectors: {
-    selectToken: (state) => state.token,
-    selectRefreshToken: (state) => state.refreshToken,
+    selectPreAuthToken: (state) => state.preAuthToken,
     selectRemember: (state) => state.remember,
-    // An expired access token still counts while a refresh token can renew it;
-    // the API layer refreshes on the first 401
-    selectIsAuthenticated: (state) =>
-      state.token !== null &&
-      state.tokenType !== PRE_AUTH &&
-      (state.refreshToken !== null || !isTokenExpired(state.token)),
+    selectIsAuthenticated: (state) => state.authenticated,
     selectVerification: (state) => state.verification,
   },
 })
 
 export const {
-  setCredentials,
+  setPreAuth,
+  startSession,
   setVerification,
   setPasswordReset,
   setResetCode,
@@ -159,8 +162,7 @@ export const {
   logout,
 } = authSlice.actions
 export const {
-  selectToken,
-  selectRefreshToken,
+  selectPreAuthToken,
   selectRemember,
   selectIsAuthenticated,
   selectVerification,

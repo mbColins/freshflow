@@ -1,23 +1,33 @@
 import type { CSSProperties } from 'react'
-import { ShieldCheck, TrendingUp, WashingMachine } from 'lucide-react'
-import useCountUp from '../../hooks/useCountUp'
+import { Activity, ReceiptText, ShieldCheck, Store, Truck, WashingMachine } from 'lucide-react'
 import AuthPanel from './AuthPanel'
-
-const BATCH_PROGRESS = 84
 
 const after = (seconds: number) => ({ '--delay': `${seconds}s` }) as CSSProperties
 
-// A figure that counts up to its value. Screen readers get the final value at
-// once, not every step on the way
-function Count({ to, decimals = 0, delay }: { to: number; decimals?: number; delay: number }) {
-  const value = useCountUp(to, { delay })
-  return (
-    <>
-      <span className="sr-only">{to.toFixed(decimals)}</span>
-      <span aria-hidden="true">{value.toFixed(decimals)}</span>
-    </>
-  )
-}
+// Static product highlights. The login page is shown before sign-in, so no API
+// can supply figures for it; these describe capabilities, not live numbers.
+const HIGHLIGHTS = [
+  {
+    icon: ReceiptText,
+    title: 'Counter intake',
+    text: 'Take in orders at the counter and track each one from drop-off to pickup.',
+  },
+  {
+    icon: Store,
+    title: 'Multi-store operations',
+    text: 'Run every branch from one workspace with shared customers and pricing.',
+  },
+  {
+    icon: Truck,
+    title: 'Pickup & delivery',
+    text: 'Plan routes and keep customers updated as their laundry moves.',
+  },
+  {
+    icon: Activity,
+    title: 'Machine tracking',
+    text: 'Follow washer and dryer cycles so nothing sits waiting.',
+  },
+]
 
 function BrandPanel() {
   return (
@@ -42,70 +52,25 @@ function BrandPanel() {
         </figure>
       }
     >
-      <div className="flex items-center justify-between gap-3">
-        <p className="flex items-center gap-2 text-xs font-semibold">
-          <span className="relative flex size-2">
-            <span className="auth-ping absolute inline-flex size-full rounded-full bg-emerald-400" aria-hidden="true" />
-            <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
-          </span>
-          Network Sync Live
-        </p>
-        <span className="rounded-md bg-white/15 px-2 py-1 text-[10px] font-semibold">
-          3 Branches Active
-        </span>
-      </div>
+      <h2 className="text-xs font-semibold">Everything your laundry runs on</h2>
 
-      <dl className="mt-5 grid grid-cols-2 gap-3">
-        <div style={after(0.6)} className="auth-rise rounded-lg bg-white/10 p-4 ring-1 ring-white/10">
-          <dt className="text-[10px] font-semibold tracking-wider text-white/70 uppercase">
-            Machine uptime
-          </dt>
-          <dd className="mt-1 flex items-center gap-2 text-2xl font-bold tabular-nums">
-            <span><Count to={99.4} decimals={1} delay={800} />%</span>
-            <TrendingUp
-              className="size-4 text-emerald-300"
-              aria-hidden="true"
-            />
-          </dd>
-          <dd className="mt-1 text-[11px] text-white/75">
-            <Count to={128} delay={900} /> Washers active
-          </dd>
-        </div>
-        <div style={after(0.75)} className="auth-rise rounded-lg bg-white/10 p-4 ring-1 ring-white/10">
-          <dt className="text-[10px] font-semibold tracking-wider text-white/70 uppercase">
-            Processed mo.
-          </dt>
-          <dd className="mt-1 flex items-baseline gap-1.5 text-2xl font-bold tabular-nums">
-            <span><Count to={12.4} decimals={1} delay={950} />k</span>
-            <span className="text-[11px] font-medium text-white/75">
-              orders
+      <ul className="mt-4 grid gap-3">
+        {HIGHLIGHTS.map(({ icon: Icon, title, text }, index) => (
+          <li
+            key={title}
+            style={after(0.6 + index * 0.12)}
+            className="auth-rise flex items-start gap-3 rounded-lg bg-white/10 p-3 ring-1 ring-white/10"
+          >
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-white/15">
+              <Icon className="size-4" aria-hidden="true" />
             </span>
-          </dd>
-          <dd className="mt-1 text-[11px] text-white/75">
-            +<Count to={18} delay={1050} />% vs last month
-          </dd>
-        </div>
-      </dl>
-
-      <div style={after(0.9)} className="auth-rise mt-5">
-        <div className="flex items-center justify-between text-[11px] font-semibold">
-          <span id="batch-progress-label">Downtown Route Batch #08</span>
-          <span className="text-white/80 tabular-nums"><Count to={BATCH_PROGRESS} delay={1100} />% Finished</span>
-        </div>
-        <div
-          className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/20"
-          role="progressbar"
-          aria-labelledby="batch-progress-label"
-          aria-valuenow={BATCH_PROGRESS}
-          aria-valuemin={0}
-          aria-valuemax={100}
-        >
-          <div
-            className="auth-fill h-full rounded-full bg-white"
-            style={{ width: `${BATCH_PROGRESS}%`, ...after(1.1) }}
-          />
-        </div>
-      </div>
+            <div>
+              <p className="text-xs font-semibold">{title}</p>
+              <p className="mt-0.5 text-[11px] leading-snug text-white/75">{text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </AuthPanel>
   )
 }

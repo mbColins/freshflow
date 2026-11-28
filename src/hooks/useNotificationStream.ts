@@ -3,7 +3,7 @@ import { inAppNotificationApi, toInAppNotification } from '../services/inAppNoti
 import type { RawInAppNotification } from '../services/inAppNotificationApi'
 import { readEvents } from '../utils/readEventStream'
 import type { StreamEvent } from '../utils/readEventStream'
-import { PRE_AUTH } from '../store/slices/authSlice'
+import { selectIsAuthenticated } from '../store/slices/authSlice'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 
 // Waits between reconnects after an error, doubling up to the last one
@@ -11,17 +11,16 @@ const RETRY_MS = [1_000, 2_000, 5_000, 10_000, 30_000]
 // The server closes the stream after 30 minutes; reconnect at once then
 const RECONNECT_MS = 500
 
-// Keeps the bell live: opens GET /notifications/stream with the session token
+// Keeps the bell live: opens GET /notifications/stream with the session cookie
 // and folds each pushed notification into the cached list and unread count.
-// fetch is used instead of EventSource because the stream needs the
-// Authorization header. Mount once (the top bar's bell does).
+// fetch is used instead of EventSource to read the status code and control
+// reconnects; the session cookie goes along with credentials: 'include'. Mount once (the top bar's bell does).
 function useNotificationStream() {
   const dispatch = useAppDispatch()
-  const token = useAppSelector((state) => state.auth.token)
-  const tokenType = useAppSelector((state) => state.auth.tokenType)
+  const authenticated = useAppSelector(selectIsAuthenticated)
 
   useEffect(() => {
-    if (!token || tokenType === PRE_AUTH) return
+    if (!authenticated) return
     const controller = new AbortController()
     let attempt = 0
     let timer: number | undefined
@@ -65,13 +64,15 @@ function useNotificationStream() {
     async function connect() {
       try {
         const response = await fetch(`${import.meta.env.VITE_API_URL}/notifications/stream`, {
-          headers: { Authorization: `Bearer ${token}`, Accept: 'text/event-stream' },
+          credentials: 'include',
+          headers: { Accept: 'text/event-stream' },
           signal: controller.signal,
         })
         if (response.status === 401) {
           // Any API call refreshes an expired token (see services/api.ts); the
-          // new token re-runs this effect and reconnects
+          // cookie is renewed, so reconnect shortly after
           dispatch(inAppNotificationApi.endpoints.getUnreadCount.initiate(undefined, { forceRefetch: true })).unsubscribe()
+          retry(RETRY_MS[0])
           return
         }
         if (!response.ok || !response.body) throw new Error(`Stream refused: ${response.status}`)
@@ -91,7 +92,7 @@ function useNotificationStream() {
       controller.abort()
       window.clearTimeout(timer)
     }
-  }, [dispatch, token, tokenType])
+  }, [dispatch, authenticated])
 }
 
 export default useNotificationStream
