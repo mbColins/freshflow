@@ -26,6 +26,7 @@ import type { ServiceSortKey } from '../../utils/services'
 import { iconButton, secondaryButton } from '../orders/styles'
 import Menu, { MenuItem } from '../ui/Menu'
 import { ServiceIcon, ServiceStatusBadge } from './ServiceBits'
+import { tr } from '../../utils/settings'
 
 export type ServiceSort = { key: ServiceSortKey; direction: 'asc' | 'desc' }
 
@@ -116,7 +117,7 @@ function RowMenu({
         <>
           <Link to={`/services/${service.id}`} className={menuLinkClass}>
             <Eye className="size-4 text-muted" aria-hidden="true" />
-            View Service
+            {tr('View Service')}
           </Link>
           {permissions.edit && (
             <>
@@ -187,16 +188,16 @@ export function ServiceCards({
           <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-xs">
             {permissions.pricing && (
               <div>
-                <dt className="text-[10px] text-muted">Price</dt>
+                <dt className="text-[10px] text-muted">{tr('Price')}</dt>
                 <dd className="font-semibold text-ink">{formatPrice(service)}</dd>
               </div>
             )}
             <div>
-              <dt className="text-[10px] text-muted">Processing</dt>
+              <dt className="text-[10px] text-muted">{tr('Processing')}</dt>
               <dd className="font-semibold text-ink">{service.standardHours} hours</dd>
             </div>
             <div>
-              <dt className="text-[10px] text-muted">Express</dt>
+              <dt className="text-[10px] text-muted">{tr('Express')}</dt>
               <dd>
                 <ExpressLabel service={service} />
               </dd>
@@ -210,7 +211,7 @@ export function ServiceCards({
               </div>
             ) : (
               <div>
-                <dt className="text-[10px] text-muted">Branches</dt>
+                <dt className="text-[10px] text-muted">{tr('Branches')}</dt>
                 <dd className="font-semibold text-ink">
                   {getBranchCount(service)} / {branchTotal}
                 </dd>
@@ -220,7 +221,7 @@ export function ServiceCards({
           <div className="mt-3 flex items-center gap-2 border-t border-line pt-3">
             <Link to={`/services/${service.id}`} className={`${secondaryButton} h-8 flex-1`}>
               <Eye className="size-3.5 text-muted" aria-hidden="true" />
-              View
+              {tr('View')}
             </Link>
             {permissions.edit && (
               <button
@@ -229,7 +230,7 @@ export function ServiceCards({
                 className={`${secondaryButton} h-8 flex-1`}
               >
                 <Pencil className="size-3.5 text-muted" aria-hidden="true" />
-                Edit
+                {tr('Edit')}
               </button>
             )}
             <RowMenu
@@ -269,7 +270,7 @@ function ServicesTable({
               <th scope="col" className={`${headClass} w-8`}>
                 <input
                   type="checkbox"
-                  aria-label="Select all services on this page"
+                  aria-label={tr('Select all services on this page')}
                   checked={allSelected}
                   onChange={(event) => onToggleAll(event.target.checked)}
                   className="size-4 accent-brand"
@@ -281,17 +282,17 @@ function ServicesTable({
                 <SortHeader label="Pricing" sortKey="price" sort={sort} onSort={onSort} />
               )}
               <SortHeader label="Processing time" sortKey="hours" sort={sort} onSort={onSort} />
-              <th scope="col" className={headClass}>Express</th>
+              <th scope="col" className={headClass}>{tr('Express')}</th>
               {permissions.financials && (
                 <>
                   <SortHeader label="Orders" sortKey="orders" sort={sort} onSort={onSort} align="right" />
                   <SortHeader label="Revenue" sortKey="revenue" sort={sort} onSort={onSort} align="right" />
                 </>
               )}
-              <th scope="col" className={headClass}>Branches</th>
-              <th scope="col" className={headClass}>Status</th>
+              <th scope="col" className={headClass}>{tr('Branches')}</th>
+              <th scope="col" className={headClass}>{tr('Status')}</th>
               <th scope="col" className={`${headClass} right-0 z-20`}>
-                <span className="sr-only">Actions</span>
+                <span className="sr-only">{tr('Actions')}</span>
               </th>
             </tr>
           </thead>
@@ -413,7 +414,7 @@ export function ServiceBulkBar({
   return (
     <div
       role="region"
-      aria-label="Bulk actions"
+      aria-label={tr('Bulk actions')}
       className="flex flex-wrap items-center gap-2 rounded-xl bg-ink px-3 py-2.5 text-white"
     >
       <p className="mr-2 text-xs font-bold">
@@ -423,11 +424,11 @@ export function ServiceBulkBar({
         <>
           <button type="button" onClick={onActivate} className={bulkActionClass}>
             <CirclePlay className="size-3.5" aria-hidden="true" />
-            Activate
+            {tr('Activate')}
           </button>
           <button type="button" onClick={onDeactivate} className={bulkActionClass}>
             <CirclePause className="size-3.5" aria-hidden="true" />
-            Deactivate
+            {tr('Deactivate')}
           </button>
           <Menu
             align="left"
@@ -457,12 +458,12 @@ export function ServiceBulkBar({
       )}
       <button type="button" onClick={onExport} className={bulkActionClass}>
         <Download className="size-3.5" aria-hidden="true" />
-        Export
+        {tr('Export')}
       </button>
       <button
         type="button"
         onClick={onClear}
-        aria-label="Clear selection"
+        aria-label={tr('Clear selection')}
         className={`${bulkActionClass} ml-auto w-8 justify-center px-0`}
       >
         <X className="size-4" aria-hidden="true" />

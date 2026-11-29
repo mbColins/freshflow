@@ -36,6 +36,7 @@ import {
 } from '../utils/branches'
 import type { BranchSortKey } from '../utils/branches'
 import { downloadFile } from '../utils/orders'
+import { tr } from '../utils/settings'
 
 const TOAST_MS = 4000
 const NO_BRANCHES: Branch[] = []
@@ -176,7 +177,7 @@ function BranchesPage() {
       <div className="space-y-3">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h1 className="text-xl font-bold text-ink">Branches</h1>
+            <h1 className="text-xl font-bold text-ink">{tr('Branches')}</h1>
             <p className="text-xs text-muted">
               Manage your laundry locations, operations, and performance.
             </p>
@@ -184,17 +185,17 @@ function BranchesPage() {
           <div className="flex flex-wrap items-center gap-2">
             <button type="button" onClick={() => setComparing(true)} className={secondaryButton}>
               <GitCompareArrows className="size-4 text-muted" aria-hidden="true" />
-              Compare Branches
+              {tr('Compare Branches')}
             </button>
             <button type="button" onClick={handleExport} className={secondaryButton}>
               <Download className="size-4 text-muted" aria-hidden="true" />
-              Export
+              {tr('Export')}
             </button>
             {permissions.manage && (
               <>
                 <button type="button" onClick={() => fileRef.current?.click()} className={secondaryButton}>
                   <Upload className="size-4 text-muted" aria-hidden="true" />
-                  Import
+                  {tr('Import')}
                 </button>
                 <input ref={fileRef} type="file" accept=".csv,text/csv" onChange={handleImport} className="hidden" />
                 <Menu
@@ -219,7 +220,7 @@ function BranchesPage() {
                   className={`${primaryButton} max-md:hidden`}
                 >
                   <Plus className="size-4" aria-hidden="true" />
-                  Add Branch
+                  {tr('Add Branch')}
                 </button>
               </>
             )}
@@ -262,7 +263,7 @@ function BranchesPage() {
               ({filtered.length} of {branches.length})
             </span>
           </h2>
-          <div role="group" aria-label="Branch view" className="inline-flex gap-0.5 rounded-md bg-field p-0.5">
+          <div role="group" aria-label={tr('Branch view')} className="inline-flex gap-0.5 rounded-md bg-field p-0.5">
             {(
               [
                 ['grid', 'Grid', LayoutGrid],
@@ -303,7 +304,7 @@ function BranchesPage() {
         </div>
       ) : isError && branches.length === 0 ? (
         <div role="alert" className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
-          <h2 className="text-sm font-bold text-ink">Couldn’t load the branches</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('Couldn’t load the branches')}</h2>
           <p className="max-w-md text-xs text-muted">
             {serverMessage(loadError) ??
               (errorMessage(loadError, 'The server refused the request.') ?? NETWORK_ERROR_MESSAGE)}
@@ -315,21 +316,21 @@ function BranchesPage() {
         </div>
       ) : branches.length === 0 ? (
         <div className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
-          <h2 className="text-sm font-bold text-ink">No branches yet</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('No branches yet')}</h2>
           <p className="text-xs text-muted">Branches you add or import appear here.</p>
           {permissions.manage && (
             <button type="button" onClick={() => setWizard({ mode: 'create' })} className={`${secondaryButton} mt-2`}>
               <Plus className="size-3.5" aria-hidden="true" />
-              Add Branch
+              {tr('Add Branch')}
             </button>
           )}
         </div>
       ) : filtered.length === 0 ? (
         <div className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
-          <h2 className="text-sm font-bold text-ink">No branches match these filters</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('No branches match these filters')}</h2>
           <p className="text-xs text-muted">Try a different search, status, city or performance level.</p>
           <button type="button" onClick={() => setFilters(EMPTY_BRANCH_FILTERS)} className={`${secondaryButton} mt-2`}>
-            Reset Filters
+            {tr('Reset Filters')}
           </button>
         </div>
       ) : view === 'grid' ? (
@@ -345,7 +346,7 @@ function BranchesPage() {
           className={`${primaryButton} fixed right-4 bottom-4 z-20 h-12 rounded-full px-5 shadow-lg md:hidden`}
         >
           <Plus className="size-4" aria-hidden="true" />
-          Add Branch
+          {tr('Add Branch')}
         </button>
       )}
 

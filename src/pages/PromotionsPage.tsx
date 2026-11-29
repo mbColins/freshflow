@@ -59,6 +59,7 @@ import {
   toDraft,
 } from '../utils/promotions'
 import type { PromotionSortKey } from '../utils/promotions'
+import { tr } from '../utils/settings'
 
 const TOAST_MS = 4000
 const IMPORT_TEMPLATE =
@@ -280,7 +281,7 @@ function PromotionsPage() {
       <div className="space-y-3">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h1 className="text-xl font-bold text-ink">Promotions</h1>
+            <h1 className="text-xl font-bold text-ink">{tr('Promotions')}</h1>
             <p className="text-xs text-muted">
               Create campaigns, reward customers, and drive more laundry orders.
             </p>
@@ -288,7 +289,7 @@ function PromotionsPage() {
           <div className="flex flex-wrap items-center gap-2">
             <button type="button" onClick={() => showView('calendar')} className={secondaryButton}>
               <CalendarDays className="size-4 text-muted" aria-hidden="true" />
-              Campaign Calendar
+              {tr('Campaign Calendar')}
             </button>
             <button
               type="button"
@@ -296,17 +297,17 @@ function PromotionsPage() {
               className={secondaryButton}
             >
               <BarChart3 className="size-4 text-muted" aria-hidden="true" />
-              Analytics
+              {tr('Analytics')}
             </button>
             <button type="button" onClick={handleExport} className={secondaryButton}>
               <Download className="size-4 text-muted" aria-hidden="true" />
-              Export
+              {tr('Export')}
             </button>
             {permissions.manage && (
               <>
                 <button type="button" onClick={() => fileRef.current?.click()} className={secondaryButton}>
                   <Upload className="size-4 text-muted" aria-hidden="true" />
-                  Import
+                  {tr('Import')}
                 </button>
                 <input ref={fileRef} type="file" accept=".csv,text/csv" onChange={handleImport} className="hidden" />
                 <Menu
@@ -337,7 +338,7 @@ function PromotionsPage() {
                 </Menu>
                 <button type="button" onClick={openCreate} className={`${primaryButton} max-md:hidden`}>
                   <Plus className="size-4" aria-hidden="true" />
-                  Create Promotion
+                  {tr('Create Promotion')}
                 </button>
               </>
             )}
@@ -362,7 +363,7 @@ function PromotionsPage() {
       )}
       {isError && promotions.length === 0 && (
         <div role="alert" className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-10 text-center ring-1 ring-line">
-          <h2 className="text-sm font-bold text-ink">Couldn’t load the promotions</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('Couldn’t load the promotions')}</h2>
           <p className="max-w-md text-xs text-muted">
             {saveFailureMessage(error, 'The server refused the request.')} Only the owner and managers can see promotions.
           </p>
@@ -403,7 +404,7 @@ function PromotionsPage() {
               ({filtered.length} of {promotions.length})
             </span>
           </h2>
-          <div role="group" aria-label="Promotion view" className="inline-flex gap-0.5 rounded-md bg-field p-0.5">
+          <div role="group" aria-label={tr('Promotion view')} className="inline-flex gap-0.5 rounded-md bg-field p-0.5">
             {VIEWS.map(([value, label, Icon]) => (
               <button
                 key={value}
@@ -432,10 +433,10 @@ function PromotionsPage() {
 
       {filtered.length === 0 ? (
         <div className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
-          <h2 className="text-sm font-bold text-ink">No promotions match these filters</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('No promotions match these filters')}</h2>
           <p className="text-xs text-muted">Try a different search, status, type or date range.</p>
           <button type="button" onClick={() => setFilters(EMPTY_PROMOTION_FILTERS)} className={`${secondaryButton} mt-2`}>
-            Reset Filters
+            {tr('Reset Filters')}
           </button>
         </div>
       ) : view === 'grid' ? (
@@ -460,7 +461,7 @@ function PromotionsPage() {
           className={`${primaryButton} fixed right-4 bottom-4 z-20 h-12 rounded-full px-5 shadow-lg md:hidden`}
         >
           <Plus className="size-4" aria-hidden="true" />
-          Create Promotion
+          {tr('Create Promotion')}
         </button>
       )}
 

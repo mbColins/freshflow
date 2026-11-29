@@ -25,6 +25,7 @@ import Modal from '../ui/Modal'
 import { CapacityMeter, WorkflowChain } from './ServiceBits'
 import { PanelEmpty } from '../ui/Panel'
 import { DetailGrid } from '../ui/Details'
+import { tr } from '../../utils/settings'
 
 export type ServiceTabProps = {
   service: LaundryService
@@ -69,7 +70,7 @@ function EditButton({
       className={`${secondaryButton} h-8`}
     >
       <Pencil className="size-3.5 text-muted" aria-hidden="true" />
-      Edit
+      {tr('Edit')}
     </button>
   )
 }
@@ -81,7 +82,7 @@ export function OverviewTab(props: ServiceTabProps) {
   return (
     <div className="grid gap-4 lg:grid-cols-3">
       <div className="min-w-0 space-y-4 lg:col-span-2">
-        <Panel title="Service information" action={<EditButton step={0} {...props} />}>
+        <Panel title={tr('Service information')} action={<EditButton step={0} {...props} />}>
           <p className="text-xs leading-relaxed text-muted">{service.description}</p>
           <div className="mt-3">
             <DetailGrid
@@ -108,20 +109,20 @@ export function OverviewTab(props: ServiceTabProps) {
           )}
         </Panel>
 
-        <Panel title="Processing workflow" action={<EditButton step={2} {...props} />}>
+        <Panel title={tr('Processing workflow')} action={<EditButton step={2} {...props} />}>
           <WorkflowChain stages={service.workflow} />
         </Panel>
       </div>
 
       <div className="min-w-0 space-y-4">
         {service.dailyCapacity && (
-          <Panel title="Service capacity">
+          <Panel title={tr('Service capacity')}>
             <CapacityMeter service={service} />
           </Panel>
         )}
 
         <Panel
-          title="Promotions"
+          title={tr('Promotions')}
           action={
             permissions.edit && (
               <button
@@ -130,7 +131,7 @@ export function OverviewTab(props: ServiceTabProps) {
                 className={`${secondaryButton} h-8`}
               >
                 <Plus className="size-3.5 text-muted" aria-hidden="true" />
-                Create Promotion
+                {tr('Create Promotion')}
               </button>
             )
           }
@@ -163,7 +164,7 @@ export function PricingTab(props: ServiceTabProps) {
 
   return (
     <div className="grid gap-4 lg:grid-cols-2">
-      <Panel title="Pricing configuration" action={<EditButton step={1} {...props} />}>
+      <Panel title={tr('Pricing configuration')} action={<EditButton step={1} {...props} />}>
         <p className="text-xl font-bold text-ink">{formatPrice(service)}</p>
         <div className="mt-3">
           <DetailGrid
@@ -181,10 +182,10 @@ export function PricingTab(props: ServiceTabProps) {
               <caption className="sr-only">Item pricing table</caption>
               <thead>
                 <tr className="bg-field text-[9px] font-bold tracking-wider text-muted uppercase">
-                  <th scope="col" className="px-3 py-2">Item</th>
-                  <th scope="col" className="px-3 py-2">Unit</th>
-                  <th scope="col" className="px-3 py-2 text-right">Price</th>
-                  <th scope="col" className="px-3 py-2 text-right">Express price</th>
+                  <th scope="col" className="px-3 py-2">{tr('Item')}</th>
+                  <th scope="col" className="px-3 py-2">{tr('Unit')}</th>
+                  <th scope="col" className="px-3 py-2 text-right">{tr('Price')}</th>
+                  <th scope="col" className="px-3 py-2 text-right">{tr('Express price')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -204,7 +205,7 @@ export function PricingTab(props: ServiceTabProps) {
         )}
       </Panel>
 
-      <Panel title="Express service" action={<EditButton step={5} {...props} />}>
+      <Panel title={tr('Express service')} action={<EditButton step={5} {...props} />}>
         {service.express.enabled ? (
           <>
             <p className="flex items-center gap-2 text-sm font-bold text-ink">
@@ -236,7 +237,7 @@ export function PricingTab(props: ServiceTabProps) {
 export function WorkflowTab(props: ServiceTabProps) {
   const { service } = props
   return (
-    <Panel title="Processing workflow" action={<EditButton step={2} {...props} />}>
+    <Panel title={tr('Processing workflow')} action={<EditButton step={2} {...props} />}>
       <ol className="space-y-2">
         {service.workflow.map((stage, index) => (
           <li key={stage} className="flex items-center gap-3 rounded-lg bg-field px-3 py-2.5">
@@ -261,7 +262,7 @@ export function AddOnsTab(props: ServiceTabProps) {
   const addOns = ADD_ONS.filter(({ id }) => service.addOnIds.includes(id))
   return (
     <div className="grid gap-4 lg:grid-cols-2">
-      <Panel title="Add-ons" action={<EditButton step={5} {...props} />}>
+      <Panel title={tr('Add-ons')} action={<EditButton step={5} {...props} />}>
         {addOns.length === 0 ? (
           <PanelEmpty>No add-ons configured for this service.</PanelEmpty>
         ) : (
@@ -282,7 +283,7 @@ export function AddOnsTab(props: ServiceTabProps) {
           </ul>
         )}
       </Panel>
-      <Panel title="Options at order creation" action={<EditButton step={5} {...props} />}>
+      <Panel title={tr('Options at order creation')} action={<EditButton step={5} {...props} />}>
         {service.options.length === 0 ? (
           <PanelEmpty>No selectable options.</PanelEmpty>
         ) : (
@@ -306,7 +307,7 @@ export function MachinesTab(props: ServiceTabProps) {
   const { service } = props
   const machines = MACHINE_TYPES.filter(({ name }) => service.machines.includes(name))
   return (
-    <Panel title="Machines & staff" action={<EditButton step={3} {...props} />}>
+    <Panel title={tr('Machines & staff')} action={<EditButton step={3} {...props} />}>
       {machines.length === 0 ? (
         <PanelEmpty>This service does not need any machine.</PanelEmpty>
       ) : (
@@ -333,7 +334,7 @@ export function InventoryTab(props: ServiceTabProps) {
   const { service } = props
   const unit = PRICING_MODELS.find(({ id }) => id === service.pricingModel)!.unit
   return (
-    <Panel title="Inventory consumption" action={<EditButton step={3} {...props} />}>
+    <Panel title={tr('Inventory consumption')} action={<EditButton step={3} {...props} />}>
       {service.consumption.length === 0 ? (
         <PanelEmpty>No materials configured for this service.</PanelEmpty>
       ) : (
@@ -375,7 +376,7 @@ export function BranchesTab({ service, permissions, onChange }: ServiceTabProps)
   }
 
   return (
-    <Panel title="Branch availability & pricing">
+    <Panel title={tr('Branch availability & pricing')}>
       <ul className="space-y-2">
         {service.branches.map((setting) => (
           <li
@@ -419,7 +420,7 @@ export function BranchesTab({ service, permissions, onChange }: ServiceTabProps)
                     min="0"
                     inputMode="numeric"
                     aria-label={`Price override for ${setting.branch} in XAF`}
-                    placeholder="Override price"
+                    placeholder={tr('Override price')}
                     defaultValue={setting.priceOverride ?? ''}
                     onBlur={(event) => {
                       const next = event.target.value ? Number(event.target.value) : null
@@ -467,7 +468,7 @@ export function PerformanceTab({ service, now, permissions }: ServiceTabProps) {
   return (
     <div className="grid gap-4 lg:grid-cols-3">
       <div className="min-w-0 space-y-4 lg:col-span-2">
-        <Panel title="Orders & revenue over time">
+        <Panel title={tr('Orders & revenue over time')}>
           <CustomerActivityChart
             monthlyOrders={service.monthlyOrders}
             monthlySpend={service.monthlyRevenue}
@@ -477,7 +478,7 @@ export function PerformanceTab({ service, now, permissions }: ServiceTabProps) {
             moneyVerb="revenue"
           />
         </Panel>
-        <Panel title="Branch performance">
+        <Panel title={tr('Branch performance')}>
           <ul className="space-y-3">
             {offered.map(({ branch }, index) => {
               const share = weights[index] / weightTotal
@@ -506,7 +507,7 @@ export function PerformanceTab({ service, now, permissions }: ServiceTabProps) {
       </div>
 
       <div className="min-w-0 space-y-4">
-        <Panel title="Service performance">
+        <Panel title={tr('Service performance')}>
           <DetailGrid
             rows={[
               ['Orders', stats.orders],
@@ -518,7 +519,7 @@ export function PerformanceTab({ service, now, permissions }: ServiceTabProps) {
             ]}
           />
         </Panel>
-        <Panel title="Quality metrics">
+        <Panel title={tr('Quality metrics')}>
           <DetailGrid
             rows={[
               ['Quality pass rate', `${stats.qualityPass}%`],
@@ -535,7 +536,7 @@ export function PerformanceTab({ service, now, permissions }: ServiceTabProps) {
 
 export function HistoryTab({ service }: ServiceTabProps) {
   return (
-    <Panel title="Audit history">
+    <Panel title={tr('Audit history')}>
       {service.audit.length === 0 ? (
         <PanelEmpty>No changes recorded yet.</PanelEmpty>
       ) : (
@@ -580,23 +581,23 @@ export function PromotionDialog({
   }
 
   return (
-    <Modal open onClose={onClose} title="Create Promotion" subtitle={serviceName}>
+    <Modal open onClose={onClose} title={tr('Create Promotion')} subtitle={serviceName}>
       <form onSubmit={handleSubmit(onSubmit)} className="grid gap-3 sm:grid-cols-2">
         <div className="sm:col-span-2">
           <label htmlFor="promotion-name" className={labelClass}>
-            Promotion name
+            {tr('Promotion name')}
           </label>
           <input
             id="promotion-name"
             autoFocus
-            placeholder="e.g. Weekend Discount"
+            placeholder={tr('e.g. Weekend Discount')}
             {...register('name')}
             className={fieldClass}
           />
         </div>
         <div>
           <label htmlFor="promotion-type" className={labelClass}>
-            Type
+            {tr('Type')}
           </label>
           <select
             id="promotion-type"
@@ -610,18 +611,18 @@ export function PromotionDialog({
         </div>
         <div>
           <label htmlFor="promotion-value" className={labelClass}>
-            Value
+            {tr('Value')}
           </label>
           <input
             id="promotion-value"
-            placeholder="e.g. 10% or XAF 500"
+            placeholder={tr('e.g. 10% or XAF 500')}
             {...register('value')}
             className={fieldClass}
           />
         </div>
         <div>
           <label htmlFor="promotion-from" className={labelClass}>
-            Starts
+            {tr('Starts')}
           </label>
           <input
             id="promotion-from"
@@ -632,7 +633,7 @@ export function PromotionDialog({
         </div>
         <div>
           <label htmlFor="promotion-to" className={labelClass}>
-            Ends
+            {tr('Ends')}
           </label>
           <input
             id="promotion-to"
@@ -646,7 +647,7 @@ export function PromotionDialog({
           disabled={!valid}
           className={`${primaryButton} sm:col-span-2`}
         >
-          Create Promotion
+          {tr('Create Promotion')}
         </button>
       </form>
     </Modal>

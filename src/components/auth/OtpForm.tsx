@@ -26,6 +26,7 @@ import { errorMessage, NETWORK_ERROR_MESSAGE } from '../../utils/apiErrors'
 import FormAlert from '../ui/FormAlert'
 import AuthFooter from './AuthFooter'
 import AuthHeader from './AuthHeader'
+import { tr } from '../../utils/settings'
 
 const OTP_LENGTH = 6
 const EMPTY_DIGITS = Array<string>(OTP_LENGTH).fill('')
@@ -144,8 +145,8 @@ function OtpForm() {
   return (
     <>
       <AuthHeader
-        title="Verify your identity"
-        subtitle="Two-factor authentication for this terminal session"
+        title={tr('Verify your identity')}
+        subtitle={tr('Two-factor authentication for this terminal session')}
       />
 
       <form
@@ -218,7 +219,7 @@ function OtpForm() {
             return (
               <fieldset>
                 <legend className="text-xs font-semibold text-ink">
-                  Enter 6-Digit Verification Code
+                  {tr('Enter 6-Digit Verification Code')}
                 </legend>
                 <div className="mt-2 grid grid-cols-6 gap-2 sm:gap-3">
                   {field.value.map((digit, index) => (
@@ -283,7 +284,7 @@ function OtpForm() {
               className={`inline-flex items-center gap-1.5 disabled:opacity-50 ${linkClass}`}
             >
               <Phone className="size-3.5" aria-hidden="true" />
-              Voice Call
+              {tr('Voice Call')}
             </button>
           </div>
         </div>

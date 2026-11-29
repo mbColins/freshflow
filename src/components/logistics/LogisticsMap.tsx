@@ -7,6 +7,7 @@ import { getInitials } from '../../utils/customers'
 import { getDelayMinutes, isClosed, jobRef } from '../../utils/logistics'
 import { primaryButton, secondaryButton } from '../orders/styles'
 import { DriverStatusBadge } from './LogisticsBits'
+import { tr } from '../../utils/settings'
 
 const LAYERS = [
   { id: 'all', label: 'All' },
@@ -73,7 +74,7 @@ function LogisticsMap({
   return (
     <section className="flex min-w-0 flex-col rounded-xl bg-white p-3 ring-1 ring-line">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div role="group" aria-label="Map layers" className="flex flex-wrap gap-1">
+        <div role="group" aria-label={tr('Map layers')} className="flex flex-wrap gap-1">
           {LAYERS.map(({ id, label }) => (
             <button
               key={id}
@@ -98,7 +99,7 @@ function LogisticsMap({
           viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
           className="h-full min-h-72 w-full"
           role="group"
-          aria-label="Logistics map of branch, drivers, pickups and deliveries"
+          aria-label={tr('Logistics map of branch, drivers, pickups and deliveries')}
         >
           <g
             transform={`translate(${WIDTH / 2} ${HEIGHT / 2}) scale(${zoom}) translate(${-WIDTH / 2} ${-HEIGHT / 2})`}
@@ -239,7 +240,7 @@ function LogisticsMap({
           <button
             type="button"
             onClick={() => setZoom(Math.min(2.2, zoom + 0.3))}
-            aria-label="Zoom in"
+            aria-label={tr('Zoom in')}
             className={`${secondaryButton} size-8 px-0`}
           >
             <Plus className="size-4" aria-hidden="true" />
@@ -248,7 +249,7 @@ function LogisticsMap({
             type="button"
             onClick={() => setZoom(Math.max(1, zoom - 0.3))}
             disabled={zoom === 1}
-            aria-label="Zoom out"
+            aria-label={tr('Zoom out')}
             className={`${secondaryButton} size-8 px-0`}
           >
             <Minus className="size-4" aria-hidden="true" />
@@ -267,7 +268,7 @@ function LogisticsMap({
                 <button
                   type="button"
                   onClick={() => setDriverId(null)}
-                  aria-label="Close driver card"
+                  aria-label={tr('Close driver card')}
                   className="flex size-6 items-center justify-center rounded-md text-muted hover:bg-field hover:text-ink"
                 >
                   <X className="size-3.5" aria-hidden="true" />
@@ -297,14 +298,14 @@ function LogisticsMap({
                 className={`${secondaryButton} h-8`}
               >
                 <Route className="size-3.5 text-muted" aria-hidden="true" />
-                View Route
+                {tr('View Route')}
               </button>
               <a
                 href={`tel:${selectedDriver.phone.replace(/[^\d+]/g, '')}`}
                 className={`${secondaryButton} h-8`}
               >
                 <Phone className="size-3.5 text-muted" aria-hidden="true" />
-                Call
+                {tr('Call')}
               </a>
               <button
                 type="button"
@@ -312,7 +313,7 @@ function LogisticsMap({
                 className={`${primaryButton} h-8`}
               >
                 <UserCog className="size-3.5" aria-hidden="true" />
-                Assign Jobs
+                {tr('Assign Jobs')}
               </button>
             </div>
           </div>

@@ -48,6 +48,7 @@ import {
   MaintenanceBadge,
   SeverityBadge,
 } from './MachineBits'
+import { tr } from '../../utils/settings'
 
 export type MachineDialogName = 'fault' | 'maintenance' | 'assign' | 'transfer' | 'retire' | 'edit'
 
@@ -142,7 +143,7 @@ export function StatusOverview({
   const water = machines.reduce((sum, machine) => sum + machine.waterUsedL, 0)
   const cycles = machines.reduce((sum, machine) => sum + machine.cyclesToday, 0)
   return (
-    <Panel title="Machine Status" subtitle="Click a status to filter the list">
+    <Panel title={tr('Machine Status')} subtitle={tr('Click a status to filter the list')}>
       <div className="flex h-2.5 gap-0.5 overflow-hidden rounded-full" aria-hidden="true">
         {groups
           .filter(({ count }) => count > 0)
@@ -216,46 +217,46 @@ export function MachineToolbar({
         <input
           ref={searchRef}
           type="search"
-          aria-label="Search machines"
-          placeholder="Search machine name, ID, serial number..."
+          aria-label={tr('Search machines')}
+          placeholder={tr('Search machine name, ID, serial number...')}
           value={filters.query}
           onChange={(event) => onChange({ query: event.target.value })}
           className={`${fieldClass} h-10 pl-9`}
         />
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <select aria-label="Branch" value={filters.branch} onChange={(event) => onChange({ branch: event.target.value })} className={select}>
-          <option value="">All branches</option>
+        <select aria-label={tr('Branch')} value={filters.branch} onChange={(event) => onChange({ branch: event.target.value })} className={select}>
+          <option value="">{tr('All branches')}</option>
           {branches.map(({ id, name }) => (
             <option key={id} value={id}>{name}</option>
           ))}
         </select>
-        <select aria-label="Machine type" value={filters.type} onChange={(event) => onChange({ type: event.target.value as MachineFilters['type'] })} className={select}>
-          <option value="">All types</option>
+        <select aria-label={tr('Machine type')} value={filters.type} onChange={(event) => onChange({ type: event.target.value as MachineFilters['type'] })} className={select}>
+          <option value="">{tr('All types')}</option>
           {MACHINE_TYPES.map(({ value }) => (
             <option key={value}>{value}</option>
           ))}
         </select>
-        <select aria-label="Status" value={filters.status} onChange={(event) => onChange({ status: event.target.value as MachineFilters['status'] })} className={select}>
-          <option value="">All statuses</option>
+        <select aria-label={tr('Status')} value={filters.status} onChange={(event) => onChange({ status: event.target.value as MachineFilters['status'] })} className={select}>
+          <option value="">{tr('All statuses')}</option>
           {MACHINE_STATUSES.map(({ value, label }) => (
             <option key={value} value={value}>{label}</option>
           ))}
         </select>
-        <select aria-label="Manufacturer" value={filters.manufacturer} onChange={(event) => onChange({ manufacturer: event.target.value })} className={select}>
-          <option value="">All manufacturers</option>
+        <select aria-label={tr('Manufacturer')} value={filters.manufacturer} onChange={(event) => onChange({ manufacturer: event.target.value })} className={select}>
+          <option value="">{tr('All manufacturers')}</option>
           {manufacturers.map((name) => (
             <option key={name}>{name}</option>
           ))}
         </select>
-        <select aria-label="Maintenance" value={filters.maintenance} onChange={(event) => onChange({ maintenance: event.target.value as MachineFilters['maintenance'] })} className={select}>
-          <option value="">Any maintenance</option>
+        <select aria-label={tr('Maintenance')} value={filters.maintenance} onChange={(event) => onChange({ maintenance: event.target.value as MachineFilters['maintenance'] })} className={select}>
+          <option value="">{tr('Any maintenance')}</option>
           {MAINTENANCE_STATES.map(({ value, label }) => (
             <option key={value} value={value}>{label}</option>
           ))}
         </select>
-        <select aria-label="Utilization" value={filters.utilization} onChange={(event) => onChange({ utilization: event.target.value as MachineFilters['utilization'] })} className={select}>
-          <option value="">Any utilization</option>
+        <select aria-label={tr('Utilization')} value={filters.utilization} onChange={(event) => onChange({ utilization: event.target.value as MachineFilters['utilization'] })} className={select}>
+          <option value="">{tr('Any utilization')}</option>
           {UTILIZATION_LEVELS.map(({ value, label }) => (
             <option key={value} value={value}>{label}</option>
           ))}
@@ -263,7 +264,7 @@ export function MachineToolbar({
         {filtersActive && (
           <button type="button" onClick={onReset} className={secondaryButton}>
             <RotateCcw className="size-3.5 text-muted" aria-hidden="true" />
-            Reset Filters
+            {tr('Reset Filters')}
           </button>
         )}
       </div>
@@ -404,18 +405,18 @@ function MachineCard({ machine, ...actions }: { machine: Machine } & MachineActi
 
       <div className="mt-auto flex flex-wrap items-center gap-2">
         <Link to={`/machines/${machine.id}`} className={`${secondaryButton} flex-1`}>
-          View Details
+          {tr('View Details')}
         </Link>
         {permissions.manage && isOperational(machine) && (
           <button type="button" onClick={() => onDialog('assign', machine.id)} className={`${primaryButton} flex-1 whitespace-nowrap`}>
-            Assign Job
+            {tr('Assign Job')}
           </button>
         )}
         {permissions.maintain && machine.status !== 'retired' && (
           <button
             type="button"
             aria-label={`Schedule maintenance for ${machine.name}`}
-            title="Schedule maintenance"
+            title={tr('Schedule maintenance')}
             onClick={() => onDialog('maintenance', machine.id)}
             className={`${iconButton} ring-1 ring-line`}
           >
@@ -482,7 +483,7 @@ export function OperationalView({ machines, branchName, onDialog }: { machines: 
                   onClick={() => onDialog('fault', machine.id)}
                   className="rounded-md px-2 py-1 font-semibold text-danger hover:bg-danger/10 focus-visible:ring-2 focus-visible:ring-danger focus-visible:outline-none"
                 >
-                  Report Fault
+                  {tr('Report Fault')}
                 </button>
               )}
             </div>
@@ -547,7 +548,7 @@ export function MachineTable({
                 )}
               </th>
             ))}
-            <th scope="col" className="sticky right-0 bg-field px-3 py-2.5 text-right">Actions</th>
+            <th scope="col" className="sticky right-0 bg-field px-3 py-2.5 text-right">{tr('Actions')}</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-line">
@@ -582,7 +583,7 @@ export function MachineTable({
               <td className="sticky right-0 bg-white px-3 py-2.5 group-hover:bg-field" onClick={(event) => event.stopPropagation()}>
                 <div className="flex items-center justify-end gap-1.5">
                   <Link to={`/machines/${machine.id}`} className={`${secondaryButton} h-8`}>
-                    View
+                    {tr('View')}
                   </Link>
                   <MachineMenu machine={machine} {...actions} />
                 </div>
@@ -600,7 +601,7 @@ export function MachineTable({
 export function AlertsPanel({ alerts }: { alerts: MachineAlert[] }) {
   const shown = alerts.slice(0, 7)
   return (
-    <Panel title="Machine Alerts" icon={BellRing} badge={alerts.length > 0 && <Badge tone="danger">{alerts.length}</Badge>} subtitle="Faults, maintenance, load and energy, most severe first">
+    <Panel title={tr('Machine Alerts')} icon={BellRing} badge={alerts.length > 0 && <Badge tone="danger">{alerts.length}</Badge>} subtitle={tr('Faults, maintenance, load and energy, most severe first')}>
       {alerts.length === 0 ? (
         <PanelEmpty>No active faults or warnings.</PanelEmpty>
       ) : (
@@ -611,7 +612,7 @@ export function AlertsPanel({ alerts }: { alerts: MachineAlert[] }) {
                 <SeverityBadge severity={alert.severity} />
                 <span className="font-bold text-ink">{alert.title}</span>
                 <Link to={`/machines/${alert.machineId}`} className="ml-auto rounded-sm font-semibold text-brand hover:underline focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none">
-                  View
+                  {tr('View')}
                 </Link>
               </p>
               <p className="mt-1 text-muted">{alert.text}</p>
@@ -634,7 +635,7 @@ export function UpcomingMaintenancePanel({ machines, ...actions }: { machines: M
     .sort((a, b) => a.days - b.days)
     .slice(0, 7)
   return (
-    <Panel title="Maintenance Schedule" icon={CalendarClock} subtitle="In progress, overdue and due within 14 days">
+    <Panel title={tr('Maintenance Schedule')} icon={CalendarClock} subtitle={tr('In progress, overdue and due within 14 days')}>
       {due.length === 0 ? (
         <PanelEmpty>No maintenance scheduled in the next 14 days.</PanelEmpty>
       ) : (
@@ -652,7 +653,7 @@ export function UpcomingMaintenancePanel({ machines, ...actions }: { machines: M
               <MaintenanceBadge machine={machine} now={now} />
               {permissions.maintain && machine.status !== 'maintenance' && (
                 <button type="button" onClick={() => onDialog('maintenance', machine.id)} className={`${secondaryButton} h-7`}>
-                  Schedule
+                  {tr('Schedule')}
                 </button>
               )}
             </li>
@@ -673,7 +674,7 @@ export function DowntimePanel({ machines, subtitle = 'Recorded faults and mainte
     ['Mean time to repair', formatRuntime(averageRepair)],
   ]
   return (
-    <Panel title="Downtime Analysis" subtitle={subtitle}>
+    <Panel title={tr('Downtime Analysis')} subtitle={subtitle}>
       {causes.length === 0 ? (
         <PanelEmpty>No downtime recorded.</PanelEmpty>
       ) : (

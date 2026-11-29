@@ -29,6 +29,7 @@ import FormField from '../ui/FormField'
 import { logoProblem } from '../../utils/logo'
 import LogoPicker from '../ui/LogoPicker'
 import Modal from '../ui/Modal'
+import { tr } from '../../utils/settings'
 
 type TextKey =
   | 'name' | 'id' | 'description' | 'country' | 'district' | 'address' | 'postalCode'
@@ -147,7 +148,7 @@ function BranchWizard({
         type={options.type ?? 'text'}
         autoComplete="off"
         disabled={options.disabled}
-        placeholder={options.placeholder}
+        placeholder={options.placeholder ? tr(options.placeholder) : undefined}
         value={draft[key]}
         onChange={(event) => patch({ [key]: event.target.value })}
         className={`${fieldClass} disabled:opacity-60`}
@@ -234,7 +235,7 @@ function BranchWizard({
           {step > 0 && (
             <button type="button" onClick={() => setStep(step - 1)} className={`${secondaryButton} mr-auto`}>
               <ArrowLeft className="size-4" aria-hidden="true" />
-              Back
+              {tr('Back')}
             </button>
           )}
           {mode === 'edit' && step < last && (
@@ -249,7 +250,7 @@ function BranchWizard({
           )}
           {step < last ? (
             <button type="button" onClick={() => setStep(step + 1)} className={primaryButton}>
-              Continue
+              {tr('Continue')}
               <ArrowRight className="size-4" aria-hidden="true" />
             </button>
           ) : (
@@ -272,7 +273,7 @@ function BranchWizard({
         </div>
       )}
 
-      <ol className="mb-5 flex gap-1 overflow-x-auto" aria-label="Wizard steps">
+      <ol className="mb-5 flex gap-1 overflow-x-auto" aria-label={tr('Wizard steps')}>
         {WIZARD_STEPS.map((label, index) => (
           <li key={label} className="min-w-16 flex-1">
             <button
@@ -304,7 +305,7 @@ function BranchWizard({
           </div>
           {text('branch-name', 'Branch name', 'name', { placeholder: 'e.g. Deido Branch' })}
           {text('branch-code', 'Branch code', 'id', { disabled: mode === 'edit' })}
-          <FormField label="Branch type" htmlFor="branch-type">
+          <FormField label={tr('Branch type')} htmlFor="branch-type">
             <select
               id="branch-type"
               value={draft.type}
@@ -318,7 +319,7 @@ function BranchWizard({
           </FormField>
           {canPickTenant && (
             <FormField
-              label="Tenant"
+              label={tr('Tenant')}
               htmlFor="branch-tenant"
               hint={mode === 'edit' ? 'A branch can’t move to another tenant.' : undefined}
             >
@@ -337,7 +338,7 @@ function BranchWizard({
                   <option value={draft.tenant}>Loading tenants…</option>
                 ) : (
                   <>
-                    <option value="">My own tenant</option>
+                    <option value="">{tr('My own tenant')}</option>
                     {tenants.data?.map(({ uuid, name }) => (
                       <option key={uuid} value={uuid}>
                         {name}
@@ -364,7 +365,7 @@ function BranchWizard({
               )}
             </FormField>
           )}
-          <FormField label="Description" htmlFor="branch-description" wide>
+          <FormField label={tr('Description')} htmlFor="branch-description" wide>
             <textarea
               id="branch-description"
               rows={3}
@@ -379,7 +380,7 @@ function BranchWizard({
       {step === 1 && (
         <div className="grid gap-3 sm:grid-cols-2">
           {text('branch-country', 'Country', 'country')}
-          <FormField label="Region" htmlFor="branch-region">
+          <FormField label={tr('Region')} htmlFor="branch-region">
             <select
               id="branch-region"
               value={draft.region}
@@ -391,7 +392,7 @@ function BranchWizard({
               ))}
             </select>
           </FormField>
-          <FormField label="City" htmlFor="branch-city">
+          <FormField label={tr('City')} htmlFor="branch-city">
             <select
               id="branch-city"
               value={draft.city}
@@ -411,7 +412,7 @@ function BranchWizard({
               <p className={labelClass}>GPS location</p>
               <button type="button" onClick={locateDevice} className={`${secondaryButton} h-8`}>
                 <LocateFixed className="size-3.5 text-muted" aria-hidden="true" />
-                Use current location
+                {tr('Use current location')}
               </button>
             </div>
             {centre && (
@@ -466,7 +467,7 @@ function BranchWizard({
                 className={`${secondaryButton} h-8`}
               >
                 <Copy className="size-3.5 text-muted" aria-hidden="true" />
-                Copy Monday to all weekdays
+                {tr('Copy Monday to all weekdays')}
               </button>
             </div>
             <ul className="mt-2 space-y-1.5">
@@ -533,27 +534,27 @@ function BranchWizard({
             <div className="mt-2 flex flex-wrap items-end gap-2">
               <input
                 type="date"
-                aria-label="Special day date"
+                aria-label={tr('Special day date')}
                 value={special.date}
                 onChange={(event) => setSpecial({ ...special, date: event.target.value })}
                 className={`${fieldClass} w-36!`}
               />
               <input
                 type="text"
-                aria-label="Special day name"
-                placeholder="e.g. National Day"
+                aria-label={tr('Special day name')}
+                placeholder={tr('e.g. National Day')}
                 value={special.label}
                 onChange={(event) => setSpecial({ ...special, label: event.target.value })}
                 className={`${fieldClass} min-w-32 flex-1`}
               />
               <select
-                aria-label="Special day hours"
+                aria-label={tr('Special day hours')}
                 value={special.closed ? 'closed' : 'short'}
                 onChange={(event) => setSpecial({ ...special, closed: event.target.value === 'closed' })}
                 className={`${fieldClass} w-auto!`}
               >
-                <option value="closed">Closed</option>
-                <option value="short">Open 09:00–14:00</option>
+                <option value="closed">{tr('Closed')}</option>
+                <option value="short">{tr('Open 09:00–14:00')}</option>
               </select>
               <button
                 type="button"
@@ -565,7 +566,7 @@ function BranchWizard({
                 className={secondaryButton}
               >
                 <Plus className="size-3.5 text-muted" aria-hidden="true" />
-                Add
+                {tr('Add')}
               </button>
             </div>
           </div>
@@ -584,22 +585,22 @@ function BranchWizard({
               <div className="mt-2 grid gap-2 sm:grid-cols-3">
                 <input
                   type="date"
-                  aria-label="Closure starts"
+                  aria-label={tr('Closure starts')}
                   value={draft.closure.from}
                   onChange={(event) => patch({ closure: { ...draft.closure!, from: event.target.value } })}
                   className={fieldClass}
                 />
                 <input
                   type="date"
-                  aria-label="Closure ends"
+                  aria-label={tr('Closure ends')}
                   value={draft.closure.to}
                   onChange={(event) => patch({ closure: { ...draft.closure!, to: event.target.value } })}
                   className={fieldClass}
                 />
                 <input
                   type="text"
-                  aria-label="Closure reason"
-                  placeholder="Reason"
+                  aria-label={tr('Closure reason')}
+                  placeholder={tr('Reason')}
                   value={draft.closure.reason}
                   onChange={(event) => patch({ closure: { ...draft.closure!, reason: event.target.value } })}
                   className={fieldClass}
@@ -709,7 +710,7 @@ function BranchWizard({
                 }}
                 className={`${secondaryButton} h-8`}
               >
-                Complete setup later
+                {tr('Complete setup later')}
               </button>
             </div>
             <ul className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -751,7 +752,7 @@ function BranchWizard({
             ))}
             {draft.services.some(({ enabled, price }) => enabled && price !== null) && (
               <div className="flex gap-3 py-2">
-                <dt className="w-32 shrink-0 font-semibold text-ink">Branch prices</dt>
+                <dt className="w-32 shrink-0 font-semibold text-ink">{tr('Branch prices')}</dt>
                 <dd className="min-w-0 text-muted">
                   {draft.services
                     .filter(({ enabled, price }) => enabled && price !== null)
@@ -762,15 +763,15 @@ function BranchWizard({
             )}
           </dl>
           {mode === 'create' && (
-            <FormField label="Status when created" htmlFor="branch-status">
+            <FormField label={tr('Status when created')} htmlFor="branch-status">
               <select
                 id="branch-status"
                 value={draft.status}
                 onChange={(event) => patch({ status: event.target.value as BranchProfile['status'] })}
                 className={`${fieldClass} sm:w-60!`}
               >
-                <option value="active">Active: open for orders</option>
-                <option value="inactive">Inactive: activate when ready</option>
+                <option value="active">{tr('Active: open for orders')}</option>
+                <option value="inactive">{tr('Inactive: activate when ready')}</option>
               </select>
             </FormField>
           )}

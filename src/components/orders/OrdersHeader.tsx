@@ -11,6 +11,7 @@ import {
 import type { Permissions } from '../../constants/orders'
 import Menu, { MenuItem } from '../ui/Menu'
 import { primaryButton, secondaryButton } from './styles'
+import { tr } from '../../utils/settings'
 
 type OrdersHeaderProps = {
   permissions: Permissions
@@ -40,7 +41,7 @@ function OrdersHeader({
     <div className="space-y-3">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-ink">Orders</h1>
+          <h1 className="text-xl font-bold text-ink">{tr('Orders')}</h1>
           <p className="text-xs text-muted">
             Manage and track all laundry orders
           </p>
@@ -49,7 +50,7 @@ function OrdersHeader({
         <div className="flex flex-wrap items-center gap-2">
           <button type="button" onClick={onScan} className={secondaryButton}>
             <ScanLine className="size-4 text-muted" aria-hidden="true" />
-            Scan Order
+            {tr('Scan Order')}
           </button>
           <Menu
             trigger={
@@ -132,7 +133,7 @@ function OrdersHeader({
               className={`${primaryButton} max-md:hidden`}
             >
               <Plus className="size-4" aria-hidden="true" />
-              New Order
+              {tr('New Order')}
             </button>
           )}
         </div>

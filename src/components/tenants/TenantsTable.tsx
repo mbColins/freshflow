@@ -8,6 +8,7 @@ import { ownerName, trialDaysLeft, usageLabel } from '../../utils/tenants'
 import { iconButton } from '../orders/styles'
 import Badge from '../ui/Badge'
 import Menu, { MenuItem } from '../ui/Menu'
+import { tr } from '../../utils/settings'
 
 type TenantsTableProps = {
   tenants: Tenant[]
@@ -26,15 +27,15 @@ function TenantsTable({ tenants, now, onEdit, onSuspend, onReactivate, onCancel,
       <table className="w-full min-w-[860px] text-left text-xs">
         <thead className="bg-field text-[11px] text-muted">
           <tr>
-            <th scope="col" className="px-3 py-2 font-bold">Tenant</th>
-            <th scope="col" className="px-3 py-2 font-bold">Owner</th>
-            <th scope="col" className="px-3 py-2 font-bold">Plan</th>
-            <th scope="col" className="px-3 py-2 font-bold">Status</th>
-            <th scope="col" className="px-3 py-2 text-right font-bold">Branches</th>
-            <th scope="col" className="px-3 py-2 text-right font-bold">Users</th>
-            <th scope="col" className="px-3 py-2 text-right font-bold">Orders (month)</th>
-            <th scope="col" className="px-3 py-2 font-bold">Created</th>
-            <th scope="col" className="px-3 py-2"><span className="sr-only">Actions</span></th>
+            <th scope="col" className="px-3 py-2 font-bold">{tr('Tenant')}</th>
+            <th scope="col" className="px-3 py-2 font-bold">{tr('Owner')}</th>
+            <th scope="col" className="px-3 py-2 font-bold">{tr('Plan')}</th>
+            <th scope="col" className="px-3 py-2 font-bold">{tr('Status')}</th>
+            <th scope="col" className="px-3 py-2 text-right font-bold">{tr('Branches')}</th>
+            <th scope="col" className="px-3 py-2 text-right font-bold">{tr('Users')}</th>
+            <th scope="col" className="px-3 py-2 text-right font-bold">{tr('Orders (month)')}</th>
+            <th scope="col" className="px-3 py-2 font-bold">{tr('Created')}</th>
+            <th scope="col" className="px-3 py-2"><span className="sr-only">{tr('Actions')}</span></th>
           </tr>
         </thead>
         <tbody className="divide-y divide-line">

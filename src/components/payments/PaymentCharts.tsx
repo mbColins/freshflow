@@ -7,6 +7,7 @@ import { formatXaf } from '../../utils/orders'
 import { getCollected, isCollected, sum } from '../../utils/payments'
 import SegmentedControl from '../ui/SegmentedControl'
 import { getTickStep } from '../../utils/charts'
+import { tr } from '../../utils/settings'
 
 const RANGES = [
   { value: 'today', label: 'Today' },
@@ -66,7 +67,7 @@ export function OverviewChart() {
     <section className="min-w-0 rounded-xl bg-white p-4 ring-1 ring-line lg:col-span-2">
       <header className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h2 className="text-sm font-bold text-ink">Payment Overview</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('Payment Overview')}</h2>
           <p className="text-[11px] text-muted">{series.label} (sample trend)</p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -102,7 +103,7 @@ export function OverviewChart() {
           </div>
         ))}
         <div className="rounded-md bg-field px-3 py-2">
-          <dt className="text-[10px] font-semibold text-muted">Vs previous period</dt>
+          <dt className="text-[10px] font-semibold text-muted">{tr('Vs previous period')}</dt>
           <dd
             className={`flex items-center gap-1 text-sm font-bold ${good ? 'text-success' : 'text-danger'}`}
           >
@@ -221,9 +222,9 @@ export function OverviewChart() {
         <caption>{metric} by period</caption>
         <thead>
           <tr>
-            <th scope="col">Point</th>
-            <th scope="col">Current</th>
-            <th scope="col">Previous</th>
+            <th scope="col">{tr('Point')}</th>
+            <th scope="col">{tr('Current')}</th>
+            <th scope="col">{tr('Previous')}</th>
           </tr>
         </thead>
         <tbody>
@@ -274,7 +275,7 @@ export function MethodsDonut({
 
   return (
     <section className="min-w-0 rounded-xl bg-white p-4 ring-1 ring-line">
-      <h2 className="text-sm font-bold text-ink">Payment Methods</h2>
+      <h2 className="text-sm font-bold text-ink">{tr('Payment Methods')}</h2>
       <p className="text-[11px] text-muted">Collected today; click a method to filter</p>
 
       <div className="mt-3 flex flex-col items-center gap-4">
@@ -283,7 +284,7 @@ export function MethodsDonut({
             viewBox="0 0 120 120"
             className="size-full -rotate-90"
             role="img"
-            aria-label="Donut chart of money collected by payment method. Values are listed below."
+            aria-label={tr('Donut chart of money collected by payment method. Values are listed below.')}
           >
             {segments.map(({ id, color, share, offset }) => (
               <circle

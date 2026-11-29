@@ -1,12 +1,13 @@
 import { KeyRound, PhoneCall, Shield, ShieldCheck, Timer } from 'lucide-react'
 import AuthPanel from './AuthPanel'
+import { tr } from '../../utils/settings'
 
 function RecoveryPanel() {
   return (
     <AuthPanel
       badgeIcon={KeyRound}
       badge="Secure account recovery"
-      title="Fast recovery for plant & terminal operators."
+      title={tr('Fast recovery for plant & terminal operators.')}
       description="Reset your master security credentials or request hardware key re-pairing to resume laundry bay shift operations without downtime."
       footer={
         <p className="flex items-center gap-2.5 text-[11px] font-semibold text-white/85">

@@ -44,6 +44,7 @@ import Modal from '../ui/Modal'
 import { PaymentBadge, PriorityBadge, StatusBadge } from './OrderBadges'
 import { dangerButton, fieldClass, labelClass, primaryButton, secondaryButton } from './styles'
 import { DetailBox, DrawerSection } from '../ui/Details'
+import { tr } from '../../utils/settings'
 
 type OrderDrawerProps = {
   order: Order | null
@@ -124,7 +125,7 @@ function QualitySection({
             className={primaryButton}
           >
             <CircleCheck className="size-4" aria-hidden="true" />
-            Pass & Mark Ready
+            {tr('Pass & Mark Ready')}
           </button>
           <button
             type="button"
@@ -132,7 +133,7 @@ function QualitySection({
             className={secondaryButton}
           >
             <TriangleAlert className="size-4 text-danger" aria-hidden="true" />
-            Fail
+            {tr('Fail')}
           </button>
         </div>
       )}
@@ -140,10 +141,10 @@ function QualitySection({
       {editable && failing && (
         <div className="mt-3 space-y-2">
           <label htmlFor="qc-reason" className={labelClass}>
-            Reason (required)
+            {tr('Reason (required)')}
           </label>
           <label htmlFor="qc-send-back" className={labelClass}>
-            Send back to
+            {tr('Send back to')}
           </label>
           <select
             id="qc-send-back"
@@ -151,12 +152,12 @@ function QualitySection({
             onChange={(event) => setSendBackTo(event.target.value as 'WASHING' | 'IRONING')}
             className={`${fieldClass} bg-white`}
           >
-            <option value="WASHING">Washing</option>
-            <option value="IRONING">Ironing</option>
+            <option value="WASHING">{tr('Washing')}</option>
+            <option value="IRONING">{tr('Ironing')}</option>
           </select>
           <input
             id="qc-reason"
-            placeholder="e.g. Stain still visible"
+            placeholder={tr('e.g. Stain still visible')}
             value={reason}
             onChange={(event) => setReason(event.target.value)}
             className={`${fieldClass} bg-white`}
@@ -171,14 +172,14 @@ function QualitySection({
               className={dangerButton}
             >
               <RotateCcw className="size-4" aria-hidden="true" />
-              Send Back to {sendBackTo === 'IRONING' ? 'Ironing' : 'Washing'}
+              {tr('Send Back to')} {sendBackTo === 'IRONING' ? 'Ironing' : 'Washing'}
             </button>
             <button
               type="button"
               onClick={() => setFailing(false)}
               className={secondaryButton}
             >
-              Back
+              {tr('Back')}
             </button>
           </div>
         </div>
@@ -197,7 +198,7 @@ function ContactActions({ order }: { order: Order }) {
   return (
     <div className="space-y-2">
       <select
-        aria-label="Message template"
+        aria-label={tr('Message template')}
         value={template}
         onChange={(event) => setTemplate(event.target.value)}
         className={fieldClass}
@@ -209,11 +210,11 @@ function ContactActions({ order }: { order: Order }) {
       <div className="flex flex-wrap gap-2">
         <a href={`tel:${phone}`} className={linkClass}>
           <Phone className="size-3.5 text-muted" aria-hidden="true" />
-          Call
+          {tr('Call')}
         </a>
         <a href={`sms:${phone}?body=${message}`} className={linkClass}>
           <MessageSquare className="size-3.5 text-muted" aria-hidden="true" />
-          SMS
+          {tr('SMS')}
         </a>
         <a
           href={whatsappHref(phone, text)}
@@ -222,14 +223,14 @@ function ContactActions({ order }: { order: Order }) {
           className={linkClass}
         >
           <MessageCircle className="size-3.5 text-muted" aria-hidden="true" />
-          WhatsApp
+          {tr('WhatsApp')}
         </a>
         <a
           href={`mailto:${order.customer.email}?subject=${encodeURIComponent(`Order #${order.id}`)}&body=${message}`}
           className={linkClass}
         >
           <Mail className="size-3.5 text-muted" aria-hidden="true" />
-          Email
+          {tr('Email')}
         </a>
       </div>
     </div>
@@ -281,7 +282,7 @@ function OrderDrawer({
         order && (
           <>
             <button type="button" onClick={onClose} className={secondaryButton}>
-              Close Drawer
+              {tr('Close Drawer')}
             </button>
             {canAdvance && (
               <button
@@ -306,11 +307,11 @@ function OrderDrawer({
               className={secondaryButton}
             >
               <Printer className="size-4 text-muted" aria-hidden="true" />
-              Print Receipt
+              {tr('Print Receipt')}
             </button>
             {permissions.updateStatus && (
               <select
-                aria-label="Update status"
+                aria-label={tr('Update status')}
                 value={order.status}
                 onChange={(event) => {
                   const status = event.target.value as OrderStatus
@@ -340,7 +341,7 @@ function OrderDrawer({
                   className={secondaryButton}
                 >
                   <Ban className="size-4 text-danger" aria-hidden="true" />
-                  Cancel Order
+                  {tr('Cancel Order')}
                 </button>
               )}
             <span className="ml-auto flex items-center gap-1.5 font-mono text-[11px] text-muted">
@@ -349,7 +350,7 @@ function OrderDrawer({
             </span>
           </div>
 
-          <DrawerSection title="Customer">
+          <DrawerSection title={tr('Customer')}>
             <DetailBox
               rows={[
                 ['Name', order.customer.name],
@@ -367,7 +368,7 @@ function OrderDrawer({
             />
           </DrawerSection>
 
-          <DrawerSection title="Order information">
+          <DrawerSection title={tr('Order information')}>
             <DetailBox
               rows={[
                 ['Created', formatWhen(order.createdAt, now)],
@@ -392,14 +393,14 @@ function OrderDrawer({
                   'Assigned staff',
                   permissions.assign ? (
                     <select
-                      aria-label="Assigned staff"
+                      aria-label={tr('Assigned staff')}
                       value={order.assignedTo}
                       onChange={(event) =>
                         onAssign(order.id, event.target.value)
                       }
                       className={`${fieldClass} mt-0.5 h-8 bg-white`}
                     >
-                      {order.assignedTo === '' && <option value="">Unassigned</option>}
+                      {order.assignedTo === '' && <option value="">{tr('Unassigned')}</option>}
                       {staff.map(({ uuid, name }) => (
                         <option key={uuid}>{name}</option>
                       ))}
@@ -419,12 +420,12 @@ function OrderDrawer({
               <table className="w-full min-w-[440px] text-left text-xs">
                 <thead>
                   <tr className="bg-field text-[9px] font-bold tracking-wider text-muted uppercase">
-                    <th scope="col" className="px-3 py-2">Item</th>
-                    <th scope="col" className="px-3 py-2">Qty</th>
-                    <th scope="col" className="px-3 py-2">Service</th>
-                    <th scope="col" className="px-3 py-2">Tag</th>
-                    <th scope="col" className="px-3 py-2">Stage</th>
-                    <th scope="col" className="px-3 py-2">Condition</th>
+                    <th scope="col" className="px-3 py-2">{tr('Item')}</th>
+                    <th scope="col" className="px-3 py-2">{tr('Qty')}</th>
+                    <th scope="col" className="px-3 py-2">{tr('Service')}</th>
+                    <th scope="col" className="px-3 py-2">{tr('Tag')}</th>
+                    <th scope="col" className="px-3 py-2">{tr('Stage')}</th>
+                    <th scope="col" className="px-3 py-2">{tr('Condition')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -448,7 +449,7 @@ function OrderDrawer({
           </DrawerSection>
 
           {permissions.financials && (
-            <DrawerSection title="Pricing & payment">
+            <DrawerSection title={tr('Pricing & payment')}>
               <dl className="space-y-1.5 rounded-lg bg-field p-3 text-xs">
                 {(
                   [
@@ -471,7 +472,7 @@ function OrderDrawer({
                   <dd className="tabular-nums">{formatXaf(getTotal(order))}</dd>
                 </div>
                 <div className="flex justify-between gap-4">
-                  <dt className="text-muted">Paid</dt>
+                  <dt className="text-muted">{tr('Paid')}</dt>
                   <dd className="tabular-nums">{formatXaf(getPaid(order))}</dd>
                 </div>
                 <div className="flex justify-between gap-4 font-bold">
@@ -490,11 +491,11 @@ function OrderDrawer({
                     <caption className="sr-only">Payment history</caption>
                     <thead>
                       <tr className="text-[9px] font-bold tracking-wider text-muted uppercase">
-                        <th scope="col" className="py-1 pr-3">Date</th>
-                        <th scope="col" className="py-1 pr-3">Amount</th>
-                        <th scope="col" className="py-1 pr-3">Method</th>
-                        <th scope="col" className="py-1 pr-3">Reference</th>
-                        <th scope="col" className="py-1">Recorded by</th>
+                        <th scope="col" className="py-1 pr-3">{tr('Date')}</th>
+                        <th scope="col" className="py-1 pr-3">{tr('Amount')}</th>
+                        <th scope="col" className="py-1 pr-3">{tr('Method')}</th>
+                        <th scope="col" className="py-1 pr-3">{tr('Reference')}</th>
+                        <th scope="col" className="py-1">{tr('Recorded by')}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -527,7 +528,7 @@ function OrderDrawer({
             </DrawerSection>
           )}
 
-          <DrawerSection title="Pickup / delivery">
+          <DrawerSection title={tr('Pickup / delivery')}>
             <DetailBox
               rows={
                 order.method === 'delivery'
@@ -553,7 +554,7 @@ function OrderDrawer({
           </DrawerSection>
 
           {(order.customerNotes || order.staffNotes || order.handling) && (
-            <DrawerSection title="Notes">
+            <DrawerSection title={tr('Notes')}>
               <div className="space-y-2 text-xs">
                 {order.handling && (
                   <p className="flex items-start gap-2 rounded-lg bg-warning/10 p-3 font-semibold text-warning">
@@ -577,7 +578,7 @@ function OrderDrawer({
             </DrawerSection>
           )}
 
-          <DrawerSection title="Quality control">
+          <DrawerSection title={tr('Quality control')}>
             <QualitySection
               key={`${order.id}-${order.status}-${order.qc.result}`}
               order={order}
@@ -586,11 +587,11 @@ function OrderDrawer({
             />
           </DrawerSection>
 
-          <DrawerSection title="Contact customer">
+          <DrawerSection title={tr('Contact customer')}>
             <ContactActions key={order.id} order={order} />
           </DrawerSection>
 
-          <DrawerSection title="Timeline">
+          <DrawerSection title={tr('Timeline')}>
             <ol className="space-y-3 border-l border-line pl-4">
               {order.timeline.map((entry, index) => (
                 <li key={`${entry.at}-${index}`} className="relative text-xs">

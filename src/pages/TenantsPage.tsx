@@ -26,6 +26,7 @@ import {
   tenantFromResponse,
   trialDaysLeft,
 } from '../utils/tenants'
+import { tr } from '../utils/settings'
 
 const TOAST_MS = 4000
 const NO_TENANTS: Tenant[] = []
@@ -184,14 +185,14 @@ function TenantsPage() {
     <>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-ink">Tenants</h1>
+          <h1 className="text-xl font-bold text-ink">{tr('Tenants')}</h1>
           <p className="text-xs text-muted">
             Businesses subscribed to the platform, their plans and their status.
           </p>
         </div>
         <button type="button" onClick={() => setForm({ mode: 'create' })} className={primaryButton}>
           <Plus className="size-4" aria-hidden="true" />
-          Add Tenant
+          {tr('Add Tenant')}
         </button>
       </div>
 
@@ -207,31 +208,31 @@ function TenantsPage() {
           <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" aria-hidden="true" />
           <input
             type="search"
-            aria-label="Search tenants"
-            placeholder="Search by name, workspace, owner, email or city…"
+            aria-label={tr('Search tenants')}
+            placeholder={tr('Search by name, workspace, owner, email or city…')}
             value={filters.query}
             onChange={(event) => patchFilters({ query: event.target.value })}
             className={`${fieldClass} h-10 pl-9`}
           />
         </div>
         <select
-          aria-label="Status"
+          aria-label={tr('Status')}
           value={filters.status}
           onChange={(event) => patchFilters({ status: event.target.value as TenantStatus | '' })}
           className={`${fieldClass} w-auto!`}
         >
-          <option value="">All statuses</option>
+          <option value="">{tr('All statuses')}</option>
           {(Object.keys(TENANT_STATUSES) as TenantStatus[]).map((status) => (
             <option key={status} value={status}>{TENANT_STATUSES[status].label}</option>
           ))}
         </select>
         <select
-          aria-label="Plan"
+          aria-label={tr('Plan')}
           value={filters.plan}
           onChange={(event) => patchFilters({ plan: event.target.value })}
           className={`${fieldClass} w-auto!`}
         >
-          <option value="">All plans</option>
+          <option value="">{tr('All plans')}</option>
           {plans.map(({ code, name }) => (
             <option key={code} value={code}>{name}</option>
           ))}
@@ -242,7 +243,7 @@ function TenantsPage() {
             onClick={() => setFilters(EMPTY_TENANT_FILTERS)}
             className="rounded-sm text-xs font-semibold text-brand hover:underline focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
           >
-            Reset Filters
+            {tr('Reset Filters')}
           </button>
         )}
       </section>
@@ -256,7 +257,7 @@ function TenantsPage() {
         </div>
       ) : isError && tenants.length === 0 ? (
         <div role="alert" className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
-          <h2 className="text-sm font-bold text-ink">Couldn’t load the tenants</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('Couldn’t load the tenants')}</h2>
           <p className="max-w-md text-xs text-muted">
             {serverMessage(loadError) ??
               (errorMessage(loadError, 'The server refused the request.') ?? NETWORK_ERROR_MESSAGE)}
@@ -268,19 +269,19 @@ function TenantsPage() {
         </div>
       ) : tenants.length === 0 ? (
         <div className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
-          <h2 className="text-sm font-bold text-ink">No tenants yet</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('No tenants yet')}</h2>
           <p className="text-xs text-muted">Businesses you add appear here.</p>
           <button type="button" onClick={() => setForm({ mode: 'create' })} className={`${secondaryButton} mt-2`}>
             <Plus className="size-3.5" aria-hidden="true" />
-            Add Tenant
+            {tr('Add Tenant')}
           </button>
         </div>
       ) : filtered.length === 0 ? (
         <div className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
-          <h2 className="text-sm font-bold text-ink">No tenants match these filters</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('No tenants match these filters')}</h2>
           <p className="text-xs text-muted">Try a different search, status or plan.</p>
           <button type="button" onClick={() => setFilters(EMPTY_TENANT_FILTERS)} className={`${secondaryButton} mt-2`}>
-            Reset Filters
+            {tr('Reset Filters')}
           </button>
         </div>
       ) : (

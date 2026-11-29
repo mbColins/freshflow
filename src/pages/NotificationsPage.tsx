@@ -67,6 +67,7 @@ import {
   notificationsToCsv,
 } from '../utils/notifications'
 import { downloadFile } from '../utils/orders'
+import { tr } from '../utils/settings'
 
 const TOAST_MS = 5000
 // TODO: page through the inbox if it ever holds more than this
@@ -365,7 +366,7 @@ function NotificationsPage() {
     <div className="space-y-3">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-ink">Notifications</h1>
+          <h1 className="text-xl font-bold text-ink">{tr('Notifications')}</h1>
           <p className="text-xs text-muted">
             Monitor alerts, customer messages, system events, and business communications.
           </p>
@@ -375,11 +376,11 @@ function NotificationsPage() {
             <>
               <button type="button" onClick={() => rulesRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })} className={secondaryButton}>
                 <Zap className="size-4 text-muted" aria-hidden="true" />
-                Automations
+                {tr('Automations')}
               </button>
               <button type="button" onClick={() => templatesRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })} className={secondaryButton}>
                 <FileText className="size-4 text-muted" aria-hidden="true" />
-                Templates
+                {tr('Templates')}
               </button>
             </>
           )}
@@ -392,12 +393,12 @@ function NotificationsPage() {
             className={secondaryButton}
           >
             <Download className="size-4 text-muted" aria-hidden="true" />
-            Export
+            {tr('Export')}
           </button>
           {canManage && (
             <button type="button" onClick={() => setDialog({ name: 'compose' })} className={`${primaryButton} max-md:hidden`}>
               <Plus className="size-4" aria-hidden="true" />
-              Create Notification
+              {tr('Create Notification')}
             </button>
           )}
         </div>
@@ -436,7 +437,7 @@ function NotificationsPage() {
       <>
         {header}
         <div role="alert" className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
-          <h2 className="text-sm font-bold text-ink">Couldn’t load the notifications</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('Couldn’t load the notifications')}</h2>
           <p className="max-w-md text-xs text-muted">{describeError(inboxQuery.error, 'The server refused the request.')}</p>
           <button type="button" onClick={() => void inboxQuery.refetch()} disabled={inboxQuery.isFetching} className={`${secondaryButton} mt-2`}>
             <RotateCcw className="size-3.5" aria-hidden="true" />
@@ -524,7 +525,7 @@ function NotificationsPage() {
           className={`${primaryButton} fixed right-4 bottom-4 z-20 h-12 rounded-full px-5 shadow-lg md:hidden`}
         >
           <Plus className="size-4" aria-hidden="true" />
-          Create
+          {tr('Create')}
         </button>
       )}
 

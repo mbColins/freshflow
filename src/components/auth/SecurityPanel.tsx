@@ -1,5 +1,6 @@
 import { Lock, ShieldCheck } from 'lucide-react'
 import AuthPanel from './AuthPanel'
+import { tr } from '../../utils/settings'
 
 const SESSION_INTEL = [
   { label: 'Terminal ID', value: '#402' },
@@ -11,7 +12,7 @@ function SecurityPanel() {
     <AuthPanel
       badgeIcon={ShieldCheck}
       badge="Secure terminal session"
-      title="One more step to secure this workstation."
+      title={tr('One more step to secure this workstation.')}
       description="Two-factor verification protects plant hardware, order records, and dispatch controls on every shared laundry bay terminal."
       footer={
         <p className="flex items-center gap-3 text-sm font-semibold">
@@ -51,7 +52,7 @@ function SecurityPanel() {
         ))}
         <div className="flex items-center justify-between gap-3 rounded-lg bg-white/10 px-4 py-3 ring-1 ring-white/10">
           <dt className="text-[10px] font-semibold tracking-wider text-white/70 uppercase">
-            FIPS 140-2
+            {tr('FIPS 140-2')}
           </dt>
           <dd className="flex items-center gap-1.5 text-sm font-bold text-emerald-300">
             <ShieldCheck className="size-4" aria-hidden="true" />

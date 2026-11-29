@@ -23,6 +23,7 @@ import {
   roleForUserType,
 } from '../components/dashboard/dashboardState'
 import type { SectionId } from '../components/dashboard/dashboardState'
+import { tr } from '../utils/settings'
 
 const DASHBOARD_QUERIES = new Set([
   'getKpis',
@@ -64,7 +65,7 @@ function DashboardPage() {
 
   return (
     <>
-          <h1 className="sr-only">Dashboard</h1>
+          <h1 className="sr-only">{tr('Dashboard')}</h1>
 
           <QuickActions
             userTypeLabel={userTypeLabel}

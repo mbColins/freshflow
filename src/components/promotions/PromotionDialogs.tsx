@@ -33,6 +33,7 @@ import Modal from '../ui/Modal'
 import Panel from '../ui/Panel'
 import SegmentedControl from '../ui/SegmentedControl'
 import { PromotionCode, PromotionStatusBadge, UsageBar } from './PromotionBits'
+import { tr } from '../../utils/settings'
 
 // Validated chart colour for single-series bars
 const BAR_COLOR = '#2a78d6'
@@ -119,7 +120,7 @@ export function PromotionDrawer({
       }
       footer={
         <button type="button" onClick={onClose} className={secondaryButton}>
-          Close Drawer
+          {tr('Close Drawer')}
         </button>
       }
     >
@@ -131,7 +132,7 @@ export function PromotionDrawer({
           <div className="flex flex-wrap gap-2">
             <button type="button" onClick={() => onEdit(promotion.id)} className={primaryButton}>
               <Pencil className="size-4" aria-hidden="true" />
-              Edit
+              {tr('Edit')}
             </button>
             {pausable && (
               <button type="button" onClick={() => onTogglePause(promotion.id)} className={secondaryButton}>
@@ -141,7 +142,7 @@ export function PromotionDrawer({
             )}
             <button type="button" onClick={() => onDuplicate(promotion.id)} className={secondaryButton}>
               <Copy className="size-4 text-muted" aria-hidden="true" />
-              Duplicate
+              {tr('Duplicate')}
             </button>
           </div>
         )}
@@ -251,21 +252,21 @@ export function StackingDialog({
     <Modal
       open
       onClose={onClose}
-      title="Stacking Rules"
-      subtitle="How promotions combine on a single order, across all branches."
+      title={tr('Stacking Rules')}
+      subtitle={tr('How promotions combine on a single order, across all branches.')}
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button type="button" onClick={() => onSave(draft)} className={primaryButton}>
-            Save Rules
+            {tr('Save Rules')}
           </button>
         </>
       }
     >
       <div className="space-y-4">
-        <div role="radiogroup" aria-label="Stacking rule" className="space-y-2">
+        <div role="radiogroup" aria-label={tr('Stacking rule')} className="space-y-2">
           {STACKING_MODES.map(({ value, label, detail }) => (
             <label
               key={value}
@@ -289,7 +290,7 @@ export function StackingDialog({
         </div>
         <div>
           <label htmlFor="stacking-max" className={labelClass}>
-            Highest combined discount (% of the order)
+            {tr('Highest combined discount (% of the order)')}
           </label>
           <input
             id="stacking-max"
@@ -336,7 +337,7 @@ export function DiscountSimulator({
 
   if (!promotion) {
     return (
-      <Panel title="Discount Simulator" icon={Calculator}>
+      <Panel title={tr('Discount Simulator')} icon={Calculator}>
         <p className="rounded-lg bg-field px-3 py-6 text-center text-xs text-muted">
           Publish a promotion to test it against a sample order.
         </p>
@@ -362,12 +363,12 @@ export function DiscountSimulator({
   ]
 
   return (
-    <Panel title="Discount Simulator" subtitle="Test a promotion against a sample order" icon={Calculator}>
+    <Panel title={tr('Discount Simulator')} subtitle={tr('Test a promotion against a sample order')} icon={Calculator}>
       <div className="space-y-3">
         <div className="grid gap-3 sm:grid-cols-2">
           {select('sim-promo', 'Promotion', promotion.id, setPromotionId, options.map(({ id, name, code }) => [id, `${name}${code ? ` (${code})` : ''}`]))}
           <div>
-            <label htmlFor="sim-basket" className={labelClass}>Order subtotal (XAF)</label>
+            <label htmlFor="sim-basket" className={labelClass}>{tr('Order subtotal (XAF)')}</label>
             <input id="sim-basket" type="number" min={0} step={500} value={basket} onChange={(event) => setBasket(Math.max(0, Number(event.target.value)))} className={fieldClass} />
           </div>
           {select('sim-audience', 'Customer', audience, (value) => setAudience(value as Audience), AUDIENCES.filter(({ value }) => value !== 'specific').map(({ value, label }) => [value, value === 'all' ? 'Regular customer' : label]))}
@@ -388,7 +389,7 @@ export function DiscountSimulator({
               </div>
             ))}
             <div className="flex items-baseline justify-between gap-3 border-t border-line pt-2">
-              <dt className="text-sm font-bold text-ink">Customer pays</dt>
+              <dt className="text-sm font-bold text-ink">{tr('Customer pays')}</dt>
               <dd className="text-lg font-extrabold text-brand tabular-nums">{formatXaf(result.payable)}</dd>
             </div>
           </dl>

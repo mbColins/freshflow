@@ -14,6 +14,7 @@ import Menu, { MenuItem } from '../ui/Menu'
 import SegmentedControl from '../ui/SegmentedControl'
 import FilterSelect from './OrderFilterFields'
 import { fieldClass, secondaryButton } from './styles'
+import { tr } from '../../utils/settings'
 
 export type OrdersView = 'table' | 'kanban'
 
@@ -70,8 +71,8 @@ function OrdersToolbar({
           <input
             ref={searchRef}
             type="search"
-            aria-label="Search orders"
-            placeholder="Search by order ID, invoice, customer name, phone number…"
+            aria-label={tr('Search orders')}
+            placeholder={tr('Search by order ID, invoice, customer name, phone number…')}
             value={filters.query}
             onChange={(event) => onChange({ query: event.target.value })}
             className={`${fieldClass} h-10 pr-10 pl-9`}
@@ -106,8 +107,8 @@ function OrdersToolbar({
           className={secondaryButton}
         >
           <SlidersHorizontal className="size-4 text-muted" aria-hidden="true" />
-          <span className="md:hidden">Filters</span>
-          <span className="max-md:hidden">More Filters</span>
+          <span className="md:hidden">{tr('Filters')}</span>
+          <span className="max-md:hidden">{tr('More Filters')}</span>
           {activeCount > 0 && (
             <span className="rounded-full bg-brand px-1.5 text-[10px] font-bold text-white">
               {activeCount}
@@ -121,7 +122,7 @@ function OrdersToolbar({
             onClick={onReset}
             className="rounded-sm text-xs font-semibold text-brand hover:underline focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
           >
-            Reset Filters
+            {tr('Reset Filters')}
           </button>
         )}
 
@@ -172,7 +173,7 @@ function OrdersToolbar({
                 ))}
                 <InlineNameForm
                   label="Name for the current filters"
-                  placeholder="Save current filters as…"
+                  placeholder={tr('Save current filters as…')}
                   disabled={activeCount === 0}
                   className="mt-1 border-t border-line p-1 pt-2"
                   onSave={(name) => {

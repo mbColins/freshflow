@@ -24,6 +24,7 @@ import { formatXaf } from '../../utils/orders'
 import { fieldClass, iconButton, secondaryButton } from '../orders/styles'
 import Menu, { MenuItem } from '../ui/Menu'
 import { StockGauge, StockStatusBadge } from './InventoryBits'
+import { tr } from '../../utils/settings'
 
 const cellClass = 'px-2.5 py-3 align-top'
 const headClass =
@@ -100,8 +101,8 @@ function InventoryTable({
           <input
             ref={searchRef}
             type="search"
-            aria-label="Search inventory"
-            placeholder="Search item, category, supplier, batch or location…"
+            aria-label={tr('Search inventory')}
+            placeholder={tr('Search item, category, supplier, batch or location…')}
             value={filters.query}
             onChange={(event) => onChange({ query: event.target.value })}
             className={`${fieldClass} h-10 pr-10 pl-9`}
@@ -112,12 +113,12 @@ function InventoryTable({
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <select
-            aria-label="Stock status"
+            aria-label={tr('Stock status')}
             value={filters.status}
             onChange={(event) => onChange({ status: event.target.value as StockStatus | '' })}
             className={select}
           >
-            <option value="">All statuses</option>
+            <option value="">{tr('All statuses')}</option>
             {STOCK_STATUSES.map(({ id, label }) => (
               <option key={id} value={id}>
                 {label}
@@ -125,12 +126,12 @@ function InventoryTable({
             ))}
           </select>
           <select
-            aria-label="Supplier"
+            aria-label={tr('Supplier')}
             value={filters.supplier}
             onChange={(event) => onChange({ supplier: event.target.value })}
             className={select}
           >
-            <option value="">All suppliers</option>
+            <option value="">{tr('All suppliers')}</option>
             {suppliers.map((name) => (
               <option key={name}>{name}</option>
             ))}
@@ -142,7 +143,7 @@ function InventoryTable({
             className={`${secondaryButton} ${filters.view === 'reorder' ? 'bg-brand/5 text-brand ring-brand/40' : ''}`}
           >
             <SlidersHorizontal className="size-4 text-muted" aria-hidden="true" />
-            Needs reorder
+            {tr('Needs reorder')}
           </button>
           {filtersActive && (
             <button
@@ -150,7 +151,7 @@ function InventoryTable({
               onClick={onReset}
               className="rounded-sm text-xs font-semibold text-brand hover:underline focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
             >
-              Clear Filters
+              {tr('Clear Filters')}
             </button>
           )}
         </div>
@@ -161,7 +162,7 @@ function InventoryTable({
           <p className="text-sm font-bold text-ink">No inventory items match</p>
           <p className="mt-1 text-xs text-muted">Try clearing the filters above.</p>
           <button type="button" onClick={onReset} className={`${secondaryButton} mt-3`}>
-            Clear Filters
+            {tr('Clear Filters')}
           </button>
         </div>
       ) : (
@@ -170,18 +171,18 @@ function InventoryTable({
             <table className="w-full min-w-[980px] text-xs">
               <thead>
                 <tr>
-                  <th scope="col" className={headClass}>Item</th>
-                  <th scope="col" className={headClass}>Category</th>
-                  <th scope="col" className={headClass}>Current stock</th>
-                  <th scope="col" className={headClass}>Available / reserved</th>
-                  <th scope="col" className={headClass}>Burn rate</th>
+                  <th scope="col" className={headClass}>{tr('Item')}</th>
+                  <th scope="col" className={headClass}>{tr('Category')}</th>
+                  <th scope="col" className={headClass}>{tr('Current stock')}</th>
+                  <th scope="col" className={headClass}>{tr('Available / reserved')}</th>
+                  <th scope="col" className={headClass}>{tr('Burn rate')}</th>
                   {permissions.costs && (
-                    <th scope="col" className={`${headClass} text-right`}>Unit cost / value</th>
+                    <th scope="col" className={`${headClass} text-right`}>{tr('Unit cost / value')}</th>
                   )}
-                  <th scope="col" className={headClass}>Supplier</th>
-                  <th scope="col" className={headClass}>Status</th>
+                  <th scope="col" className={headClass}>{tr('Supplier')}</th>
+                  <th scope="col" className={headClass}>{tr('Status')}</th>
                   <th scope="col" className={`${headClass} right-0 z-20`}>
-                    <span className="sr-only">Actions</span>
+                    <span className="sr-only">{tr('Actions')}</span>
                   </th>
                 </tr>
               </thead>
@@ -313,7 +314,7 @@ function InventoryTable({
                         onClick={() => onStock('add', item.id)}
                         className={`${secondaryButton} h-8 flex-1`}
                       >
-                        Add Stock
+                        {tr('Add Stock')}
                       </button>
                     )}
                     <button
@@ -322,7 +323,7 @@ function InventoryTable({
                       onClick={() => onStock('consume', item.id)}
                       className={`${secondaryButton} h-8 flex-1`}
                     >
-                      Consume
+                      {tr('Consume')}
                     </button>
                   </div>
                 )}

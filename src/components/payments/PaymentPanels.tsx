@@ -40,6 +40,7 @@ import {
 import { fieldClass, primaryButton, secondaryButton } from '../orders/styles'
 import Badge from '../ui/Badge'
 import { PanelEmpty } from '../ui/Panel'
+import { tr } from '../../utils/settings'
 
 const smallButton = `${secondaryButton} h-7 px-2.5 text-[11px]`
 const thClass = 'py-1.5 pr-3 text-left text-[9px] font-bold tracking-wider whitespace-nowrap text-muted uppercase'
@@ -180,12 +181,12 @@ export function CashRegisterBar({
   if (!session) {
     return (
       <Panel
-        title="Cash Register"
-        subtitle="No register is open. Cash payments can only be recorded while one is."
+        title={tr('Cash Register')}
+        subtitle={tr('No register is open. Cash payments can only be recorded while one is.')}
         icon={Banknote}
         action={
           <button type="button" onClick={onOpen} className={primaryButton}>
-            Open Register
+            {tr('Open Register')}
           </button>
         }
       >
@@ -216,15 +217,15 @@ export function CashRegisterBar({
           <div className="flex flex-wrap gap-2">
             {closed ? (
               <button type="button" onClick={onOpen} className={primaryButton}>
-                Open Register
+                {tr('Open Register')}
               </button>
             ) : (
               <>
                 <button type="button" onClick={onAdjust} className={secondaryButton}>
-                  Cash Adjustment
+                  {tr('Cash Adjustment')}
                 </button>
                 <button type="button" onClick={onClose} className={primaryButton}>
-                  Count & Close Session
+                  {tr('Count & Close Session')}
                 </button>
               </>
             )}
@@ -296,7 +297,7 @@ export function ReceivablesPanel({
 
   return (
     <Panel
-      title="Outstanding Payments"
+      title={tr('Outstanding Payments')}
       subtitle={`${formatXaf(sum(open, getOutstanding))} owed across ${open.length} orders`}
       icon={Clock}
       badge={
@@ -317,14 +318,14 @@ export function ReceivablesPanel({
           <table className="w-full min-w-[720px] text-xs">
             <thead>
               <tr>
-                <th scope="col" className={thClass}>Customer</th>
-                <th scope="col" className={thClass}>Order</th>
-                <th scope="col" className={thClass}>Paid of total</th>
-                <th scope="col" className={`${thClass} text-right`}>Outstanding</th>
-                <th scope="col" className={thClass}>Due</th>
-                <th scope="col" className={thClass}>Last reminder</th>
+                <th scope="col" className={thClass}>{tr('Customer')}</th>
+                <th scope="col" className={thClass}>{tr('Order')}</th>
+                <th scope="col" className={thClass}>{tr('Paid of total')}</th>
+                <th scope="col" className={`${thClass} text-right`}>{tr('Outstanding')}</th>
+                <th scope="col" className={thClass}>{tr('Due')}</th>
+                <th scope="col" className={thClass}>{tr('Last reminder')}</th>
                 <th scope="col" className={`${thClass} text-right`}>
-                  <span className="sr-only">Actions</span>
+                  <span className="sr-only">{tr('Actions')}</span>
                 </th>
               </tr>
             </thead>
@@ -382,7 +383,7 @@ export function ReceivablesPanel({
                             onClick={() => onCollect(receivable.id)}
                             className={`${smallButton} font-bold`}
                           >
-                            Collect Payment
+                            {tr('Collect Payment')}
                           </button>
                         )}
                         <button
@@ -390,7 +391,7 @@ export function ReceivablesPanel({
                           onClick={() => onRemind(receivable.id)}
                           className={smallButton}
                         >
-                          Send Reminder
+                          {tr('Send Reminder')}
                         </button>
                       </span>
                     </td>
@@ -435,8 +436,8 @@ export function ReconciliationPanel({
 
   return (
     <Panel
-      title="Reconciliation"
-      subtitle="System expected vs what was actually received"
+      title={tr('Reconciliation')}
+      subtitle={tr('System expected vs what was actually received')}
       badge={
         <Badge tone={variance ? 'danger' : 'success'}>
           {variance ? 'Variance Detected' : 'No variance entered'}
@@ -447,11 +448,11 @@ export function ReconciliationPanel({
         <table className="w-full min-w-[520px] text-xs">
           <thead>
             <tr>
-              <th scope="col" className={thClass}>Method</th>
-              <th scope="col" className={`${thClass} text-right`}>Expected</th>
-              <th scope="col" className={thClass}>Actual received</th>
-              <th scope="col" className={`${thClass} text-right`}>Difference</th>
-              <th scope="col" className={thClass}>Reason</th>
+              <th scope="col" className={thClass}>{tr('Method')}</th>
+              <th scope="col" className={`${thClass} text-right`}>{tr('Expected')}</th>
+              <th scope="col" className={thClass}>{tr('Actual received')}</th>
+              <th scope="col" className={`${thClass} text-right`}>{tr('Difference')}</th>
+              <th scope="col" className={thClass}>{tr('Reason')}</th>
             </tr>
           </thead>
           <tbody>
@@ -468,7 +469,7 @@ export function ReconciliationPanel({
                     inputMode="numeric"
                     disabled={!canReconcile}
                     aria-label={`Actual ${id} received in XAF`}
-                    placeholder="Enter amount"
+                    placeholder={tr('Enter amount')}
                     value={actual[id] ?? ''}
                     onChange={(event) => setActual({ ...actual, [id]: event.target.value })}
                     className={`${fieldClass} h-8 w-36!`}
@@ -518,7 +519,7 @@ export function ReconciliationPanel({
               onClick={onReconcileDigital}
               className={`${smallButton} font-bold`}
             >
-              Reconcile
+              {tr('Reconcile')}
             </button>
           )}
         </div>
@@ -566,8 +567,8 @@ export function ExceptionsPanel({
   const open = exceptions.filter(({ resolved }) => !resolved)
   return (
     <Panel
-      title="Exceptions"
-      subtitle="Payments that don’t match what the system expects"
+      title={tr('Exceptions')}
+      subtitle={tr('Payments that don’t match what the system expects')}
       icon={TriangleAlert}
       badge={open.length > 0 && <Badge tone="danger">{open.length} open</Badge>}
     >
@@ -599,7 +600,7 @@ export function ExceptionsPanel({
               </div>
               <div className="flex shrink-0 gap-1.5">
                 <button type="button" onClick={() => onOpen(exception.txnId)} className={smallButton}>
-                  Investigate
+                  {tr('Investigate')}
                 </button>
                 {canResolve && (
                   <button
@@ -607,7 +608,7 @@ export function ExceptionsPanel({
                     onClick={() => onResolve(exception.id)}
                     className={`${smallButton} font-bold`}
                   >
-                    Resolve
+                    {tr('Resolve')}
                   </button>
                 )}
               </div>
@@ -635,7 +636,7 @@ export function RefundsPanel({
   onDecide: (id: string, approve: boolean) => void
 }) {
   return (
-    <Panel title="Refunds" icon={RotateCcw}>
+    <Panel title={tr('Refunds')} icon={RotateCcw}>
       {refunds.length === 0 ? (
         <PanelEmpty>No refunds today.</PanelEmpty>
       ) : (
@@ -643,13 +644,13 @@ export function RefundsPanel({
           <table className="w-full min-w-[720px] text-xs">
             <thead>
               <tr>
-                <th scope="col" className={thClass}>Refund</th>
-                <th scope="col" className={thClass}>Customer & order</th>
-                <th scope="col" className={`${thClass} text-right`}>Original</th>
-                <th scope="col" className={`${thClass} text-right`}>Refund</th>
-                <th scope="col" className={thClass}>Reason</th>
-                <th scope="col" className={thClass}>Requested / approved</th>
-                <th scope="col" className={thClass}>Status</th>
+                <th scope="col" className={thClass}>{tr('Refund')}</th>
+                <th scope="col" className={thClass}>{tr('Customer & order')}</th>
+                <th scope="col" className={`${thClass} text-right`}>{tr('Original')}</th>
+                <th scope="col" className={`${thClass} text-right`}>{tr('Refund')}</th>
+                <th scope="col" className={thClass}>{tr('Reason')}</th>
+                <th scope="col" className={thClass}>{tr('Requested / approved')}</th>
+                <th scope="col" className={thClass}>{tr('Status')}</th>
               </tr>
             </thead>
             <tbody>
@@ -686,14 +687,14 @@ export function RefundsPanel({
                             onClick={() => onDecide(refund.id, true)}
                             className={`${smallButton} font-bold`}
                           >
-                            Approve
+                            {tr('Approve')}
                           </button>
                           <button
                             type="button"
                             onClick={() => onDecide(refund.id, false)}
                             className={smallButton}
                           >
-                            Reject
+                            {tr('Reject')}
                           </button>
                         </span>
                       ) : (
@@ -722,7 +723,7 @@ const PROVIDER_STATUS: Record<PaymentProvider['status'], { label: string; tone: 
 
 export function ProvidersPanel({ providers, loading }: { providers: PaymentProvider[]; loading: boolean }) {
   return (
-    <Panel title="Payment Providers" subtitle="Configured for this branch">
+    <Panel title={tr('Payment Providers')} subtitle={tr('Configured for this branch')}>
       {loading ? (
         <ul className="animate-pulse space-y-2" aria-busy="true">
           {[0, 1, 2].map((key) => (
@@ -778,7 +779,7 @@ export function PerformanceAndRisk({
   const flagged = transactions.filter(({ reviewReason }) => reviewReason)
 
   return (
-    <Panel title="Payment Performance" subtitle="Computed from today’s transactions">
+    <Panel title={tr('Payment Performance')} subtitle={tr('Computed from today’s transactions')}>
       <ul className="space-y-2.5">
         {metrics.map(([label, value]) => (
           <li key={label} className="text-xs">
@@ -837,17 +838,17 @@ export function BranchComparison({
     }
   })
   return (
-    <Panel title="Branch Financial Comparison" subtitle="Money collected and still owed, by branch">
+    <Panel title={tr('Branch Financial Comparison')} subtitle={tr('Money collected and still owed, by branch')}>
       <div className="relative overflow-x-auto">
         <table className="w-full min-w-[560px] text-xs">
           <thead>
             <tr>
-              <th scope="col" className={thClass}>Branch</th>
-              <th scope="col" className={`${thClass} text-right`}>Revenue</th>
-              <th scope="col" className={`${thClass} text-right`}>Transactions</th>
-              <th scope="col" className={`${thClass} text-right`}>Outstanding</th>
-              <th scope="col" className={`${thClass} text-right`}>Refunds</th>
-              <th scope="col" className={`${thClass} text-right`}>Avg transaction</th>
+              <th scope="col" className={thClass}>{tr('Branch')}</th>
+              <th scope="col" className={`${thClass} text-right`}>{tr('Revenue')}</th>
+              <th scope="col" className={`${thClass} text-right`}>{tr('Transactions')}</th>
+              <th scope="col" className={`${thClass} text-right`}>{tr('Outstanding')}</th>
+              <th scope="col" className={`${thClass} text-right`}>{tr('Refunds')}</th>
+              <th scope="col" className={`${thClass} text-right`}>{tr('Avg transaction')}</th>
             </tr>
           </thead>
           <tbody>
@@ -879,7 +880,7 @@ export function BranchComparison({
 
 export function AuditTrail({ entries }: { entries: AuditEntry[] }) {
   return (
-    <Panel title="Audit Trail" subtitle="Every financial action, newest first">
+    <Panel title={tr('Audit Trail')} subtitle={tr('Every financial action, newest first')}>
       <ol className="max-h-72 space-y-2 overflow-y-auto pr-1">
         {entries.map((entry, index) => (
           <li

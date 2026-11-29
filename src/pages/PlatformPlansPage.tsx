@@ -20,6 +20,7 @@ import { NETWORK_ERROR_MESSAGE, errorMessage, serverMessage } from '../utils/api
 import { formatXaf } from '../utils/orders'
 import { annualSavingPct, limitLabel } from '../utils/platformPlans'
 import { getMrr } from '../utils/tenants'
+import { tr } from '../utils/settings'
 
 const TOAST_MS = 4000
 const NO_PLANS: PlatformPlan[] = []
@@ -150,12 +151,12 @@ function PlatformPlansPage() {
     <>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-ink">Subscription Plans</h1>
+          <h1 className="text-xl font-bold text-ink">{tr('Subscription Plans')}</h1>
           <p className="text-xs text-muted">The plans businesses subscribe to on the platform, what they include and what they bring in.</p>
         </div>
         <button type="button" onClick={() => setForm({ code: '' })} className={primaryButton}>
           <Plus className="size-4" aria-hidden="true" />
-          New Plan
+          {tr('New Plan')}
         </button>
       </div>
 
@@ -175,7 +176,7 @@ function PlatformPlansPage() {
         </div>
       ) : isError && plans.length === 0 ? (
         <div role="alert" className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
-          <h2 className="text-sm font-bold text-ink">Couldn’t load the plans</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('Couldn’t load the plans')}</h2>
           <p className="max-w-md text-xs text-muted">
             {serverMessage(loadError) ??
               (errorMessage(loadError, 'The server refused the request.') ?? NETWORK_ERROR_MESSAGE)}
@@ -187,10 +188,10 @@ function PlatformPlansPage() {
         </div>
       ) : plans.length === 0 ? (
         <div className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
-          <h2 className="text-sm font-bold text-ink">No plans yet</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('No plans yet')}</h2>
           <p className="text-xs text-muted">Create a plan before adding tenants.</p>
           <button type="button" onClick={() => setForm({ code: '' })} className={`${secondaryButton} mt-2`}>
-            New Plan
+            {tr('New Plan')}
           </button>
         </div>
       ) : (
@@ -254,7 +255,7 @@ function PlatformPlansPage() {
                   )}
                 </ul>
 
-                <ul className="flex flex-wrap gap-1.5" aria-label="Modules">
+                <ul className="flex flex-wrap gap-1.5" aria-label={tr('Modules')}>
                   {plan.enabledFeatures.map((module) => (
                     <li key={module} className="flex items-center gap-1 rounded-full bg-brand/10 px-2 py-0.5 text-[10px] font-semibold text-brand">
                       <Check className="size-3" aria-hidden="true" />

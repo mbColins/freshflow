@@ -28,6 +28,7 @@ import { fieldClass, iconButton, secondaryButton } from '../orders/styles'
 import Badge from '../ui/Badge'
 import Menu, { MenuItem } from '../ui/Menu'
 import { JobPriorityBadge, JobStatusBadge, JobTypeIcon } from './LogisticsBits'
+import { tr } from '../../utils/settings'
 
 const cellClass = 'px-2.5 py-3 align-top'
 const headClass =
@@ -94,7 +95,7 @@ function LogisticsTable({
           </h2>
           <button type="button" onClick={() => onExport(jobs)} className={`${secondaryButton} h-8`}>
             <Download className="size-3.5 text-muted" aria-hidden="true" />
-            Export
+            {tr('Export')}
           </button>
         </div>
         <div className="relative">
@@ -105,8 +106,8 @@ function LogisticsTable({
           <input
             ref={searchRef}
             type="search"
-            aria-label="Search dispatch jobs"
-            placeholder="Search by delivery ID, order, customer, phone, address or driver…"
+            aria-label={tr('Search dispatch jobs')}
+            placeholder={tr('Search by delivery ID, order, customer, phone, address or driver…')}
             value={filters.query}
             onChange={(event) => onChange({ query: event.target.value })}
             className={`${fieldClass} h-10 pr-10 pl-9`}
@@ -117,26 +118,26 @@ function LogisticsTable({
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <select
-            aria-label="Pickup or delivery"
+            aria-label={tr('Pickup or delivery')}
             value={filters.type}
             onChange={(event) =>
               onChange({ type: event.target.value as LogisticsFilters['type'] })
             }
             className={select}
           >
-            <option value="">Pickups & deliveries</option>
-            <option value="pickup">Pickups</option>
-            <option value="delivery">Deliveries</option>
+            <option value="">{tr('Pickups & deliveries')}</option>
+            <option value="pickup">{tr('Pickups')}</option>
+            <option value="delivery">{tr('Deliveries')}</option>
           </select>
           <select
-            aria-label="Status"
+            aria-label={tr('Status')}
             value={filters.status}
             onChange={(event) =>
               onChange({ status: event.target.value as LogisticsFilters['status'] })
             }
             className={select}
           >
-            <option value="">All statuses</option>
+            <option value="">{tr('All statuses')}</option>
             {JOB_STATUSES.filter(({ id }) => id !== 'received').map(({ id }) => (
               <option key={id} value={id}>
                 {STATUS_LABELS[id][filters.type || 'delivery']}
@@ -144,25 +145,25 @@ function LogisticsTable({
             ))}
           </select>
           <select
-            aria-label="Zone"
+            aria-label={tr('Zone')}
             value={filters.zone}
             onChange={(event) => onChange({ zone: event.target.value })}
             className={select}
           >
-            <option value="">All zones</option>
+            <option value="">{tr('All zones')}</option>
             {ZONES.map(({ name }) => (
               <option key={name}>{name}</option>
             ))}
           </select>
           <select
-            aria-label="Priority"
+            aria-label={tr('Priority')}
             value={filters.priority}
             onChange={(event) =>
               onChange({ priority: event.target.value as LogisticsFilters['priority'] })
             }
             className={select}
           >
-            <option value="">Any priority</option>
+            <option value="">{tr('Any priority')}</option>
             {PRIORITIES.map(({ id, label }) => (
               <option key={id} value={id}>
                 {label}
@@ -170,12 +171,12 @@ function LogisticsTable({
             ))}
           </select>
           <select
-            aria-label="Driver"
+            aria-label={tr('Driver')}
             value={filters.driverId}
             onChange={(event) => onChange({ driverId: event.target.value })}
             className={select}
           >
-            <option value="">All drivers</option>
+            <option value="">{tr('All drivers')}</option>
             {drivers.map(({ id, name }) => (
               <option key={id} value={id}>
                 {name}
@@ -188,7 +189,7 @@ function LogisticsTable({
               onClick={onReset}
               className="rounded-sm text-xs font-semibold text-brand hover:underline focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
             >
-              Clear Filters
+              {tr('Clear Filters')}
             </button>
           )}
         </div>
@@ -197,7 +198,7 @@ function LogisticsTable({
       {selected.length > 0 && (
         <div
           role="region"
-          aria-label="Bulk actions"
+          aria-label={tr('Bulk actions')}
           className="flex flex-wrap items-center gap-2 rounded-xl bg-ink px-3 py-2.5 text-white"
         >
           <p className="mr-2 text-xs font-bold">Selected: {selected.length}</p>
@@ -207,7 +208,7 @@ function LogisticsTable({
             className={bulkActionClass}
           >
             <UserCog className="size-3.5" aria-hidden="true" />
-            Assign Driver
+            {tr('Assign Driver')}
           </button>
           {onSetPriority && (
             <Menu
@@ -237,7 +238,7 @@ function LogisticsTable({
           )}
           <button type="button" onClick={() => onExport(selected)} className={bulkActionClass}>
             <Download className="size-3.5" aria-hidden="true" />
-            Export
+            {tr('Export')}
           </button>
           <button
             type="button"
@@ -245,12 +246,12 @@ function LogisticsTable({
             className={`${bulkActionClass} bg-danger/80 hover:bg-danger`}
           >
             <Ban className="size-3.5" aria-hidden="true" />
-            Cancel
+            {tr('Cancel')}
           </button>
           <button
             type="button"
             onClick={onClearSelection}
-            aria-label="Clear selection"
+            aria-label={tr('Clear selection')}
             className={`${bulkActionClass} ml-auto w-8 justify-center px-0`}
           >
             <X className="size-4" aria-hidden="true" />
@@ -263,7 +264,7 @@ function LogisticsTable({
           <p className="text-sm font-bold text-ink">No dispatch jobs match</p>
           <p className="mt-1 text-xs text-muted">Try clearing the filters above.</p>
           <button type="button" onClick={onReset} className={`${secondaryButton} mt-3`}>
-            Clear Filters
+            {tr('Clear Filters')}
           </button>
         </div>
       ) : (
@@ -275,22 +276,22 @@ function LogisticsTable({
                   <th scope="col" className={`${headClass} w-8`}>
                     <input
                       type="checkbox"
-                      aria-label="Select all jobs"
+                      aria-label={tr('Select all jobs')}
                       checked={allSelected}
                       onChange={(event) => onToggleAll(event.target.checked)}
                       className="size-4 accent-brand"
                     />
                   </th>
-                  <th scope="col" className={headClass}>Dispatch ID</th>
-                  <th scope="col" className={headClass}>Customer & location</th>
-                  <th scope="col" className={headClass}>Driver</th>
-                  <th scope="col" className={headClass}>Window / ETA</th>
-                  <th scope="col" className={`${headClass} text-right`}>Distance</th>
-                  <th scope="col" className={headClass}>Priority</th>
-                  <th scope="col" className={headClass}>Payment</th>
-                  <th scope="col" className={headClass}>Status</th>
+                  <th scope="col" className={headClass}>{tr('Dispatch ID')}</th>
+                  <th scope="col" className={headClass}>{tr('Customer & location')}</th>
+                  <th scope="col" className={headClass}>{tr('Driver')}</th>
+                  <th scope="col" className={headClass}>{tr('Window / ETA')}</th>
+                  <th scope="col" className={`${headClass} text-right`}>{tr('Distance')}</th>
+                  <th scope="col" className={headClass}>{tr('Priority')}</th>
+                  <th scope="col" className={headClass}>{tr('Payment')}</th>
+                  <th scope="col" className={headClass}>{tr('Status')}</th>
                   <th scope="col" className={`${headClass} right-0 z-20`}>
-                    <span className="sr-only">Actions</span>
+                    <span className="sr-only">{tr('Actions')}</span>
                   </th>
                 </tr>
               </thead>
@@ -418,7 +419,7 @@ function LogisticsTable({
                                   className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-ink hover:bg-field"
                                 >
                                   <Phone className="size-4 text-muted" aria-hidden="true" />
-                                  Contact Driver
+                                  {tr('Contact Driver')}
                                 </a>
                               )}
                             </>
@@ -454,7 +455,7 @@ function LogisticsTable({
                       </span>
                       <span className="block text-[11px] text-muted">
                         {formatClock(job.scheduledAt)} · {driver?.name ?? 'Unassigned'} ·{' '}
-                        {job.distanceKm} km
+                        {job.distanceKm} {tr('km')}
                       </span>
                     </span>
                   </button>

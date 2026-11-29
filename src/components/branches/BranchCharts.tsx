@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { formatRevenue } from '../../utils/branches'
+import { tr } from '../../utils/settings'
 
 // Validated chart colours: series blue, with the comparison period in recessive grey
 const CURRENT_COLOR = '#2a78d6'
@@ -133,9 +134,9 @@ export function RevenueChart({
         <caption>Revenue by period</caption>
         <thead>
           <tr>
-            <th scope="col">Period</th>
-            <th scope="col">Current</th>
-            {previous && <th scope="col">Previous</th>}
+            <th scope="col">{tr('Period')}</th>
+            <th scope="col">{tr('Current')}</th>
+            {previous && <th scope="col">{tr('Previous')}</th>}
           </tr>
         </thead>
         <tbody>

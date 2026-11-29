@@ -62,6 +62,7 @@ import {
 } from '../utils/customers'
 import type { CustomerSortKey } from '../utils/customers'
 import { downloadFile, formatXaf } from '../utils/orders'
+import { tr } from '../utils/settings'
 
 const PAGE_SIZES = [10, 25, 50]
 const TOAST_MS = 4000
@@ -283,7 +284,7 @@ function CustomersPage() {
         >
           <CircleAlert className="size-8 text-danger" aria-hidden="true" />
           <h2 className="text-sm font-bold text-ink">
-            Unable to load customer information.
+            {tr('Unable to load customer information.')}
           </h2>
           <button
             type="button"
@@ -294,7 +295,7 @@ function CustomersPage() {
             className={`${primaryButton} mt-2`}
           >
             <RefreshCw className="size-4" aria-hidden="true" />
-            Retry
+            {tr('Retry')}
           </button>
         </div>
       )}
@@ -394,7 +395,7 @@ function CustomersPage() {
                     onClick={() => replaceFilters(EMPTY_CUSTOMER_FILTERS)}
                     className={secondaryButton}
                   >
-                    Clear Search
+                    {tr('Clear Search')}
                   </button>
                 )}
                 {permissions.edit && (
@@ -404,7 +405,7 @@ function CustomersPage() {
                     className={primaryButton}
                   >
                     <UserPlus className="size-4" aria-hidden="true" />
-                    Add Customer
+                    {tr('Add Customer')}
                   </button>
                 )}
               </div>
@@ -469,7 +470,7 @@ function CustomersPage() {
                     type="button"
                     onClick={() => setPage(currentPage - 1)}
                     disabled={currentPage === 1}
-                    aria-label="Previous page"
+                    aria-label={tr('Previous page')}
                     className={`${secondaryButton} h-8 w-8 px-0`}
                   >
                     <ChevronLeft className="size-4" aria-hidden="true" />
@@ -481,7 +482,7 @@ function CustomersPage() {
                     type="button"
                     onClick={() => setPage(currentPage + 1)}
                     disabled={currentPage === pageCount}
-                    aria-label="Next page"
+                    aria-label={tr('Next page')}
                     className={`${secondaryButton} h-8 w-8 px-0`}
                   >
                     <ChevronRight className="size-4" aria-hidden="true" />
@@ -500,7 +501,7 @@ function CustomersPage() {
           className={`${primaryButton} fixed right-4 bottom-4 z-20 h-12 rounded-full px-5 shadow-lg md:hidden`}
         >
           <UserPlus className="size-4" aria-hidden="true" />
-          Add Customer
+          {tr('Add Customer')}
         </button>
       )}
 

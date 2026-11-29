@@ -28,6 +28,7 @@ import StatTile from '../ui/StatTile'
 import { Gauge, JobProgress, MaintenanceBadge, SeverityBadge } from './MachineBits'
 import { DowntimePanel } from './MachinesListParts'
 import type { MachineDialogName } from './MachinesListParts'
+import { tr } from '../../utils/settings'
 
 export type MachineTabProps = {
   machine: Machine
@@ -54,8 +55,8 @@ function UtilizationChart({ machine, now }: { machine: Machine; now: number }) {
   const rows = getUtilizationSeries(machine, range, now)
   return (
     <Panel
-      title="Machine Utilization"
-      subtitle="Share of time operating, idle, in maintenance and down"
+      title={tr('Machine Utilization')}
+      subtitle={tr('Share of time operating, idle, in maintenance and down')}
       action={<SegmentedControl label="Utilization period" options={UTILIZATION_RANGES} value={range} onChange={setRange} />}
     >
       <figure className="relative">
@@ -106,7 +107,7 @@ function UtilizationChart({ machine, now }: { machine: Machine; now: number }) {
           <caption>Utilization by period, percent of time</caption>
           <thead>
             <tr>
-              <th scope="col">Period</th>
+              <th scope="col">{tr('Period')}</th>
               {TIME_SERIES.map(({ key, label }) => (
                 <th key={key} scope="col">{label}</th>
               ))}
@@ -143,7 +144,7 @@ export function OverviewTab({ machine, now, permissions, actions, run, onDialog,
   return (
     <div className="space-y-4">
       <div className="grid gap-4 lg:grid-cols-2">
-        <Panel title="Current Job" badge={job && <Badge tone={job.paused ? 'warning' : 'success'}>{job.paused ? 'Paused' : 'In progress'}</Badge>}>
+        <Panel title={tr('Current Job')} badge={job && <Badge tone={job.paused ? 'warning' : 'success'}>{job.paused ? 'Paused' : 'In progress'}</Badge>}>
           {!job ? (
             <div className="space-y-3">
               <PanelEmpty>
@@ -152,7 +153,7 @@ export function OverviewTab({ machine, now, permissions, actions, run, onDialog,
               {permissions.manage && isOperational(machine) && (
                 <button type="button" onClick={() => onDialog('assign')} className={primaryButton}>
                   <Plus className="size-4" aria-hidden="true" />
-                  Assign Job
+                  {tr('Assign Job')}
                 </button>
               )}
             </div>
@@ -178,7 +179,7 @@ export function OverviewTab({ machine, now, permissions, actions, run, onDialog,
               </dl>
               <JobProgress job={job} />
               <Link to="/orders" className={`${secondaryButton} w-fit`}>
-                Open Orders
+                {tr('Open Orders')}
               </Link>
               {permissions.manage && (
                 <div className="rounded-lg p-3 ring-1 ring-warning/40">
@@ -210,7 +211,7 @@ export function OverviewTab({ machine, now, permissions, actions, run, onDialog,
                         onClick={() => run(() => actions.complete(machine.uuid), `Cycle completed on ${machine.name}`)}
                         className={primaryButton}
                       >
-                        Complete Cycle
+                        {tr('Complete Cycle')}
                       </button>
                     )}
                     <button
@@ -231,7 +232,7 @@ export function OverviewTab({ machine, now, permissions, actions, run, onDialog,
                       className={`${secondaryButton} text-danger ring-danger/40 hover:bg-danger/10`}
                     >
                       <CircleStop className="size-4" aria-hidden="true" />
-                      Stop Machine
+                      {tr('Stop Machine')}
                     </button>
                   </div>
                 </div>
@@ -241,7 +242,7 @@ export function OverviewTab({ machine, now, permissions, actions, run, onDialog,
         </Panel>
 
         <div className="space-y-4">
-          <Panel title="Today’s Workload" subtitle={`${planned} cycles planned`}>
+          <Panel title={tr('Today’s Workload')} subtitle={`${planned} cycles planned`}>
             <div className="flex h-3 gap-0.5 overflow-hidden rounded-full bg-field" aria-hidden="true">
               {machine.cyclesToday > 0 && <span className="rounded-full bg-success" style={{ flexGrow: machine.cyclesToday }} />}
               {job && <span className="rounded-full bg-brand" style={{ flexGrow: 1 }} />}
@@ -266,7 +267,7 @@ export function OverviewTab({ machine, now, permissions, actions, run, onDialog,
             </dl>
           </Panel>
 
-          <Panel title="Upcoming Jobs" badge={queue.length > 0 && <Badge tone="brand">{queue.length}</Badge>}>
+          <Panel title={tr('Upcoming Jobs')} badge={queue.length > 0 && <Badge tone="brand">{queue.length}</Badge>}>
             {queue.length === 0 ? (
               <PanelEmpty>No jobs are queued on this machine.</PanelEmpty>
             ) : (
@@ -307,7 +308,7 @@ export function OverviewTab({ machine, now, permissions, actions, run, onDialog,
 
       <div className="grid gap-4 lg:grid-cols-2">
         <UtilizationChart machine={machine} now={now} />
-        <Panel title="Performance">
+        <Panel title={tr('Performance')}>
           <div className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
             <Gauge label="Utilization rate" value={machine.utilization} />
             <Gauge label="Availability" value={machine.availability} />
@@ -340,13 +341,13 @@ export function MaintenanceTab({ machine, now, permissions, actions, run, onDial
   return (
     <div className="space-y-4">
       <Panel
-        title="Maintenance"
+        title={tr('Maintenance')}
         action={
           permissions.maintain &&
           machine.status !== 'retired' && (
             <button type="button" onClick={() => onDialog('maintenance')} className={primaryButton}>
               <Plus className="size-4" aria-hidden="true" />
-              Schedule Maintenance
+              {tr('Schedule Maintenance')}
             </button>
           )
         }
@@ -363,7 +364,7 @@ export function MaintenanceTab({ machine, now, permissions, actions, run, onDial
         </div>
       </Panel>
 
-      <Panel title="Schedule & History" subtitle="Planned work first, then completed work">
+      <Panel title={tr('Schedule & History')} subtitle={tr('Planned work first, then completed work')}>
         {log.length === 0 ? (
           <PanelEmpty>No maintenance scheduled.</PanelEmpty>
         ) : (
@@ -371,14 +372,14 @@ export function MaintenanceTab({ machine, now, permissions, actions, run, onDial
             <table className="w-full min-w-[720px] text-left text-xs">
               <thead className={headClass}>
                 <tr>
-                  <th scope="col" className="py-2 pr-3">Date</th>
-                  <th scope="col" className="py-2 pr-3">Type</th>
-                  <th scope="col" className="py-2 pr-3">Technician</th>
-                  <th scope="col" className="py-2 pr-3 text-right">Duration</th>
-                  <th scope="col" className="py-2 pr-3 text-right">Cost</th>
-                  <th scope="col" className="py-2 pr-3">Description</th>
-                  <th scope="col" className="py-2 pr-3">Status</th>
-                  {permissions.maintain && <th scope="col" className="py-2 text-right"><span className="sr-only">Actions</span></th>}
+                  <th scope="col" className="py-2 pr-3">{tr('Date')}</th>
+                  <th scope="col" className="py-2 pr-3">{tr('Type')}</th>
+                  <th scope="col" className="py-2 pr-3">{tr('Technician')}</th>
+                  <th scope="col" className="py-2 pr-3 text-right">{tr('Duration')}</th>
+                  <th scope="col" className="py-2 pr-3 text-right">{tr('Cost')}</th>
+                  <th scope="col" className="py-2 pr-3">{tr('Description')}</th>
+                  <th scope="col" className="py-2 pr-3">{tr('Status')}</th>
+                  {permissions.maintain && <th scope="col" className="py-2 text-right"><span className="sr-only">{tr('Actions')}</span></th>}
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
@@ -399,11 +400,11 @@ export function MaintenanceTab({ machine, now, permissions, actions, run, onDial
                             <span className="inline-flex gap-1.5">
                               {entry.status !== 'In Progress' && (
                                 <button type="button" onClick={() => run(() => actions.startMaintenance(machine.uuid, entry.id), `${entry.type} started`)} className={`${secondaryButton} h-7`}>
-                                  Start
+                                  {tr('Start')}
                                 </button>
                               )}
                               <button type="button" onClick={() => run(() => actions.completeMaintenance(machine.uuid, entry.id), `${entry.type} marked completed`)} className={`${secondaryButton} h-7`}>
-                                Mark completed
+                                {tr('Mark completed')}
                               </button>
                               {entry.status !== 'In Progress' && (
                                 <button
@@ -411,7 +412,7 @@ export function MaintenanceTab({ machine, now, permissions, actions, run, onDial
                                   onClick={() => run(() => actions.cancelMaintenance(machine.uuid, entry.id), `${entry.type} cancelled`)}
                                   className={`${secondaryButton} h-7 text-danger`}
                                 >
-                                  Cancel
+                                  {tr('Cancel')}
                                 </button>
                               )}
                             </span>
@@ -437,9 +438,9 @@ function ResolveFaultForm({ onSave, onCancel }: { onSave: (text: string) => void
   const text = useWatch({ control, name: 'text' })
   return (
     <form className="mt-2 flex flex-wrap gap-2" onSubmit={handleSubmit((values) => onSave(values.text.trim()))}>
-      <input autoFocus aria-label="What fixed it" placeholder="What fixed it?" {...register('text', { validate: (value) => value.trim() !== '' })} className={`${fieldClass} min-w-40 flex-1 bg-white`} />
-      <button type="submit" disabled={!text.trim()} className={primaryButton}>Save resolution</button>
-      <button type="button" onClick={onCancel} className={secondaryButton}>Cancel</button>
+      <input autoFocus aria-label={tr('What fixed it')} placeholder={tr('What fixed it?')} {...register('text', { validate: (value) => value.trim() !== '' })} className={`${fieldClass} min-w-40 flex-1 bg-white`} />
+      <button type="submit" disabled={!text.trim()} className={primaryButton}>{tr('Save resolution')}</button>
+      <button type="button" onClick={onCancel} className={secondaryButton}>{tr('Cancel')}</button>
     </form>
   )
 }
@@ -448,13 +449,13 @@ export function FaultsTab({ machine, permissions, actions, run, onDialog }: Mach
   const [resolvingId, setResolvingId] = useState<string | null>(null)
   return (
     <Panel
-      title="Fault History"
+      title={tr('Fault History')}
       subtitle={`${machine.faults.filter(({ status }) => status !== 'Resolved').length} open · ${machine.faults.length} on record`}
       action={
         machine.status !== 'retired' && (
           <button type="button" onClick={() => onDialog('fault')} className={`${secondaryButton} text-danger`}>
             <TriangleAlert className="size-4" aria-hidden="true" />
-            Report Fault
+            {tr('Report Fault')}
           </button>
         )
       }
@@ -489,7 +490,7 @@ export function FaultsTab({ machine, permissions, actions, run, onDialog }: Mach
                     />
                   ) : (
                     <button type="button" onClick={() => setResolvingId(fault.id)} className={`${secondaryButton} mt-2 h-8`}>
-                      Mark resolved
+                      {tr('Mark resolved')}
                     </button>
                   )
                 )}
@@ -518,7 +519,7 @@ export function AnalyticsTab({ machine, machines, permissions }: MachineTabProps
   return (
     <div className="space-y-4">
       <div className="grid gap-4 lg:grid-cols-2">
-        <Panel title="Energy & Resources" subtitle="Per cycle, against other machines of the same type">
+        <Panel title={tr('Energy & Resources')} subtitle={tr('Per cycle, against other machines of the same type')}>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             <StatTile label="Energy per cycle" value={`${machine.energyPerCycle} kWh`} note={`${energyDelta >= 0 ? '+' : '−'}${Math.abs(energyDelta).toFixed(0)}% vs similar`} />
             <StatTile label="Water per cycle" value={`${machine.specs.waterL} L`} />
@@ -537,7 +538,7 @@ export function AnalyticsTab({ machine, machines, permissions }: MachineTabProps
         </Panel>
 
         {permissions.financials && (
-          <Panel title="Cost & Return" subtitle="Since the machine was purchased">
+          <Panel title={tr('Cost & Return')} subtitle={tr('Since the machine was purchased')}>
             <ul className="space-y-2">
               {costRows.map(([label, value]) => (
                 <li key={label} className="grid grid-cols-[6rem_1fr_5.5rem] items-center gap-2 text-xs" title={`${label}: ${formatXaf(value)}`}>
@@ -558,7 +559,7 @@ export function AnalyticsTab({ machine, machines, permissions }: MachineTabProps
           </Panel>
         )}
       </div>
-      <DowntimePanel machines={[machine]} subtitle="Recorded faults and maintenance for this machine" />
+      <DowntimePanel machines={[machine]} subtitle={tr('Recorded faults and maintenance for this machine')} />
     </div>
   )
 }
@@ -569,7 +570,7 @@ export function ActivityTab({ machine, branchName }: MachineTabProps) {
   return (
     <div className="grid gap-4 lg:grid-cols-3">
       <div className="min-w-0 lg:col-span-2">
-        <Panel title="Activity History">
+        <Panel title={tr('Activity History')}>
           {machine.activity.length === 0 ? (
             <PanelEmpty>No machine activity recorded.</PanelEmpty>
           ) : (
@@ -588,7 +589,7 @@ export function ActivityTab({ machine, branchName }: MachineTabProps) {
           )}
         </Panel>
       </div>
-      <Panel title="Transfer History">
+      <Panel title={tr('Transfer History')}>
         {machine.transfers.length === 0 ? (
           <PanelEmpty>This machine has never been moved between branches.</PanelEmpty>
         ) : (
@@ -623,7 +624,7 @@ export function DetailsTab({ machine, branchName }: MachineTabProps) {
   )
   return (
     <div className="grid gap-4 lg:grid-cols-2">
-      <Panel title="Identification">
+      <Panel title={tr('Identification')}>
         {rows([
           ['Machine ID', machine.id],
           ['Type', machine.type],
@@ -634,7 +635,7 @@ export function DetailsTab({ machine, branchName }: MachineTabProps) {
           ['Description', machine.description],
         ])}
       </Panel>
-      <Panel title="Location">
+      <Panel title={tr('Location')}>
         {rows([
           ['Branch', branchName(machine.branchId)],
           ['Area', machine.area],
@@ -644,7 +645,7 @@ export function DetailsTab({ machine, branchName }: MachineTabProps) {
           <p className={sectionTitle}>Machine link</p>
           <p className="mt-1 text-[11px] text-muted">Opens this machine on a phone for status, fault reporting and history. Print it as a label for the machine.</p>
           <div className="mt-2 flex gap-2">
-            <input readOnly aria-label="Machine link" value={link} onFocus={(event) => event.target.select()} className={`${fieldClass} font-mono text-[11px]`} />
+            <input readOnly aria-label={tr('Machine link')} value={link} onFocus={(event) => event.target.select()} className={`${fieldClass} font-mono text-[11px]`} />
             <button
               type="button"
               onClick={async () => {
@@ -663,7 +664,7 @@ export function DetailsTab({ machine, branchName }: MachineTabProps) {
           </div>
         </div>
       </Panel>
-      <Panel title="Specifications">
+      <Panel title={tr('Specifications')}>
         {rows([
           ['Capacity', `${machine.specs.capacityKg} kg`],
           ['Power consumption', `${machine.specs.powerKw} kW`],
@@ -674,7 +675,7 @@ export function DetailsTab({ machine, branchName }: MachineTabProps) {
           ['Warranty', machine.specs.warrantyEnd ? `Until ${formatDay(machine.specs.warrantyEnd, true)}` : 'None recorded'],
         ])}
       </Panel>
-      <Panel title="Capabilities">
+      <Panel title={tr('Capabilities')}>
         {machine.capabilities.length === 0 ? (
           <PanelEmpty>No capabilities recorded.</PanelEmpty>
         ) : (

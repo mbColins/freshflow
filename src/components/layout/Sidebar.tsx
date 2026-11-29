@@ -33,7 +33,7 @@ import useCurrentUser from '../../hooks/useCurrentUser'
 import useSettings from '../../hooks/useSettings'
 import { useLogoutMutation } from '../../services/authApi'
 import { useGetUnreadCountQuery } from '../../services/inAppNotificationApi'
-import { translate } from '../../utils/settings'
+import { translate, tr } from '../../utils/settings'
 
 type NavItem = {
   label: string
@@ -188,7 +188,7 @@ function Sidebar({
         </div>
 
         <nav
-          aria-label="Main"
+          aria-label={tr('Main')}
           className="flex-1 space-y-4 overflow-y-auto px-2 py-3"
         >
           {NAV_GROUPS.map((group) => ({ ...group, items: group.items.filter(({ menu }) => me.canOpen(menu)) }))

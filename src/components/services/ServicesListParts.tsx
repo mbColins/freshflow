@@ -47,6 +47,7 @@ import InlineNameForm from '../ui/InlineNameForm'
 import Menu from '../ui/Menu'
 import Modal from '../ui/Modal'
 import SegmentedControl from '../ui/SegmentedControl'
+import { tr } from '../../utils/settings'
 
 // ---------- KPI cards ----------
 
@@ -182,7 +183,7 @@ export function CategoryNav({
 }) {
   return (
     <nav
-      aria-label="Service categories"
+      aria-label={tr('Service categories')}
       className="flex items-center gap-2 overflow-x-auto pb-0.5"
     >
       <button
@@ -191,7 +192,7 @@ export function CategoryNav({
         onClick={() => onSelect('')}
         className={`${chipClass} ${selected === '' ? 'bg-brand text-white' : 'bg-white text-ink ring-1 ring-line hover:bg-field'}`}
       >
-        All
+        {tr('All')}
         <span className="tabular-nums opacity-70">{services.length}</span>
       </button>
       {categories.map((category) => {
@@ -232,7 +233,7 @@ export function CategoryNav({
             <InlineNameForm
               autoFocus
               label="Category name"
-              placeholder="Category name…"
+              placeholder={tr('Category name…')}
               submitLabel="Add"
               className="w-64 p-1"
               onSave={(name) => {
@@ -367,8 +368,8 @@ export function ServicesToolbar({
           <input
             ref={searchRef}
             type="search"
-            aria-label="Search services"
-            placeholder="Search services by name, code, category or description…"
+            aria-label={tr('Search services')}
+            placeholder={tr('Search services by name, code, category or description…')}
             value={filters.query}
             onChange={(event) => onChange({ query: event.target.value })}
             className={`${fieldClass} h-10 pr-10 pl-9`}
@@ -399,8 +400,8 @@ export function ServicesToolbar({
           className={secondaryButton}
         >
           <SlidersHorizontal className="size-4 text-muted" aria-hidden="true" />
-          <span className="md:hidden">Filters</span>
-          <span className="max-md:hidden">More Filters</span>
+          <span className="md:hidden">{tr('Filters')}</span>
+          <span className="max-md:hidden">{tr('More Filters')}</span>
           {activeCount > 0 && (
             <span className="rounded-full bg-brand px-1.5 text-[10px] font-bold text-white">
               {activeCount}
@@ -413,7 +414,7 @@ export function ServicesToolbar({
             onClick={onReset}
             className="rounded-sm text-xs font-semibold text-brand hover:underline focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
           >
-            Reset
+            {tr('Reset')}
           </button>
         )}
       </div>
@@ -421,12 +422,12 @@ export function ServicesToolbar({
       <Modal
         open={moreOpen}
         onClose={() => setMoreOpen(false)}
-        title="Filters"
-        subtitle="Filters combine: a service must match all of them."
+        title={tr('Filters')}
+        subtitle={tr('Filters combine: a service must match all of them.')}
         footer={
           <>
             <button type="button" onClick={onReset} className={secondaryButton}>
-              Reset
+              {tr('Reset')}
             </button>
             <button
               type="button"
@@ -459,7 +460,7 @@ export function ServiceAlerts({ services }: { services: LaundryService[] }) {
   if (alerts.length === 0) return null
 
   return (
-    <ul className="space-y-2" aria-label="Service availability alerts">
+    <ul className="space-y-2" aria-label={tr('Service availability alerts')}>
       {alerts.map(({ service, message }) => (
         <li
           key={service.id}
@@ -475,7 +476,7 @@ export function ServiceAlerts({ services }: { services: LaundryService[] }) {
             to={`/services/${service.id}`}
             className="shrink-0 rounded-sm font-bold text-ink underline focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
           >
-            View
+            {tr('View')}
           </Link>
         </li>
       ))}
@@ -501,7 +502,7 @@ export function ServiceRankingAndPackages({
     <div className="grid gap-4 lg:grid-cols-3">
       {permissions.financials && (
         <section className="min-w-0 rounded-xl bg-white p-4 ring-1 ring-line">
-          <h2 className="text-sm font-bold text-ink">Most popular services</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('Most popular services')}</h2>
           <p className="text-[11px] text-muted">Orders, revenue and growth vs last period</p>
           <ol className="mt-3 space-y-3">
             {ranked.map((service, index) => (
@@ -545,7 +546,7 @@ export function ServiceRankingAndPackages({
       <section className="min-w-0 rounded-xl bg-white p-4 ring-1 ring-line">
         <h2 className="flex items-center gap-2 text-sm font-bold text-ink">
           <Package className="size-4 text-brand" aria-hidden="true" />
-          Service packages
+          {tr('Service packages')}
         </h2>
         <p className="text-[11px] text-muted">Prepaid bundles selectable at order creation</p>
         <ul className="mt-3 space-y-2">
@@ -568,7 +569,7 @@ export function ServiceRankingAndPackages({
       <section className="min-w-0 rounded-xl bg-white p-4 ring-1 ring-line">
         <h2 className="flex items-center gap-2 text-sm font-bold text-ink">
           <Tag className="size-4 text-brand" aria-hidden="true" />
-          Active promotions
+          {tr('Active promotions')}
         </h2>
         <p className={`${sectionTitle} mt-0.5 font-normal tracking-normal normal-case`}>
           Create promotions from a service’s page

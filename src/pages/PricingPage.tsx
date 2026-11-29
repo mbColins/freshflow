@@ -77,6 +77,7 @@ import {
 import type { ImportRow, PricingSortKey } from '../utils/pricing'
 import { getPromotionStatus, toDateKey } from '../utils/promotions'
 import { withAudit } from '../utils/services'
+import { tr } from '../utils/settings'
 
 const TOAST_MS = 4000
 
@@ -323,32 +324,32 @@ function PricingPage() {
           <div className="flex flex-wrap items-center gap-2">
             <button type="button" onClick={() => downloadFile('prices.csv', pricesToCsv(filtered, config), 'text/csv;charset=utf-8')} className={secondaryButton}>
               <Download className="size-4 text-muted" aria-hidden="true" />
-              Export
+              {tr('Export')}
             </button>
             {permissions.financials && (
               <button type="button" onClick={() => historyRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })} className={secondaryButton}>
                 <History className="size-4 text-muted" aria-hidden="true" />
-                Price History
+                {tr('Price History')}
               </button>
             )}
             {permissions.manage && (
               <>
                 <button type="button" onClick={() => fileRef.current?.click()} className={secondaryButton}>
                   <Upload className="size-4 text-muted" aria-hidden="true" />
-                  Import Prices
+                  {tr('Import Prices')}
                 </button>
                 <input ref={fileRef} type="file" accept=".csv,text/csv" onChange={handleImportFile} className="hidden" />
                 <button type="button" onClick={() => setDialog({ name: 'bulk' })} className={secondaryButton}>
                   <SlidersHorizontal className="size-4 text-muted" aria-hidden="true" />
-                  Bulk Update
+                  {tr('Bulk Update')}
                 </button>
                 <Link to="/promotions" className={secondaryButton}>
                   <Megaphone className="size-4 text-muted" aria-hidden="true" />
-                  Create Promotion
+                  {tr('Create Promotion')}
                 </Link>
                 <button type="button" onClick={() => setDialog({ name: 'wizard', serviceId: '' })} className={`${primaryButton} max-md:hidden`}>
                   <Plus className="size-4" aria-hidden="true" />
-                  Add Service
+                  {tr('Add Service')}
                 </button>
               </>
             )}
@@ -388,7 +389,7 @@ function PricingPage() {
             {health.issues.length > health.problems && `, ${health.issues.length - health.problems} upcoming ${health.issues.length - health.problems === 1 ? 'notice' : 'notices'}`}.
           </p>
           <button type="button" onClick={() => healthRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })} className={secondaryButton}>
-            Review Issues
+            {tr('Review Issues')}
           </button>
         </section>
       )}
@@ -403,7 +404,7 @@ function PricingPage() {
               ({filtered.length} of {services.length})
             </span>
           </h2>
-          <div role="group" aria-label="Catalog view" className="inline-flex gap-0.5 rounded-md bg-field p-0.5">
+          <div role="group" aria-label={tr('Catalog view')} className="inline-flex gap-0.5 rounded-md bg-field p-0.5">
             {(
               [
                 ['cards', 'Cards', LayoutGrid],
@@ -437,20 +438,20 @@ function PricingPage() {
 
       {services.length === 0 ? (
         <div className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
-          <h2 className="text-sm font-bold text-ink">No services configured</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('No services configured')}</h2>
           <p className="text-xs text-muted">Create your first laundry service and define its pricing.</p>
           {permissions.manage && (
             <button type="button" onClick={() => setDialog({ name: 'wizard', serviceId: '' })} className={`${primaryButton} mt-2`}>
               <Plus className="size-4" aria-hidden="true" />
-              Add Service
+              {tr('Add Service')}
             </button>
           )}
         </div>
       ) : filtered.length === 0 ? (
         <div className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
-          <h2 className="text-sm font-bold text-ink">No services match these filters</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('No services match these filters')}</h2>
           <button type="button" onClick={() => setFilters(EMPTY_PRICING_FILTERS)} className={`${secondaryButton} mt-2`}>
-            Reset Filters
+            {tr('Reset Filters')}
           </button>
         </div>
       ) : view === 'cards' ? (
@@ -505,7 +506,7 @@ function PricingPage() {
           className={`${primaryButton} fixed right-4 bottom-4 z-20 h-12 rounded-full px-5 shadow-lg md:hidden`}
         >
           <Plus className="size-4" aria-hidden="true" />
-          Add Service
+          {tr('Add Service')}
         </button>
       )}
 

@@ -4,6 +4,7 @@ import { useGetDashboardStaffQuery } from '../../services/dashboardCardsApi'
 import Badge from '../ui/Badge'
 import { CardEmpty, CardError, CardLoading } from './CardStatus'
 import DashboardCard from './DashboardCard'
+import { tr } from '../../utils/settings'
 
 const initialsOf = (name: string) =>
   name
@@ -25,17 +26,17 @@ function StaffMetrics({ branch }: { branch?: string }) {
 
   return (
     <DashboardCard
-      title="Staff & Shift QA Metrics"
-      subtitle="Who is on duty and how they are doing today"
+      title={tr('Staff & Shift QA Metrics')}
+      subtitle={tr('Who is on duty and how they are doing today')}
       icon={Users}
       badge={shift?.name ? <Badge tone="success">{shift.name}{shift.from && shift.to ? ` · ${shift.from}–${shift.to}` : ''}</Badge> : undefined}
     >
       {isLoading ? (
         <CardLoading label="Loading staff…" />
       ) : isError && !data ? (
-        <CardError title="Couldn’t load the staff" error={error} retrying={isFetching} onRetry={() => void refetch()} />
+        <CardError title={tr('Couldn’t load the staff')} error={error} retrying={isFetching} onRetry={() => void refetch()} />
       ) : staff.length === 0 ? (
-        <CardEmpty title="Nobody on duty">People appear here once they clock in.</CardEmpty>
+        <CardEmpty title={tr('Nobody on duty')}>People appear here once they clock in.</CardEmpty>
       ) : (
         <ul className={`space-y-2 transition-opacity ${isFetching ? 'opacity-60' : ''}`}>
           {staff.map(({ id, name, role, headline, note }) => (
@@ -59,7 +60,7 @@ function StaffMetrics({ branch }: { branch?: string }) {
         to="/staff"
         className="mt-3 flex h-9 w-full items-center justify-center rounded-md bg-field text-[11px] font-bold text-ink transition hover:bg-brand/10 focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
       >
-        Manage Shift Roster
+        {tr('Manage Shift Roster')}
       </Link>
     </DashboardCard>
   )

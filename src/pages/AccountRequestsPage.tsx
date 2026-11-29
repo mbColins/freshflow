@@ -17,6 +17,7 @@ import {
 import type { AccountRequest, AccountRequestStatus } from '../types/accountRequest'
 import { NETWORK_ERROR_MESSAGE, errorMessage, serverMessage } from '../utils/apiErrors'
 import { formatDateTime, requestFailure } from '../utils/requests'
+import { tr } from '../utils/settings'
 
 const NO_REQUESTS: AccountRequest[] = []
 
@@ -97,7 +98,7 @@ function AccountRequestsPage() {
   return (
     <>
       <div>
-        <h1 className="text-xl font-bold text-ink">Account Requests</h1>
+        <h1 className="text-xl font-bold text-ink">{tr('Account Requests')}</h1>
         <p className="text-xs text-muted">Businesses that asked for a workspace from the website. Approving one creates its tenant.</p>
       </div>
 
@@ -113,8 +114,8 @@ function AccountRequestsPage() {
           <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" aria-hidden="true" />
           <input
             type="search"
-            aria-label="Search account requests"
-            placeholder="Search by business, applicant, email or reference…"
+            aria-label={tr('Search account requests')}
+            placeholder={tr('Search by business, applicant, email or reference…')}
             value={searchInput}
             onChange={(event) => {
               setSearchInput(event.target.value)
@@ -124,7 +125,7 @@ function AccountRequestsPage() {
           />
         </div>
         <select
-          aria-label="Status"
+          aria-label={tr('Status')}
           value={status}
           onChange={(event) => {
             setStatus(event.target.value as AccountRequestStatus | '')
@@ -132,7 +133,7 @@ function AccountRequestsPage() {
           }}
           className={`${fieldClass} w-auto!`}
         >
-          <option value="">All statuses</option>
+          <option value="">{tr('All statuses')}</option>
           {(Object.keys(ACCOUNT_REQUEST_STATUSES) as AccountRequestStatus[]).map((key) => (
             <option key={key} value={key}>{ACCOUNT_REQUEST_STATUSES[key].label}</option>
           ))}
@@ -143,7 +144,7 @@ function AccountRequestsPage() {
             onClick={resetFilters}
             className="rounded-sm text-xs font-semibold text-brand hover:underline focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
           >
-            Reset Filters
+            {tr('Reset Filters')}
           </button>
         )}
       </section>
@@ -152,28 +153,28 @@ function AccountRequestsPage() {
         <ListLoading label="Loading account requests…" />
       ) : isError && requests.length === 0 ? (
         <ListError
-          title="Couldn’t load the account requests"
+          title={tr('Couldn’t load the account requests')}
           message={serverMessage(loadError) ?? (errorMessage(loadError as Parameters<typeof errorMessage>[0], 'The server refused the request.') ?? NETWORK_ERROR_MESSAGE)}
           retrying={isFetching}
           onRetry={() => void refetch()}
         />
       ) : requests.length === 0 ? (
         filtersActive ? (
-          <ListEmpty title="No requests match these filters" text="Try a different search or status." action={{ label: 'Reset Filters', onClick: resetFilters }} />
+          <ListEmpty title={tr('No requests match these filters')} text="Try a different search or status." action={{ label: 'Reset Filters', onClick: resetFilters }} />
         ) : (
-          <ListEmpty title="No account requests yet" text="Applications from the website’s “Request an account” form appear here." />
+          <ListEmpty title={tr('No account requests yet')} text="Applications from the website’s “Request an account” form appear here." />
         )
       ) : (
         <div className="overflow-x-auto rounded-xl bg-white ring-1 ring-line">
           <table className="w-full min-w-[820px] text-left text-xs">
             <thead className="bg-field text-[11px] text-muted">
               <tr>
-                <th scope="col" className="px-3 py-2 font-bold">Business</th>
-                <th scope="col" className="px-3 py-2 font-bold">Applicant</th>
-                <th scope="col" className="px-3 py-2 font-bold">Plan</th>
-                <th scope="col" className="px-3 py-2 font-bold">Status</th>
-                <th scope="col" className="px-3 py-2 font-bold">Submitted</th>
-                <th scope="col" className="px-3 py-2"><span className="sr-only">Actions</span></th>
+                <th scope="col" className="px-3 py-2 font-bold">{tr('Business')}</th>
+                <th scope="col" className="px-3 py-2 font-bold">{tr('Applicant')}</th>
+                <th scope="col" className="px-3 py-2 font-bold">{tr('Plan')}</th>
+                <th scope="col" className="px-3 py-2 font-bold">{tr('Status')}</th>
+                <th scope="col" className="px-3 py-2 font-bold">{tr('Submitted')}</th>
+                <th scope="col" className="px-3 py-2"><span className="sr-only">{tr('Actions')}</span></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">

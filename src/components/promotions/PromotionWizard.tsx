@@ -36,6 +36,7 @@ import {
 import Modal from '../ui/Modal'
 import { PromotionCode } from './PromotionBits'
 import FormField from '../ui/FormField'
+import { tr } from '../../utils/settings'
 
 const checkRow = 'flex cursor-pointer items-center gap-2 rounded-md bg-field px-3 py-2 text-xs font-medium text-ink'
 
@@ -77,7 +78,7 @@ function PromotionWizard({
         id={id}
         type="number"
         min={1}
-        placeholder="No limit"
+        placeholder={tr('No limit')}
         value={draft[key] ?? ''}
         onChange={(event) => patch({ [key]: event.target.value === '' ? null : Math.max(1, Number(event.target.value)) })}
         className={fieldClass}
@@ -122,23 +123,23 @@ function PromotionWizard({
           {step > 0 && (
             <button type="button" onClick={() => setStep(step - 1)} className={`${secondaryButton} mr-auto`}>
               <ArrowLeft className="size-4" aria-hidden="true" />
-              Back
+              {tr('Back')}
             </button>
           )}
           {step < last ? (
             <button type="button" onClick={() => setStep(step + 1)} className={primaryButton}>
-              Continue
+              {tr('Continue')}
               <ArrowRight className="size-4" aria-hidden="true" />
             </button>
           ) : published ? (
             <button type="button" disabled={problems.length > 0} onClick={() => onSave(draft, false)} className={primaryButton}>
               <Check className="size-4" aria-hidden="true" />
-              Save Changes
+              {tr('Save Changes')}
             </button>
           ) : (
             <>
               <button type="button" disabled={!draft.name.trim()} onClick={() => onSave(draft, false)} className={secondaryButton}>
-                Save as Draft
+                {tr('Save as Draft')}
               </button>
               <button type="button" disabled={problems.length > 0} onClick={() => onSave(draft, true)} className={primaryButton}>
                 <Send className="size-4" aria-hidden="true" />
@@ -149,7 +150,7 @@ function PromotionWizard({
         </>
       }
     >
-      <ol className="mb-5 flex gap-1 overflow-x-auto" aria-label="Wizard steps">
+      <ol className="mb-5 flex gap-1 overflow-x-auto" aria-label={tr('Wizard steps')}>
         {PROMO_WIZARD_STEPS.map((label, index) => (
           <li key={label} className="min-w-14 flex-1">
             <button
@@ -169,16 +170,16 @@ function PromotionWizard({
 
       {step === 0 && (
         <div className="grid gap-3 sm:grid-cols-2">
-          <FormField label="Promotion name" htmlFor="promo-name">
-            <input id="promo-name" autoComplete="off" placeholder="e.g. Weekend Fresh" value={draft.name} onChange={(event) => patch({ name: event.target.value })} className={fieldClass} />
+          <FormField label={tr('Promotion name')} htmlFor="promo-name">
+            <input id="promo-name" autoComplete="off" placeholder={tr('e.g. Weekend Fresh')} value={draft.name} onChange={(event) => patch({ name: event.target.value })} className={fieldClass} />
           </FormField>
-          <FormField label="Promotion code" htmlFor="promo-code" hint={draft.automatic ? 'Applied at checkout without a code.' : 'What customers type or staff enter at the counter.'}>
+          <FormField label={tr('Promotion code')} htmlFor="promo-code" hint={draft.automatic ? 'Applied at checkout without a code.' : 'What customers type or staff enter at the counter.'}>
             <div className="flex gap-2">
               <input
                 id="promo-code"
                 autoComplete="off"
                 disabled={draft.automatic}
-                placeholder={draft.automatic ? 'No code needed' : 'e.g. WEEKEND20'}
+                placeholder={draft.automatic ? tr('No code needed') : 'e.g. WEEKEND20'}
                 value={draft.code}
                 onChange={(event) => patch({ code: event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16) })}
                 className={`${fieldClass} font-mono disabled:opacity-60`}
@@ -186,12 +187,12 @@ function PromotionWizard({
               <button
                 type="button"
                 disabled={draft.automatic || !draft.name.trim()}
-                title="Suggest a code from the name"
+                title={tr('Suggest a code from the name')}
                 onClick={() => patch({ code: suggestCode(draft.name, draft.discountKind === 'percent' ? draft.value : 0, takenCodes) })}
                 className={secondaryButton}
               >
                 <Wand2 className="size-3.5 text-muted" aria-hidden="true" />
-                Suggest
+                {tr('Suggest')}
               </button>
             </div>
           </FormField>
@@ -204,15 +205,15 @@ function PromotionWizard({
             />
             Automatic promotion: apply to every eligible order without a code
           </label>
-          <FormField label="Description (shown to customers)" htmlFor="promo-description" wide>
+          <FormField label={tr('Description (shown to customers)')} htmlFor="promo-description" wide>
             <textarea id="promo-description" rows={2} placeholder="e.g. 20% off Wash & Fold every weekend." value={draft.description} onChange={(event) => patch({ description: event.target.value })} className={`${fieldClass} h-auto py-2`} />
           </FormField>
-          <FormField label="Internal notes (staff only)" htmlFor="promo-notes" wide>
+          <FormField label={tr('Internal notes (staff only)')} htmlFor="promo-notes" wide>
             <textarea id="promo-notes" rows={2} value={draft.notes} onChange={(event) => patch({ notes: event.target.value })} className={`${fieldClass} h-auto py-2`} />
           </FormField>
           <div className="sm:col-span-2">
             <p className={labelClass}>Campaign banner</p>
-            <div role="radiogroup" aria-label="Campaign banner" className="flex flex-wrap gap-2">
+            <div role="radiogroup" aria-label={tr('Campaign banner')} className="flex flex-wrap gap-2">
               {BANNERS.map(({ value, label, className }) => (
                 <button
                   key={value}
@@ -233,7 +234,7 @@ function PromotionWizard({
       )}
 
       {step === 1 && (
-        <div role="radiogroup" aria-label="Promotion type" className="grid gap-2 sm:grid-cols-3">
+        <div role="radiogroup" aria-label={tr('Promotion type')} className="grid gap-2 sm:grid-cols-3">
           {PROMOTION_TYPES.map(({ value, label, example, icon: Icon }) => {
             const selected = draft.type === value
             return (
@@ -259,7 +260,7 @@ function PromotionWizard({
       {step === 2 && (
         <div className="space-y-3">
           <div className="grid gap-3 sm:grid-cols-2">
-            <FormField label="How the discount is calculated" htmlFor="promo-kind">
+            <FormField label={tr('How the discount is calculated')} htmlFor="promo-kind">
               <select
                 id="promo-kind"
                 value={draft.discountKind}
@@ -289,8 +290,8 @@ function PromotionWizard({
             {draft.discountKind !== 'freeDelivery' && draft.discountKind !== 'amount' &&
               optionalNumber('promo-max', 'Maximum discount per order (XAF)', 'maxDiscount', 'Caps what a single large order can take off.')}
             {draft.type === 'bundle' && (
-              <FormField label="What the bundle contains" htmlFor="promo-bundle" wide>
-                <input id="promo-bundle" placeholder="e.g. 2 suits + 3 pressed shirts" value={draft.bundleNote} onChange={(event) => patch({ bundleNote: event.target.value })} className={fieldClass} />
+              <FormField label={tr('What the bundle contains')} htmlFor="promo-bundle" wide>
+                <input id="promo-bundle" placeholder={tr('e.g. 2 suits + 3 pressed shirts')} value={draft.bundleNote} onChange={(event) => patch({ bundleNote: event.target.value })} className={fieldClass} />
               </FormField>
             )}
           </div>
@@ -329,7 +330,7 @@ function PromotionWizard({
                 className={`${secondaryButton} mt-2`}
               >
                 <Plus className="size-3.5 text-muted" aria-hidden="true" />
-                Add tier
+                {tr('Add tier')}
               </button>
             </div>
           )}
@@ -339,7 +340,7 @@ function PromotionWizard({
       {step === 3 && (
         <div className="space-y-4">
           <div className="grid gap-3 sm:grid-cols-2">
-            <FormField label="Who can use it" htmlFor="promo-audience">
+            <FormField label={tr('Who can use it')} htmlFor="promo-audience">
               <select id="promo-audience" value={draft.audience} onChange={(event) => patch({ audience: event.target.value as Audience })} className={fieldClass}>
                 {AUDIENCES.map(({ value, label }) => (
                   <option key={value} value={value}>{label}</option>
@@ -347,7 +348,7 @@ function PromotionWizard({
               </select>
             </FormField>
             {draft.audience === 'specific' && (
-              <FormField label="Customers (names or phone numbers, comma separated)" htmlFor="promo-customers">
+              <FormField label={tr('Customers (names or phone numbers, comma separated)')} htmlFor="promo-customers">
                 <input id="promo-customers" value={draft.customers} onChange={(event) => patch({ customers: event.target.value })} className={fieldClass} />
               </FormField>
             )}
@@ -401,7 +402,7 @@ function PromotionWizard({
             )}
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
-            <FormField label="Minimum order (XAF)" htmlFor="promo-min" hint="0 means no minimum.">
+            <FormField label={tr('Minimum order (XAF)')} htmlFor="promo-min" hint={tr('0 means no minimum.')}>
               <input id="promo-min" type="number" min={0} step={500} value={draft.minOrder} onChange={(event) => patch({ minOrder: Math.max(0, Number(event.target.value)) })} className={fieldClass} />
             </FormField>
           </div>
@@ -415,10 +416,10 @@ function PromotionWizard({
       {step === 5 && (
         <div className="space-y-4">
           <div className="grid gap-3 sm:grid-cols-2">
-            <FormField label="Start date" htmlFor="promo-start">
+            <FormField label={tr('Start date')} htmlFor="promo-start">
               <input id="promo-start" type="date" value={draft.startAt} onChange={(event) => patch({ startAt: event.target.value })} className={fieldClass} />
             </FormField>
-            <FormField label="End date" htmlFor="promo-end">
+            <FormField label={tr('End date')} htmlFor="promo-end">
               <input id="promo-end" type="date" disabled={draft.endAt === null} min={draft.startAt} value={draft.endAt ?? ''} onChange={(event) => patch({ endAt: event.target.value || draft.startAt })} className={`${fieldClass} disabled:opacity-60`} />
             </FormField>
           </div>

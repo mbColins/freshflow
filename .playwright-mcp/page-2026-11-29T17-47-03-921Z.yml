@@ -1,0 +1,446 @@
+- generic [active] [ref=f1e1]:
+  - banner [ref=f1e2]:
+    - generic [ref=f1e3]:
+      - link "FreshFlow" [ref=f1e4] [cursor=pointer]:
+        - /url: /en
+      - generic [ref=f1e5]:
+        - link "Sign in" [ref=f1e6] [cursor=pointer]:
+          - /url: http://localhost:5173/login
+        - link "Book a Demo" [ref=f1e7] [cursor=pointer]:
+          - /url: /en/book-demo
+        - link "Request an Account" [ref=f1e8] [cursor=pointer]:
+          - /url: /en/request-account
+        - group "Language" [ref=f1e9]:
+          - link "Switch language to English" [ref=f1e10] [cursor=pointer]:
+            - /url: /en/solutions
+            - text: en
+          - link "Switch language to Français" [ref=f1e11] [cursor=pointer]:
+            - /url: /fr/solutions
+            - text: fr
+        - button "Switch to dark mode" [ref=f1e12]
+        - button "Toggle menu" [ref=f1e15]
+  - main [ref=f1e17]:
+    - generic [ref=f1e19]:
+      - generic [ref=f1e20]:
+        - generic [ref=f1e21]: BUILT FOR YOUR BUSINESS
+        - heading "One Powerful Platform. Different Laundry Business Needs." [level=1] [ref=f1e22]
+        - paragraph [ref=f1e23]: Whether you operate an independent laundry shop, manage multiple locations, or run a large commercial laundry facility, our platform gives you the tools to manage your operations efficiently.
+        - generic [ref=f1e24]:
+          - link "Explore Our Solutions" [ref=f1e25] [cursor=pointer]:
+            - /url: "#solutions"
+          - link "Request an Account" [ref=f1e26] [cursor=pointer]:
+            - /url: /en/request-account
+      - generic [ref=f1e28]:
+        - generic [ref=f1e32]:
+          - complementary [ref=f1e33]:
+            - generic [ref=f1e34]: FreshFlow
+            - generic [ref=f1e35]: Dashboard
+            - generic [ref=f1e36]: Orders
+            - generic [ref=f1e37]: Branches
+            - generic [ref=f1e38]: Machines
+            - generic [ref=f1e39]: Delivery
+            - generic [ref=f1e40]: Reports
+          - generic [ref=f1e41]:
+            - generic [ref=f1e42]:
+              - generic [ref=f1e43]: FreshFlow OS • Downtown Central HQ
+              - generic [ref=f1e44]: LIVE
+            - generic [ref=f1e48]:
+              - generic [ref=f1e49]:
+                - generic [ref=f1e50]: Month Revenue
+                - generic [ref=f1e51]: $48,309
+                - generic [ref=f1e52]: +12.8%
+              - generic [ref=f1e53]:
+                - generic [ref=f1e54]: Active Work Orders
+                - generic [ref=f1e55]: 1,482
+                - generic [ref=f1e56]: 99% On-Schedule
+              - generic [ref=f1e57]:
+                - generic [ref=f1e58]: Rewash Rate
+                - generic [ref=f1e59]: "2.4"
+                - generic [ref=f1e60]: "-0.4 Today"
+              - generic [ref=f1e61]:
+                - generic [ref=f1e62]: Bay Allocation
+                - generic [ref=f1e63]: 42 / 48
+                - generic [ref=f1e64]: 87.5% Load Cap
+            - generic [ref=f1e66]:
+              - generic [ref=f1e67]: Hourly Bay Cycle Saturation
+              - generic [ref=f1e68]: Real-Time Load Balancing
+            - generic [ref=f1e82]:
+              - generic [ref=f1e83]: LIVE WIP FLOOR ROUTING
+              - generic [ref=f1e84]:
+                - generic [ref=f1e85]: "#4092 Dr. Martinez Bio-Scrubs"
+                - generic [ref=f1e86]: Dryer Bay · 60°C Sanitize
+              - generic [ref=f1e87]:
+                - generic [ref=f1e88]: "#4093 Swan Hotel (Duvet Set)"
+                - generic [ref=f1e89]: Inspection Passed
+              - generic [ref=f1e90]:
+                - generic [ref=f1e91]: "#4094 Metro Spa Towels (120 kg)"
+                - generic [ref=f1e92]: Folding & Poly-Wrap
+        - generic [ref=f1e98]:
+          - generic [ref=f1e99]:
+            - generic [ref=f1e100]: FreshFlow OS
+            - generic [ref=f1e101]: LIVE
+          - generic [ref=f1e105]: Downtown Central HQ
+          - generic [ref=f1e106]:
+            - generic [ref=f1e107]:
+              - generic [ref=f1e108]:
+                - generic [ref=f1e109]: Month Revenue
+                - generic [ref=f1e110]: $48,309
+                - generic [ref=f1e111]: +12.8%
+              - generic [ref=f1e112]:
+                - generic [ref=f1e113]: Active Work Orders
+                - generic [ref=f1e114]: 1,482
+                - generic [ref=f1e115]: 99% On-Schedule
+              - generic [ref=f1e116]:
+                - generic [ref=f1e117]: Rewash Rate
+                - generic [ref=f1e118]: "2.4"
+                - generic [ref=f1e119]: "-0.4 Today"
+              - generic [ref=f1e120]:
+                - generic [ref=f1e121]: Bay Allocation
+                - generic [ref=f1e122]: 42 / 48
+                - generic [ref=f1e123]: 87.5% Load Cap
+            - generic [ref=f1e124]: Hourly Bay Cycle Saturation
+            - generic [ref=f1e139]:
+              - generic [ref=f1e140]: LIVE WIP FLOOR ROUTING
+              - generic [ref=f1e141]:
+                - generic [ref=f1e142]: "#4092 Dr. Martinez Bio-Scrubs"
+                - generic [ref=f1e143]: Dryer Bay · 60°C Sanitize
+              - generic [ref=f1e144]:
+                - generic [ref=f1e145]: "#4093 Swan Hotel (Duvet Set)"
+                - generic [ref=f1e146]: Inspection Passed
+              - generic [ref=f1e147]:
+                - generic [ref=f1e148]: "#4094 Metro Spa Towels (120 kg)"
+                - generic [ref=f1e149]: Folding & Poly-Wrap
+          - generic [ref=f1e150]:
+            - generic [ref=f1e151]: Dashboard
+            - generic [ref=f1e152]: Orders
+            - generic [ref=f1e153]: Branches
+            - generic [ref=f1e154]: Machines
+        - generic [ref=f1e155]:
+          - generic [ref=f1e156]: Today's Revenue
+          - generic [ref=f1e157]: $3,210.40
+        - generic [ref=f1e158]:
+          - generic [ref=f1e159]: ● FLEET ROUTE PM
+          - generic [ref=f1e160]: 12 Express Bookings Loaded
+    - generic [ref=f1e162]:
+      - generic [ref=f1e163]:
+        - heading "Find the Right Solution for Your Business." [level=2] [ref=f1e164]
+        - paragraph [ref=f1e165]: Five types of laundry operation, each with the tools that matter to it.
+      - generic [ref=f1e166]:
+        - article [ref=f1e167]:
+          - generic [ref=f1e174]:
+            - heading "Independent Laundry Shops" [level=3] [ref=f1e175]
+            - paragraph [ref=f1e176]: For small and medium-sized laundry businesses.
+            - paragraph [ref=f1e177]: Replace paper tickets and notebooks with one system for orders, customers, payments and the daily till.
+            - list [ref=f1e178]:
+              - listitem [ref=f1e179]:
+                - generic [ref=f1e180]: ✓
+                - text: Order tickets with items, prices and balance
+              - listitem [ref=f1e181]:
+                - generic [ref=f1e182]: ✓
+                - text: Customers, loyalty points and notes in one profile
+              - listitem [ref=f1e183]:
+                - generic [ref=f1e184]: ✓
+                - text: Daily takings and till counted at close
+            - link "Learn more →" [ref=f1e185] [cursor=pointer]:
+              - /url: /en/solutions/independent#explore
+        - article [ref=f1e186]:
+          - generic [ref=f1e193]:
+            - heading "Multi-Branch Laundry Chains" [level=3] [ref=f1e194]
+            - paragraph [ref=f1e195]: For businesses operating several laundry locations.
+            - paragraph [ref=f1e196]: One account for the whole business. Each branch works inside its own scope; the owner sees everything.
+            - list [ref=f1e197]:
+              - listitem [ref=f1e198]:
+                - generic [ref=f1e199]: ✓
+                - text: Sales by branch with growth against the last period
+              - listitem [ref=f1e200]:
+                - generic [ref=f1e201]: ✓
+                - text: Staff roles and permissions limited to their branch
+              - listitem [ref=f1e202]:
+                - generic [ref=f1e203]: ✓
+                - text: Stock and machines moved between branches
+            - link "Learn more →" [ref=f1e204] [cursor=pointer]:
+              - /url: /en/solutions/multi-branch#explore
+        - article [ref=f1e205]:
+          - generic [ref=f1e211]:
+            - heading "Commercial Laundry Businesses" [level=3] [ref=f1e212]
+            - paragraph [ref=f1e213]: For companies processing laundry for external clients, organizations and businesses.
+            - paragraph [ref=f1e214]: Serve corporate clients on credit, move big batches through the floor and chase what is still owed.
+            - list [ref=f1e215]:
+              - listitem [ref=f1e216]:
+                - generic [ref=f1e217]: ✓
+                - text: Corporate accounts with credit limits and price groups
+              - listitem [ref=f1e218]:
+                - generic [ref=f1e219]: ✓
+                - text: Floor queue showing delayed and express jobs
+              - listitem [ref=f1e220]:
+                - generic [ref=f1e221]: ✓
+                - text: Receivables aged 0–7, 8–30 and 31+ days
+            - link "Learn more →" [ref=f1e222] [cursor=pointer]:
+              - /url: /en/solutions/commercial#explore
+        - article [ref=f1e223]:
+          - generic [ref=f1e229]:
+            - heading "Hotels & Hospitality" [level=3] [ref=f1e230]
+            - paragraph [ref=f1e231]: For hotels and hospitality businesses managing internal laundry and linen operations.
+            - paragraph [ref=f1e232]: Run the in-house laundry with a clear count of what comes in and what goes back, department by department.
+            - list [ref=f1e233]:
+              - listitem [ref=f1e234]:
+                - generic [ref=f1e235]: ✓
+                - text: Sheets, towels, duvets and uniforms listed as line items
+              - listitem [ref=f1e236]:
+                - generic [ref=f1e237]: ✓
+                - text: Items found vs items expected, with an alert on any difference
+              - listitem [ref=f1e238]:
+                - generic [ref=f1e239]: ✓
+                - text: Quality check and packaging before anything is released
+            - link "Learn more →" [ref=f1e240] [cursor=pointer]:
+              - /url: /en/solutions/hotels#explore
+        - article [ref=f1e241]:
+          - generic [ref=f1e246]:
+            - heading "Industrial Laundry Facilities" [level=3] [ref=f1e247]
+            - paragraph [ref=f1e248]: For large-scale laundry and textile processing facilities.
+            - paragraph [ref=f1e249]: Keep machines busy, catch faults early and see where work is piling up across the plant.
+            - list [ref=f1e250]:
+              - listitem [ref=f1e251]:
+                - generic [ref=f1e252]: ✓
+                - text: Machine queue, priorities and capacity checks
+              - listitem [ref=f1e253]:
+                - generic [ref=f1e254]: ✓
+                - text: Fault and maintenance schedules with downtime and cost
+              - listitem [ref=f1e255]:
+                - generic [ref=f1e256]: ✓
+                - text: Purchase orders and stock alerts for supplies
+            - link "Learn more →" [ref=f1e257] [cursor=pointer]:
+              - /url: /en/solutions/industrial#explore
+    - generic [ref=f1e259]:
+      - paragraph [ref=f1e260]: See it for your business
+      - heading "The platform adapts to how you work." [level=2] [ref=f1e261]
+      - paragraph [ref=f1e262]: Pick your type of business to see the modules you would use, a typical day in the software, and what is not available yet.
+      - navigation "Business type" [ref=f1e263]:
+        - link "Independent Laundry Shops" [ref=f1e264] [cursor=pointer]:
+          - /url: /en/solutions/independent#explore
+        - link "Multi-Branch Laundry Chains" [ref=f1e270] [cursor=pointer]:
+          - /url: /en/solutions/multi-branch#explore
+        - link "Commercial Laundry Businesses" [ref=f1e276] [cursor=pointer]:
+          - /url: /en/solutions/commercial#explore
+        - link "Hotels & Hospitality" [ref=f1e281] [cursor=pointer]:
+          - /url: /en/solutions/hotels#explore
+        - link "Industrial Laundry Facilities" [ref=f1e286] [cursor=pointer]:
+          - /url: /en/solutions/industrial#explore
+      - generic [ref=f1e290]:
+        - generic [ref=f1e291]:
+          - heading "Independent Laundry Shops" [level=3] [ref=f1e292]
+          - paragraph [ref=f1e293]: For small and medium-sized laundry businesses.
+          - paragraph [ref=f1e294]: Replace paper tickets and notebooks with one system for orders, customers, payments and the daily till.
+        - generic [ref=f1e295]:
+          - generic [ref=f1e296]:
+            - generic [ref=f1e297]:
+              - heading "Challenges it removes" [level=4] [ref=f1e298]
+              - list [ref=f1e299]:
+                - listitem [ref=f1e300]:
+                  - generic [ref=f1e301]: ✕
+                  - text: Paper tickets get lost, smudged or misread
+                - listitem [ref=f1e302]:
+                  - generic [ref=f1e303]: ✕
+                  - text: Customers leave without paying the full balance
+                - listitem [ref=f1e304]:
+                  - generic [ref=f1e305]: ✕
+                  - text: Cash in the drawer never matches what was sold
+            - generic [ref=f1e306]:
+              - heading "Modules you would use" [level=4] [ref=f1e307]
+              - list [ref=f1e308]:
+                - listitem [ref=f1e309]:
+                  - generic [ref=f1e310]: Orders
+                  - paragraph [ref=f1e311]: Create an order with each item, get the total and balance, and follow it from Received to Completed.
+                - listitem [ref=f1e312]:
+                  - generic [ref=f1e313]: Customers
+                  - paragraph [ref=f1e314]: Profiles with contact details, order history, notes and loyalty points that turn into tiers.
+                - listitem [ref=f1e315]:
+                  - generic [ref=f1e316]: Services & Pricing
+                  - paragraph [ref=f1e317]: Your own service list and price list, with discount codes when you run an offer.
+                - listitem [ref=f1e318]:
+                  - generic [ref=f1e319]: Payments
+                  - paragraph [ref=f1e320]: Cash, mobile money or card against an order, printable receipts, and a till you open and close with a counted amount.
+                - listitem [ref=f1e321]:
+                  - generic [ref=f1e322]: Reports
+                  - paragraph [ref=f1e323]: Sales by day, by service and top customers, plus unpaid balances. Export to CSV, Excel or PDF.
+            - generic [ref=f1e324]:
+              - heading "A typical day" [level=4] [ref=f1e325]
+              - list [ref=f1e326]:
+                - listitem [ref=f1e327]:
+                  - generic [ref=f1e328]: "1"
+                  - generic [ref=f1e329]: Customer drops off items; the order is created with its line items Orders
+                - listitem [ref=f1e330]:
+                  - generic [ref=f1e331]: "2"
+                  - generic [ref=f1e332]: The order moves from Received to Washing, Drying, Ironing and Ready Orders
+                - listitem [ref=f1e333]:
+                  - generic [ref=f1e334]: "3"
+                  - generic [ref=f1e335]: The customer gets an order-ready email Notifications
+                - listitem [ref=f1e336]:
+                  - generic [ref=f1e337]: "4"
+                  - generic [ref=f1e338]: Payment is recorded at pick-up and a receipt printed Payments
+                - listitem [ref=f1e339]:
+                  - generic [ref=f1e340]: "5"
+                  - generic [ref=f1e341]: The till is closed against the counted cash Payments
+          - generic [ref=f1e342]:
+            - 'figure "Screen in the app: Orders" [ref=f1e343]':
+              - generic [ref=f1e344]:
+                - generic [ref=f1e345]:
+                  - generic [ref=f1e346]: Orders · today
+                  - generic [ref=f1e347]: Illustrative data
+                - generic [ref=f1e348]:
+                  - generic [ref=f1e349]:
+                    - generic [ref=f1e350]: Orders
+                    - generic [ref=f1e351]: "46"
+                  - generic [ref=f1e352]:
+                    - generic [ref=f1e353]: Revenue
+                    - generic [ref=f1e354]: $1,280
+                  - generic [ref=f1e355]:
+                    - generic [ref=f1e356]: Pending
+                    - generic [ref=f1e357]: "12"
+                - generic [ref=f1e358]:
+                  - generic [ref=f1e359]:
+                    - generic [ref=f1e360]: "#1041 Wash & fold · 6 kg"
+                    - generic [ref=f1e361]: READY
+                  - generic [ref=f1e362]:
+                    - generic [ref=f1e363]: "#1042 2 suits, dry clean"
+                    - generic [ref=f1e364]: WASHING
+                  - generic [ref=f1e365]:
+                    - generic [ref=f1e366]: "#1043 Bedding set"
+                    - generic [ref=f1e367]: RECEIVED
+            - generic [ref=f1e369]:
+              - heading "What you get" [level=4] [ref=f1e370]
+              - list [ref=f1e371]:
+                - listitem [ref=f1e372]:
+                  - generic [ref=f1e373]: ✓
+                  - text: No lost or disputed tickets
+                - listitem [ref=f1e374]:
+                  - generic [ref=f1e375]: ✓
+                  - text: Orders can't be completed with a balance owing, unless a manager allows it
+                - listitem [ref=f1e376]:
+                  - generic [ref=f1e377]: ✓
+                  - text: Cash variance explained every day
+            - generic [ref=f1e378]:
+              - heading "Not available yet" [level=4] [ref=f1e379]
+              - list [ref=f1e380]:
+                - listitem [ref=f1e381]: • SMS and WhatsApp messages to customers (email and in-app notifications work today)
+            - generic [ref=f1e382]:
+              - link "Book a demo" [ref=f1e383] [cursor=pointer]:
+                - /url: /en/book-demo?type=independent
+              - link "Request an account" [ref=f1e384] [cursor=pointer]:
+                - /url: /en/request-account
+    - generic [ref=f1e386]:
+      - generic [ref=f1e387]:
+        - paragraph [ref=f1e388]: One platform for every operation
+        - heading "Everything Connected. Nothing Managed in Isolation." [level=2] [ref=f1e389]
+      - generic [ref=f1e390]:
+        - generic [ref=f1e404]: FreshFlow
+        - generic [ref=f1e406]: Dashboard & Analytics
+        - generic [ref=f1e407]: Orders
+        - generic [ref=f1e408]: Customers
+        - generic [ref=f1e409]: Branches
+        - generic [ref=f1e410]: Machines
+        - generic [ref=f1e411]: Services & Pricing
+        - generic [ref=f1e412]: Laundry Operations
+        - generic [ref=f1e413]: Promotions
+        - generic [ref=f1e414]: Payments
+        - generic [ref=f1e415]: Pickup & Delivery
+        - generic [ref=f1e416]: Inventory
+        - generic [ref=f1e417]: Staff
+        - generic [ref=f1e418]: Reports
+    - generic [ref=f1e420]:
+      - generic [ref=f1e421]:
+        - paragraph [ref=f1e422]: Designed to grow with your business
+        - heading "Start with What You Need. Expand as You Grow." [level=2] [ref=f1e423]
+        - paragraph [ref=f1e424]: The same account scales from one shop to a whole organization. Switch on branches, machines, inventory and delivery when you need them.
+      - list [ref=f1e425]:
+        - listitem [ref=f1e426]:
+          - generic [ref=f1e427]: "1"
+          - heading "Single laundry shop" [level=3] [ref=f1e428]
+          - paragraph [ref=f1e429]: Orders, customers, payments and the daily till under control.
+        - listitem [ref=f1e430]:
+          - generic [ref=f1e431]: "2"
+          - heading "Growing laundry business" [level=3] [ref=f1e432]
+          - paragraph [ref=f1e433]: More staff, promotions, loyalty and customer plans.
+        - listitem [ref=f1e434]:
+          - generic [ref=f1e435]: "3"
+          - heading "Multi-branch organization" [level=3] [ref=f1e436]
+          - paragraph [ref=f1e437]: Several locations with scoped access and sales by branch.
+        - listitem [ref=f1e438]:
+          - generic [ref=f1e439]: "4"
+          - heading "Large laundry enterprise" [level=3] [ref=f1e440]
+          - paragraph [ref=f1e441]: Machines, inventory, delivery and organization-wide oversight.
+      - list [ref=f1e442]:
+        - listitem [ref=f1e443]: ✓ Centralized management
+        - listitem [ref=f1e444]: ✓ Configurable features
+        - listitem [ref=f1e445]: ✓ Scalable organization management
+    - generic [ref=f1e447]:
+      - heading "Let's Find the Right Solution for Your Laundry Business." [level=2] [ref=f1e448]
+      - paragraph [ref=f1e449]: Discover how our platform can simplify your operations and help you manage your business with greater visibility and control.
+      - generic [ref=f1e450]:
+        - link "Request an Account" [ref=f1e451] [cursor=pointer]:
+          - /url: /en/request-account
+        - link "Book a Demo" [ref=f1e452] [cursor=pointer]:
+          - /url: /en/book-demo
+  - contentinfo [ref=f1e453]:
+    - generic [ref=f1e454]:
+      - generic [ref=f1e455]:
+        - link "FreshFlow" [ref=f1e456] [cursor=pointer]:
+          - /url: /en
+        - paragraph [ref=f1e457]: Laundry management software for shops, chains, commercial and industrial facilities.
+      - generic [ref=f1e458]:
+        - heading "Product" [level=4] [ref=f1e459]
+        - list [ref=f1e460]:
+          - listitem [ref=f1e461]:
+            - link "Overview" [ref=f1e462] [cursor=pointer]:
+              - /url: /en
+          - listitem [ref=f1e463]:
+            - link "All features" [ref=f1e464] [cursor=pointer]:
+              - /url: /en/features
+          - listitem [ref=f1e465]:
+            - link "Orders" [ref=f1e466] [cursor=pointer]:
+              - /url: /en/features#orders
+          - listitem [ref=f1e467]:
+            - link "Payments" [ref=f1e468] [cursor=pointer]:
+              - /url: /en/features#payments
+          - listitem [ref=f1e469]:
+            - link "Reports" [ref=f1e470] [cursor=pointer]:
+              - /url: /en/features#reports
+          - listitem [ref=f1e471]:
+            - link "Pricing" [ref=f1e472] [cursor=pointer]:
+              - /url: /en/pricing
+      - generic [ref=f1e473]:
+        - heading "Solutions" [level=4] [ref=f1e474]
+        - list [ref=f1e475]:
+          - listitem [ref=f1e476]:
+            - link "Independent Laundry Shops" [ref=f1e477] [cursor=pointer]:
+              - /url: /en/solutions/independent#explore
+          - listitem [ref=f1e478]:
+            - link "Multi-Branch Laundry Chains" [ref=f1e479] [cursor=pointer]:
+              - /url: /en/solutions/multi-branch#explore
+          - listitem [ref=f1e480]:
+            - link "Commercial Laundry Businesses" [ref=f1e481] [cursor=pointer]:
+              - /url: /en/solutions/commercial#explore
+          - listitem [ref=f1e482]:
+            - link "Hotels & Hospitality" [ref=f1e483] [cursor=pointer]:
+              - /url: /en/solutions/hotels#explore
+          - listitem [ref=f1e484]:
+            - link "Industrial Laundry Facilities" [ref=f1e485] [cursor=pointer]:
+              - /url: /en/solutions/industrial#explore
+      - generic [ref=f1e486]:
+        - heading "Get started" [level=4] [ref=f1e487]
+        - list [ref=f1e488]:
+          - listitem [ref=f1e489]:
+            - link "Request an Account" [ref=f1e490] [cursor=pointer]:
+              - /url: /en/request-account
+          - listitem [ref=f1e491]:
+            - link "Book a Demo" [ref=f1e492] [cursor=pointer]:
+              - /url: /en/book-demo
+          - listitem [ref=f1e493]:
+            - link "Documentation" [ref=f1e494] [cursor=pointer]:
+              - /url: /en/docs
+          - listitem [ref=f1e495]:
+            - link "Contact Us" [ref=f1e496] [cursor=pointer]:
+              - /url: mailto:enterprise@freshflow.io
+    - generic [ref=f1e497]: © 2026 FreshFlow. All rights reserved.
+  - button "Open Next.js Dev Tools" [ref=f1e503] [cursor=pointer]
+  - alert [ref=f1e507]

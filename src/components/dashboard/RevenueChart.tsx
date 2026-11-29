@@ -7,6 +7,7 @@ import { useGetRevenueOverviewQuery } from '../../services/dashboardApi'
 import type { RevenuePeriod } from '../../services/dashboardApi'
 import { NETWORK_ERROR_MESSAGE, errorMessage, serverMessage } from '../../utils/apiErrors'
 import { formatCompact, getTickStep } from '../../utils/charts'
+import { tr } from '../../utils/settings'
 
 const RANGES = [
   { value: 'DAILY', label: 'Daily' },
@@ -100,8 +101,8 @@ function RevenueChart({ branch }: { branch: string }) {
 
   return (
     <DashboardCard
-      title="Revenue & Cashflow Overview"
-      subtitle="Breakdown of cash intake vs Mobile Money payments across operating cycles"
+      title={tr('Revenue & Cashflow Overview')}
+      subtitle={tr('Breakdown of cash intake vs Mobile Money payments across operating cycles')}
       badge={
         change !== null && (
           <Badge tone={change >= 0 ? 'success' : 'danger'}>
@@ -146,7 +147,7 @@ function RevenueChart({ branch }: { branch: string }) {
         <div className={`transition-opacity ${isFetching ? 'opacity-60' : ''}`}>
           <dl className={`grid gap-3 rounded-md bg-field px-4 py-3 ${hasOther ? 'sm:grid-cols-4' : 'sm:grid-cols-3'}`}>
             <div>
-              <dt className="text-[10px] font-semibold text-muted">Total intake</dt>
+              <dt className="text-[10px] font-semibold text-muted">{tr('Total intake')}</dt>
               <dd className="mt-0.5 text-base font-bold text-ink">{money(grandTotal)}</dd>
             </div>
             <div>
@@ -170,7 +171,7 @@ function RevenueChart({ branch }: { branch: string }) {
               viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
               className="h-auto w-full"
               role="img"
-              aria-label="Stacked bar chart of Mobile Money and cash intake per period with a running average line. Data table follows."
+              aria-label={tr('Stacked bar chart of Mobile Money and cash intake per period with a running average line. Data table follows.')}
             >
               {ticks.map((tick) => (
                 <g key={tick}>
@@ -350,11 +351,11 @@ function RevenueChart({ branch }: { branch: string }) {
             <caption>Revenue by period</caption>
             <thead>
               <tr>
-                <th scope="col">Period</th>
-                <th scope="col">Mobile Money</th>
-                <th scope="col">Cash</th>
-                <th scope="col">Card & other</th>
-                <th scope="col">Running average</th>
+                <th scope="col">{tr('Period')}</th>
+                <th scope="col">{tr('Mobile Money')}</th>
+                <th scope="col">{tr('Cash')}</th>
+                <th scope="col">{tr('Card & other')}</th>
+                <th scope="col">{tr('Running average')}</th>
               </tr>
             </thead>
             <tbody>

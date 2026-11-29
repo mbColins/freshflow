@@ -8,6 +8,7 @@ import {
   getStatusLabel,
 } from '../../utils/orders'
 import Badge from '../ui/Badge'
+import { tr } from '../../utils/settings'
 
 export function StatusBadge({ order }: { order: Order }) {
   return (
@@ -65,7 +66,7 @@ export function OrderIndicators({ order, now }: { order: Order; now: number }) {
         </span>
       )}
       {order.method === 'delivery' && order.status !== 'completed' && (
-        <span title="Delivery scheduled" className="text-brand">
+        <span title={tr('Delivery scheduled')} className="text-brand">
           <Truck className="size-3.5" aria-hidden="true" />
           <span className="sr-only">Delivery scheduled</span>
         </span>

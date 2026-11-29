@@ -45,6 +45,7 @@ import {
 } from '../utils/machines'
 import type { MachineSortKey } from '../utils/machines'
 import { downloadFile } from '../utils/orders'
+import { tr } from '../utils/settings'
 
 const TOAST_MS = 4000
 
@@ -168,11 +169,11 @@ function MachinesPage() {
           <div className="flex flex-wrap items-center gap-2">
             <button type="button" onClick={() => maintenanceRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })} className={secondaryButton}>
               <CalendarClock className="size-4 text-muted" aria-hidden="true" />
-              Maintenance Schedule
+              {tr('Maintenance Schedule')}
             </button>
             <button type="button" onClick={() => setDialog({ name: 'compare' })} className={secondaryButton}>
               <GitCompareArrows className="size-4 text-muted" aria-hidden="true" />
-              Compare
+              {tr('Compare')}
             </button>
             <button
               type="button"
@@ -183,12 +184,12 @@ function MachinesPage() {
               className={secondaryButton}
             >
               <Download className="size-4 text-muted" aria-hidden="true" />
-              Export
+              {tr('Export')}
             </button>
             {permissions.manage && (
               <button type="button" onClick={() => setDialog({ name: 'add' })} className={`${primaryButton} max-md:hidden`}>
                 <Plus className="size-4" aria-hidden="true" />
-                Add Machine
+                {tr('Add Machine')}
               </button>
             )}
           </div>
@@ -211,7 +212,7 @@ function MachinesPage() {
         </div>
       ) : isError && machines.length === 0 ? (
         <div role="alert" className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
-          <h2 className="text-sm font-bold text-ink">Couldn’t load the machines</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('Couldn’t load the machines')}</h2>
           <p className="max-w-md text-xs text-muted">
             {serverMessage(loadError) ?? errorMessage(loadError, 'The server refused the request.') ?? NETWORK_ERROR_MESSAGE}
           </p>
@@ -229,7 +230,7 @@ function MachinesPage() {
             <p className="text-ink">{critical.text} <span className="text-muted">{critical.action}</span></p>
           </div>
           <Link to={`/machines/${critical.machineId}?tab=faults`} className={primaryButton}>
-            Open Incident
+            {tr('Open Incident')}
           </Link>
         </section>
       )}
@@ -246,7 +247,7 @@ function MachinesPage() {
               ({filtered.length} of {machines.length})
             </span>
           </h2>
-          <div role="group" aria-label="Machine view" className="inline-flex gap-0.5 rounded-md bg-field p-0.5">
+          <div role="group" aria-label={tr('Machine view')} className="inline-flex gap-0.5 rounded-md bg-field p-0.5">
             {VIEWS.map(([value, label, Icon]) => (
               <button
                 key={value}
@@ -276,13 +277,13 @@ function MachinesPage() {
 
       {machines.length === 0 ? (
         <div className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
-          <h2 className="text-sm font-bold text-ink">No machines registered</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('No machines registered')}</h2>
           <p className="text-xs text-muted">Add your first machine to start monitoring laundry equipment.</p>
           {permissions.manage && (
             <div className="mt-2 flex flex-wrap justify-center gap-2">
               <button type="button" onClick={() => setDialog({ name: 'add' })} className={primaryButton}>
                 <Plus className="size-4" aria-hidden="true" />
-                Add Machine
+                {tr('Add Machine')}
               </button>
               <button type="button" onClick={() => void handleImport()} disabled={importing} className={secondaryButton}>
                 {importing ? 'Importing…' : 'Import sample fleet (40 machines)'}
@@ -292,10 +293,10 @@ function MachinesPage() {
         </div>
       ) : filtered.length === 0 ? (
         <div className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
-          <h2 className="text-sm font-bold text-ink">No machines match these filters</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('No machines match these filters')}</h2>
           <p className="text-xs text-muted">Try a different search, branch, type or status.</p>
           <button type="button" onClick={() => setFilters(EMPTY_MACHINE_FILTERS)} className={`${secondaryButton} mt-2`}>
-            Reset Filters
+            {tr('Reset Filters')}
           </button>
         </div>
       ) : view === 'grid' ? (
@@ -322,7 +323,7 @@ function MachinesPage() {
           className={`${primaryButton} fixed right-4 bottom-4 z-20 h-12 rounded-full px-5 shadow-lg md:hidden`}
         >
           <Plus className="size-4" aria-hidden="true" />
-          Add Machine
+          {tr('Add Machine')}
         </button>
       )}
 

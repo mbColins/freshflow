@@ -20,6 +20,7 @@ import Menu, { MenuItem } from '../ui/Menu'
 import SegmentedControl from '../ui/SegmentedControl'
 import { StaffAvatar, StaffStatusBadge, WorkloadBar } from './StaffBits'
 import { telHref } from '../../utils/contact'
+import { tr } from '../../utils/settings'
 
 export type StaffView = 'table' | 'cards'
 
@@ -145,7 +146,7 @@ function StaffDirectory({
               onClick={() => onOpen(member.id)}
               className={`${secondaryButton} h-8 flex-1`}
             >
-              View
+              {tr('View')}
             </button>
             {permissions.manage && (
               <button
@@ -153,7 +154,7 @@ function StaffDirectory({
                 onClick={() => onAssign(member.id)}
                 className={`${secondaryButton} h-8 flex-1`}
               >
-                Assign Work
+                {tr('Assign Work')}
               </button>
             )}
           </div>
@@ -189,8 +190,8 @@ function StaffDirectory({
           <input
             ref={searchRef}
             type="search"
-            aria-label="Search staff"
-            placeholder="Search staff, employee ID, phone, role, skill…"
+            aria-label={tr('Search staff')}
+            placeholder={tr('Search staff, employee ID, phone, role, skill…')}
             value={filters.query}
             onChange={(event) => onChange({ query: event.target.value })}
             className={`${fieldClass} h-10 pr-10 pl-9`}
@@ -201,12 +202,12 @@ function StaffDirectory({
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <select
-            aria-label="Status"
+            aria-label={tr('Status')}
             value={filters.status}
             onChange={(event) => onChange({ status: event.target.value as StaffStatus | '' })}
             className={select}
           >
-            <option value="">All statuses</option>
+            <option value="">{tr('All statuses')}</option>
             {STAFF_STATUSES.map(({ id, label }) => (
               <option key={id} value={id}>
                 {label}
@@ -214,23 +215,23 @@ function StaffDirectory({
             ))}
           </select>
           <select
-            aria-label="Department"
+            aria-label={tr('Department')}
             value={filters.department}
             onChange={(event) => onChange({ department: event.target.value })}
             className={select}
           >
-            <option value="">All departments</option>
+            <option value="">{tr('All departments')}</option>
             {DEPARTMENTS.map((department) => (
               <option key={department}>{department}</option>
             ))}
           </select>
           <select
-            aria-label="Branch"
+            aria-label={tr('Branch')}
             value={filters.branch}
             onChange={(event) => onChange({ branch: event.target.value })}
             className={select}
           >
-            <option value="">All branches</option>
+            <option value="">{tr('All branches')}</option>
             {BRANCHES.map((branch) => (
               <option key={branch}>{branch}</option>
             ))}
@@ -256,7 +257,7 @@ function StaffDirectory({
               onClick={onReset}
               className="rounded-sm text-xs font-semibold text-brand hover:underline focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
             >
-              Clear Filters
+              {tr('Clear Filters')}
             </button>
           )}
         </div>
@@ -265,7 +266,7 @@ function StaffDirectory({
       {selected.length > 0 && view === 'table' && (
         <div
           role="region"
-          aria-label="Bulk actions"
+          aria-label={tr('Bulk actions')}
           className="flex flex-wrap items-center gap-2 rounded-xl bg-ink px-3 py-2.5 text-white"
         >
           <p className="mr-2 text-xs font-bold">Selected: {selected.length} staff</p>
@@ -275,11 +276,11 @@ function StaffDirectory({
             className={bulkActionClass}
           >
             <MessageSquare className="size-3.5" aria-hidden="true" />
-            Send Message
+            {tr('Send Message')}
           </button>
           <button type="button" onClick={() => onExport(selected)} className={bulkActionClass}>
             <Download className="size-3.5" aria-hidden="true" />
-            Export
+            {tr('Export')}
           </button>
           {permissions.manage && (
             <button
@@ -288,13 +289,13 @@ function StaffDirectory({
               className={`${bulkActionClass} bg-danger/80 hover:bg-danger`}
             >
               <Ban className="size-3.5" aria-hidden="true" />
-              Suspend
+              {tr('Suspend')}
             </button>
           )}
           <button
             type="button"
             onClick={onClearSelection}
-            aria-label="Clear selection"
+            aria-label={tr('Clear selection')}
             className={`${bulkActionClass} ml-auto w-8 justify-center px-0`}
           >
             <X className="size-4" aria-hidden="true" />
@@ -307,7 +308,7 @@ function StaffDirectory({
           <p className="text-sm font-bold text-ink">No staff match</p>
           <p className="mt-1 text-xs text-muted">Try clearing the filters above.</p>
           <button type="button" onClick={onReset} className={`${secondaryButton} mt-3`}>
-            Clear Filters
+            {tr('Clear Filters')}
           </button>
         </div>
       ) : view === 'cards' ? (
@@ -321,23 +322,23 @@ function StaffDirectory({
                   <th scope="col" className={`${headClass} w-8`}>
                     <input
                       type="checkbox"
-                      aria-label="Select all staff"
+                      aria-label={tr('Select all staff')}
                       checked={allSelected}
                       onChange={(event) => onToggleAll(event.target.checked)}
                       className="size-4 accent-brand"
                     />
                   </th>
-                  <th scope="col" className={headClass}>Staff & ID</th>
-                  <th scope="col" className={headClass}>Role & department</th>
-                  <th scope="col" className={headClass}>Status</th>
-                  <th scope="col" className={headClass}>Shift & attendance</th>
-                  <th scope="col" className={headClass}>Current assignment</th>
-                  <th scope="col" className={headClass}>Workload</th>
+                  <th scope="col" className={headClass}>{tr('Staff & ID')}</th>
+                  <th scope="col" className={headClass}>{tr('Role & department')}</th>
+                  <th scope="col" className={headClass}>{tr('Status')}</th>
+                  <th scope="col" className={headClass}>{tr('Shift & attendance')}</th>
+                  <th scope="col" className={headClass}>{tr('Current assignment')}</th>
+                  <th scope="col" className={headClass}>{tr('Workload')}</th>
                   {permissions.performance && (
-                    <th scope="col" className={`${headClass} text-right`}>Performance</th>
+                    <th scope="col" className={`${headClass} text-right`}>{tr('Performance')}</th>
                   )}
                   <th scope="col" className={`${headClass} right-0 z-20`}>
-                    <span className="sr-only">Actions</span>
+                    <span className="sr-only">{tr('Actions')}</span>
                   </th>
                 </tr>
               </thead>
@@ -442,7 +443,7 @@ function StaffDirectory({
                                 className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-ink hover:bg-field"
                               >
                                 <Phone className="size-4 text-muted" aria-hidden="true" />
-                                Call
+                                {tr('Call')}
                               </a>
                             </>
                           )}

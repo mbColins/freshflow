@@ -10,6 +10,7 @@ import { NETWORK_ERROR_MESSAGE, errorMessage, serverMessage } from '../../utils/
 import { primaryButton, secondaryButton } from '../orders/styles'
 import FormAlert from '../ui/FormAlert'
 import Modal from '../ui/Modal'
+import { tr } from '../../utils/settings'
 
 type RolePermissionsDialogProps = {
   role: Role
@@ -130,7 +131,7 @@ function RolePermissionsDialog({ role, editable, onClose, onSaved }: RolePermiss
             className={`${secondaryButton} mt-1`}
           >
             <RotateCcw className="size-3.5" aria-hidden="true" />
-            Try Again
+            {tr('Try Again')}
           </button>
         </div>
       ) : menus.length === 0 ? (

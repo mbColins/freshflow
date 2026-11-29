@@ -12,6 +12,7 @@ import { fieldClass, primaryButton, secondaryButton, sectionTitle } from '../ord
 import FormField from '../ui/FormField'
 import Modal from '../ui/Modal'
 import StatTile from '../ui/StatTile'
+import { tr } from '../../utils/settings'
 
 const FORM_ID = 'subscription-plan-form'
 
@@ -185,19 +186,19 @@ function SubscriptionPlanDialog({
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           {editing && plan.status !== 'draft' ? (
             <button type="submit" form={FORM_ID} value="save" className={primaryButton}>
-              Save Changes
+              {tr('Save Changes')}
             </button>
           ) : (
             <>
               <button type="submit" form={FORM_ID} value="draft" className={secondaryButton}>
-                Save as Draft
+                {tr('Save as Draft')}
               </button>
               <button type="submit" form={FORM_ID} value="publish" className={primaryButton}>
-                Publish Plan
+                {tr('Publish Plan')}
               </button>
             </>
           )}
@@ -206,14 +207,14 @@ function SubscriptionPlanDialog({
     >
       <form id={FORM_ID} noValidate onSubmit={handleSubmit(onValid)} className="space-y-5">
         <section>
-          <h3 className={sectionTitle}>Plan</h3>
+          <h3 className={sectionTitle}>{tr('Plan')}</h3>
           <div className="mt-2 grid gap-3 sm:grid-cols-2">
-            <FormField label="Plan name" htmlFor={fieldId('name')} error={errors.name?.message}>
+            <FormField label={tr('Plan name')} htmlFor={fieldId('name')} error={errors.name?.message}>
               <input
                 id={fieldId('name')}
                 autoComplete="off"
                 autoFocus
-                placeholder="e.g. Family Monthly"
+                placeholder={tr('e.g. Family Monthly')}
                 aria-invalid={errors.name ? true : undefined}
                 aria-describedby={describedBy('name', errors.name)}
                 {...register('name', {
@@ -235,7 +236,7 @@ function SubscriptionPlanDialog({
                 Highlight as “Most popular”
               </label>
             </div>
-            <FormField label="Description" htmlFor={fieldId('description')} wide hint="Shown to customers when they choose a plan">
+            <FormField label={tr('Description')} htmlFor={fieldId('description')} wide hint={tr('Shown to customers when they choose a plan')}>
               <textarea
                 id={fieldId('description')}
                 rows={2}
@@ -247,12 +248,12 @@ function SubscriptionPlanDialog({
         </section>
 
         <section>
-          <h3 className={sectionTitle}>Billing</h3>
+          <h3 className={sectionTitle}>{tr('Billing')}</h3>
           <div className="mt-2 grid gap-3 sm:grid-cols-2">
-            <FormField label="Price (XAF)" htmlFor={fieldId('price')} error={errors.price?.message}>
+            <FormField label={tr('Price (XAF)')} htmlFor={fieldId('price')} error={errors.price?.message}>
               {numberInput('price', wholeNumber('Price', { min: 1 }))}
             </FormField>
-            <FormField label="Billing cycle" htmlFor={fieldId('cycle')}>
+            <FormField label={tr('Billing cycle')} htmlFor={fieldId('cycle')}>
               <select id={fieldId('cycle')} {...register('cycle')} className={fieldClass}>
                 {(Object.keys(BILLING_CYCLES) as BillingCycle[]).map((cycle) => (
                   <option key={cycle} value={cycle}>
@@ -261,17 +262,17 @@ function SubscriptionPlanDialog({
                 ))}
               </select>
             </FormField>
-            <FormField label="Setup fee (XAF)" htmlFor={fieldId('setupFee')} error={errors.setupFee?.message} hint="Charged once, on the first invoice">
+            <FormField label={tr('Setup fee (XAF)')} htmlFor={fieldId('setupFee')} error={errors.setupFee?.message} hint={tr('Charged once, on the first invoice')}>
               {numberInput('setupFee', wholeNumber('Setup fee'))}
             </FormField>
-            <FormField label="Free trial (days)" htmlFor={fieldId('trialDays')} error={errors.trialDays?.message}>
+            <FormField label={tr('Free trial (days)')} htmlFor={fieldId('trialDays')} error={errors.trialDays?.message}>
               {numberInput('trialDays', wholeNumber('Free trial', { max: 90 }))}
             </FormField>
             <FormField
-              label="Minimum commitment (cycles)"
+              label={tr('Minimum commitment (cycles)')}
               htmlFor={fieldId('minCycles')}
               error={errors.minCycles?.message}
-              hint="0 lets customers cancel anytime"
+              hint={tr('0 lets customers cancel anytime')}
             >
               {numberInput('minCycles', wholeNumber('Minimum commitment', { max: 36 }))}
             </FormField>
@@ -285,9 +286,9 @@ function SubscriptionPlanDialog({
         </section>
 
         <section>
-          <h3 className={sectionTitle}>Allowance</h3>
+          <h3 className={sectionTitle}>{tr('Allowance')}</h3>
           <div className="mt-2 grid gap-3 sm:grid-cols-2">
-            <FormField label="Measured in" htmlFor={fieldId('allowanceUnit')}>
+            <FormField label={tr('Measured in')} htmlFor={fieldId('allowanceUnit')}>
               <select id={fieldId('allowanceUnit')} {...register('allowanceUnit')} className={fieldClass}>
                 {(Object.keys(ALLOWANCE_UNITS) as AllowanceUnit[]).map((option) => (
                   <option key={option} value={option}>
@@ -313,7 +314,7 @@ function SubscriptionPlanDialog({
               label={`Extra ${unit} rate (XAF each)`}
               htmlFor={fieldId('overageRate')}
               error={errors.overageRate?.message}
-              hint="Charged for usage beyond the allowance"
+              hint={tr('Charged for usage beyond the allowance')}
             >
               {numberInput('overageRate', wholeNumber('Extra rate'), values.unlimited)}
             </FormField>
@@ -325,12 +326,12 @@ function SubscriptionPlanDialog({
         </section>
 
         <section>
-          <h3 className={sectionTitle}>Included services</h3>
+          <h3 className={sectionTitle}>{tr('Included services')}</h3>
           <fieldset
             aria-describedby={errors.serviceIds ? `${fieldId('services')}-error` : undefined}
             className="mt-2 grid gap-2 sm:grid-cols-2"
           >
-            <legend className="sr-only">Included services</legend>
+            <legend className="sr-only">{tr('Included services')}</legend>
             {services.map((service) => (
               <label key={service.id} className="flex items-center gap-2 rounded-md bg-field px-3 py-2 text-xs">
                 <input
@@ -354,13 +355,13 @@ function SubscriptionPlanDialog({
         </section>
 
         <section>
-          <h3 className={sectionTitle}>Perks & availability</h3>
+          <h3 className={sectionTitle}>{tr('Perks & availability')}</h3>
           <div className="mt-2 grid gap-3 sm:grid-cols-2">
-            <FormField label="Free pickups per cycle" htmlFor={fieldId('freePickups')} error={errors.freePickups?.message}>
+            <FormField label={tr('Free pickups per cycle')} htmlFor={fieldId('freePickups')} error={errors.freePickups?.message}>
               {numberInput('freePickups', wholeNumber('Free pickups'))}
             </FormField>
             <FormField
-              label="Discount on other services (%)"
+              label={tr('Discount on other services (%)')}
               htmlFor={fieldId('extrasDiscountPct')}
               error={errors.extrasDiscountPct?.message}
             >
@@ -372,7 +373,7 @@ function SubscriptionPlanDialog({
             </label>
             {!values.allBranches && (
               <fieldset className="flex flex-wrap gap-2 sm:col-span-2">
-                <legend className="sr-only">Branches</legend>
+                <legend className="sr-only">{tr('Branches')}</legend>
                 {branches.map((branch) => (
                   <label key={branch} className="flex items-center gap-2 rounded-md bg-field px-3 py-2 text-xs font-semibold text-ink">
                     <input

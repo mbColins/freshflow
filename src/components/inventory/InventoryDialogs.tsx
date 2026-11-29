@@ -26,6 +26,7 @@ import {
 import Modal from '../ui/Modal'
 import type { StockAction } from './InventoryTable'
 import FormField from '../ui/FormField'
+import { tr } from '../../utils/settings'
 
 function ItemSelect({
   id,
@@ -180,7 +181,7 @@ export function StockDialog({
             </p>
           )}
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button type="submit" form="stock-form" disabled={!valid} className={primaryButton}>
             {STOCK_TITLES[action]}
@@ -189,7 +190,7 @@ export function StockDialog({
       }
     >
       <form id="stock-form" onSubmit={handleSubmit(onValid)} className="grid gap-3 sm:grid-cols-2">
-        <FormField label="Item" htmlFor="stock-item" wide>
+        <FormField label={tr('Item')} htmlFor="stock-item" wide>
           <Controller
             control={control}
             name="itemId"
@@ -233,7 +234,7 @@ export function StockDialog({
 
         {action === 'add' ? (
           <>
-            <FormField label="Unit cost (XAF)" htmlFor="stock-cost">
+            <FormField label={tr('Unit cost (XAF)')} htmlFor="stock-cost">
               <input
                 id="stock-cost"
                 type="number"
@@ -244,7 +245,7 @@ export function StockDialog({
                 className={fieldClass}
               />
             </FormField>
-            <FormField label="Purchase order / reference" htmlFor="stock-reference">
+            <FormField label={tr('Purchase order / reference')} htmlFor="stock-reference">
               <input
                 id="stock-reference"
                 placeholder="e.g. PO-0405"
@@ -252,16 +253,16 @@ export function StockDialog({
                 className={fieldClass}
               />
             </FormField>
-            <FormField label="Batch / lot number" htmlFor="stock-batch">
+            <FormField label={tr('Batch / lot number')} htmlFor="stock-batch">
               <input id="stock-batch" {...register('batch')} className={fieldClass} />
             </FormField>
-            <FormField label="Expiration date (optional)" htmlFor="stock-expiry">
+            <FormField label={tr('Expiration date (optional)')} htmlFor="stock-expiry">
               <input id="stock-expiry" type="date" {...register('expiresAt')} className={fieldClass} />
             </FormField>
           </>
         ) : (
           <>
-            <FormField label="Reason" htmlFor="stock-reason">
+            <FormField label={tr('Reason')} htmlFor="stock-reason">
               <select id="stock-reason" {...register('reason')} className={fieldClass}>
                 {(action === 'consume'
                   ? CONSUMPTION_REASONS.map(({ label }) => label)
@@ -343,12 +344,12 @@ export function TransferDialog({
     <Modal
       open
       onClose={onClose}
-      title="Stock Transfer"
-      subtitle="Send stock to another branch"
+      title={tr('Stock Transfer')}
+      subtitle={tr('Send stock to another branch')}
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button
             type="button"
@@ -362,7 +363,7 @@ export function TransferDialog({
       }
     >
       <div className="grid gap-3 sm:grid-cols-2">
-        <FormField label="Item" htmlFor="transfer-item" wide>
+        <FormField label={tr('Item')} htmlFor="transfer-item" wide>
           <ItemSelect
             id="transfer-item"
             items={items}
@@ -373,7 +374,7 @@ export function TransferDialog({
             }}
           />
         </FormField>
-        <FormField label="Destination branch" htmlFor="transfer-branch">
+        <FormField label={tr('Destination branch')} htmlFor="transfer-branch">
           <select
             id="transfer-branch"
             value={toBranch}
@@ -406,7 +407,7 @@ export function TransferDialog({
             </p>
           )}
         </FormField>
-        <FormField label="Notes (optional)" htmlFor="transfer-notes" wide>
+        <FormField label={tr('Notes (optional)')} htmlFor="transfer-notes" wide>
           <input
             id="transfer-notes"
             value={notes}
@@ -525,8 +526,8 @@ export function PurchaseOrderDialog({
       open
       onClose={onClose}
       variant="lg"
-      title="Create Purchase Order"
-      subtitle="Saved as a draft for approval."
+      title={tr('Create Purchase Order')}
+      subtitle={tr('Saved as a draft for approval.')}
       footer={
         <>
           {showCosts && (
@@ -535,7 +536,7 @@ export function PurchaseOrderDialog({
             </p>
           )}
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button
             type="button"
@@ -567,7 +568,7 @@ export function PurchaseOrderDialog({
           </p>
         )}
         <div className="grid gap-3 sm:grid-cols-2">
-          <FormField label="Supplier" htmlFor="po-supplier">
+          <FormField label={tr('Supplier')} htmlFor="po-supplier">
             <select
               id="po-supplier"
               value={supplierId}
@@ -582,7 +583,7 @@ export function PurchaseOrderDialog({
               ))}
             </select>
           </FormField>
-          <FormField label="Branch" htmlFor="po-branch">
+          <FormField label={tr('Branch')} htmlFor="po-branch">
             <select
               id="po-branch"
               value={branchId}
@@ -603,7 +604,7 @@ export function PurchaseOrderDialog({
               ))}
             </select>
           </FormField>
-          <FormField label="Expected delivery date" htmlFor="po-expected">
+          <FormField label={tr('Expected delivery date')} htmlFor="po-expected">
             <input
               id="po-expected"
               type="date"
@@ -612,7 +613,7 @@ export function PurchaseOrderDialog({
               className={fieldClass}
             />
           </FormField>
-          <FormField label="Notes (optional)" htmlFor="po-notes">
+          <FormField label={tr('Notes (optional)')} htmlFor="po-notes">
             <input
               id="po-notes"
               value={notes}
@@ -630,7 +631,7 @@ export function PurchaseOrderDialog({
             >
               <div>
                 <label htmlFor={`po-item-${line.key}`} className={labelClass}>
-                  Item
+                  {tr('Item')}
                 </label>
                 <select
                   id={`po-item-${line.key}`}
@@ -656,7 +657,7 @@ export function PurchaseOrderDialog({
               </div>
               <div className="max-sm:col-start-1">
                 <label htmlFor={`po-qty-${line.key}`} className={labelClass}>
-                  Quantity
+                  {tr('Quantity')}
                 </label>
                 <input
                   id={`po-qty-${line.key}`}
@@ -672,7 +673,7 @@ export function PurchaseOrderDialog({
               {showCosts && (
                 <div className="max-sm:col-start-1">
                   <label htmlFor={`po-cost-${line.key}`} className={labelClass}>
-                    Unit cost (XAF)
+                    {tr('Unit cost (XAF)')}
                   </label>
                   <input
                     id={`po-cost-${line.key}`}
@@ -689,7 +690,7 @@ export function PurchaseOrderDialog({
                 type="button"
                 disabled={lines.length === 1}
                 onClick={() => setLines(lines.filter(({ key }) => key !== line.key))}
-                aria-label="Remove line"
+                aria-label={tr('Remove line')}
                 className={`${iconButton} disabled:opacity-40 max-sm:col-start-2 max-sm:row-start-1`}
               >
                 <Trash2 className="size-4" aria-hidden="true" />
@@ -706,7 +707,7 @@ export function PurchaseOrderDialog({
           className={secondaryButton}
         >
           <Plus className="size-4 text-muted" aria-hidden="true" />
-          Add Item
+          {tr('Add Item')}
         </button>
         {duplicated && (
           <p className="rounded-lg bg-danger/10 p-3 text-xs font-semibold text-danger">
@@ -789,7 +790,7 @@ export function SupplierDialog({
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button
             type="button"
@@ -819,7 +820,7 @@ export function SupplierDialog({
         {text('contactName', 'Contact person')}
         {text('phone', 'Phone')}
         {text('email', 'Email')}
-        <FormField label="Delivery time (days)" htmlFor="supplier-leadTimeDays">
+        <FormField label={tr('Delivery time (days)')} htmlFor="supplier-leadTimeDays">
           <input
             id="supplier-leadTimeDays"
             type="number"
@@ -939,7 +940,7 @@ export function ItemWizard({
       open
       onClose={onClose}
       variant="lg"
-      title="Add Inventory Item"
+      title={tr('Add Inventory Item')}
       subtitle={`Step ${step + 1} of ${ITEM_STEPS.length}: ${ITEM_STEPS[step]}`}
       footer={
         <>
@@ -950,12 +951,12 @@ export function ItemWizard({
               className={`${secondaryButton} mr-auto`}
             >
               <ArrowLeft className="size-4" aria-hidden="true" />
-              Back
+              {tr('Back')}
             </button>
           )}
           {step < ITEM_STEPS.length - 1 ? (
             <button type="button" onClick={() => setStep(step + 1)} className={primaryButton}>
-              Continue
+              {tr('Continue')}
               <ArrowRight className="size-4" aria-hidden="true" />
             </button>
           ) : (
@@ -966,13 +967,13 @@ export function ItemWizard({
               className={primaryButton}
             >
               <Check className="size-4" aria-hidden="true" />
-              Create Inventory Item
+              {tr('Create Inventory Item')}
             </button>
           )}
         </>
       }
     >
-      <ol className="mb-5 flex gap-1" aria-label="Wizard steps">
+      <ol className="mb-5 flex gap-1" aria-label={tr('Wizard steps')}>
         {ITEM_STEPS.map((label, index) => (
           <li key={label} className="flex-1">
             <button
@@ -994,7 +995,7 @@ export function ItemWizard({
 
       {step === 0 && (
         <div className="grid gap-3 sm:grid-cols-2">
-          <FormField label="Item name" htmlFor="item-name">
+          <FormField label={tr('Item name')} htmlFor="item-name">
             <input
               id="item-name"
               autoFocus
@@ -1004,7 +1005,7 @@ export function ItemWizard({
               className={fieldClass}
             />
           </FormField>
-          <FormField label="Branch" htmlFor="item-branch">
+          <FormField label={tr('Branch')} htmlFor="item-branch">
             <select
               id="item-branch"
               value={draft.branchId}
@@ -1012,7 +1013,7 @@ export function ItemWizard({
               onChange={(event) => patch({ branchId: event.target.value })}
               className={fieldClass}
             >
-              {branches.length !== 1 && <option value="">Choose a branch</option>}
+              {branches.length !== 1 && <option value="">{tr('Choose a branch')}</option>}
               {branches.map(({ uuid, name }) => (
                 <option key={uuid} value={uuid}>
                   {name}
@@ -1020,7 +1021,7 @@ export function ItemWizard({
               ))}
             </select>
           </FormField>
-          <FormField label="Category" htmlFor="item-category">
+          <FormField label={tr('Category')} htmlFor="item-category">
             <select
               id="item-category"
               value={draft.category}
@@ -1032,7 +1033,7 @@ export function ItemWizard({
               ))}
             </select>
           </FormField>
-          <FormField label="Unit of measurement" htmlFor="item-unit">
+          <FormField label={tr('Unit of measurement')} htmlFor="item-unit">
             <select
               id="item-unit"
               value={draft.unit}
@@ -1044,7 +1045,7 @@ export function ItemWizard({
               ))}
             </select>
           </FormField>
-          <FormField label="Description" htmlFor="item-description" wide>
+          <FormField label={tr('Description')} htmlFor="item-description" wide>
             <input
               id="item-description"
               value={draft.description}
@@ -1062,7 +1063,7 @@ export function ItemWizard({
           {number('item-reorder', `Reorder level (${draft.unit})`, 'reorder')}
           {number('item-safety', `Safety stock (${draft.unit})`, 'safety')}
           {number('item-daily', `Expected daily use (${draft.unit})`, 'dailyUse')}
-          <FormField label="Storage location" htmlFor="item-location">
+          <FormField label={tr('Storage location')} htmlFor="item-location">
             <input
               id="item-location"
               value={draft.location}
@@ -1076,14 +1077,14 @@ export function ItemWizard({
       {step === 2 && (
         <div className="grid gap-3 sm:grid-cols-2">
           {number('item-cost', 'Unit cost (XAF)', 'unitCost')}
-          <FormField label="Supplier" htmlFor="item-supplier">
+          <FormField label={tr('Supplier')} htmlFor="item-supplier">
             <select
               id="item-supplier"
               value={draft.supplier}
               onChange={(event) => patch({ supplier: event.target.value })}
               className={fieldClass}
             >
-              <option value="">No supplier</option>
+              <option value="">{tr('No supplier')}</option>
               {suppliers.map((name) => (
                 <option key={name}>{name}</option>
               ))}
@@ -1114,7 +1115,7 @@ export function ItemWizard({
             Track expiration (chemicals and other perishable products)
           </label>
           {draft.expiresAt !== null && (
-            <FormField label="Expiration date" htmlFor="item-expiry">
+            <FormField label={tr('Expiration date')} htmlFor="item-expiry">
               <input
                 id="item-expiry"
                 type="date"
@@ -1127,7 +1128,7 @@ export function ItemWizard({
               />
             </FormField>
           )}
-          <FormField label="Batch / lot number" htmlFor="item-batch">
+          <FormField label={tr('Batch / lot number')} htmlFor="item-batch">
             <input
               id="item-batch"
               value={draft.batch}

@@ -4,6 +4,7 @@ import { COST_SUMMARY, TYPE_COLORS, WEEKLY_VOLUME } from '../../constants/logist
 import type { DispatchJob, Driver } from '../../types/logistics'
 import { formatXaf } from '../../utils/orders'
 import { Panel } from './LogisticsPanels'
+import { tr } from '../../utils/settings'
 
 const WIDTH = 560
 const HEIGHT = 200
@@ -30,7 +31,7 @@ function VolumeChart() {
           viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
           className="h-auto w-full"
           role="img"
-          aria-label="Stacked bar chart of pickups and deliveries per day this week. Data table follows."
+          aria-label={tr('Stacked bar chart of pickups and deliveries per day this week. Data table follows.')}
         >
           {TICKS.map((tick) => (
             <g key={tick}>
@@ -107,10 +108,10 @@ function VolumeChart() {
         <caption>Pickups and deliveries per day</caption>
         <thead>
           <tr>
-            <th scope="col">Day</th>
-            <th scope="col">Pickups</th>
-            <th scope="col">Deliveries</th>
-            <th scope="col">On time</th>
+            <th scope="col">{tr('Day')}</th>
+            <th scope="col">{tr('Pickups')}</th>
+            <th scope="col">{tr('Deliveries')}</th>
+            <th scope="col">{tr('On time')}</th>
           </tr>
         </thead>
         <tbody>
@@ -140,8 +141,8 @@ export function DeliveryVolumePanel({ className }: { className?: string }) {
   )
   return (
     <Panel
-      title="Delivery Volume"
-      subtitle="Pickups and deliveries per day, this week (sample figures)"
+      title={tr('Delivery Volume')}
+      subtitle={tr('Pickups and deliveries per day, this week (sample figures)')}
       icon={ChartColumn}
       className={className}
     >
@@ -177,7 +178,7 @@ export function DriverPerformancePanel({ jobs, drivers }: { jobs: DispatchJob[];
     .sort((a, b) => b.driver.score - a.driver.score)
 
   return (
-    <Panel title="Driver Performance" subtitle="Score, and jobs completed today">
+    <Panel title={tr('Driver Performance')} subtitle={tr('Score, and jobs completed today')}>
       <ul className="space-y-2.5">
         {perDriver.map(({ driver, completed }) => (
           <li key={driver.id} className="text-xs">
@@ -205,7 +206,7 @@ export function CostAnalysisPanel() {
   const cost = COST_SUMMARY.driverCost + COST_SUMMARY.fuelEstimate
   const profit = COST_SUMMARY.revenue - cost
   return (
-    <Panel title="Cost Analysis" subtitle="This month (sample figures)">
+    <Panel title={tr('Cost Analysis')} subtitle={tr('This month (sample figures)')}>
       <dl className="space-y-1.5 text-xs">
         {(
           [

@@ -22,6 +22,7 @@ import {
 } from '../orders/styles'
 import Badge from '../ui/Badge'
 import Modal from '../ui/Modal'
+import { tr } from '../../utils/settings'
 
 const signedPct = (from: number, to: number) => {
   if (from <= 0) return ''
@@ -33,7 +34,7 @@ function Change({ from, to }: { from: number; to: number }) {
   return (
     <span className="whitespace-nowrap tabular-nums">
       <span className="text-muted">{formatXaf(from)}</span>
-      <ArrowRight className="mx-1 inline size-3 text-muted" aria-label="changes to" />
+      <ArrowRight className="mx-1 inline size-3 text-muted" aria-label={tr('changes to')} />
       <span className="font-bold text-ink">{formatXaf(to)}</span>
       <span className={`ml-1.5 text-[11px] font-semibold ${to >= from ? 'text-warning' : 'text-success'}`}>{signedPct(from, to)}</span>
     </span>
@@ -77,7 +78,7 @@ export function PriceChangeDialog({
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button
             type="button"
@@ -97,12 +98,12 @@ export function PriceChangeDialog({
             <input id="change-price" type="number" min={1} value={price} onChange={(event) => { setPrice(event.target.value); setConfirmed(false) }} className={fieldClass} />
           </div>
           <div>
-            <label htmlFor="change-date" className={labelClass}>Effective from</label>
+            <label htmlFor="change-date" className={labelClass}>{tr('Effective from')}</label>
             <input id="change-date" type="date" min={today} value={effectiveAt} onChange={(event) => { setEffectiveAt(event.target.value || today); setConfirmed(false) }} className={fieldClass} />
           </div>
           <div className="sm:col-span-2">
-            <label htmlFor="change-reason" className={labelClass}>Reason (kept in the price history)</label>
-            <input id="change-reason" placeholder="e.g. Supplier cost increase" value={reason} onChange={(event) => setReason(event.target.value)} className={fieldClass} />
+            <label htmlFor="change-reason" className={labelClass}>{tr('Reason (kept in the price history)')}</label>
+            <input id="change-reason" placeholder={tr('e.g. Supplier cost increase')} value={reason} onChange={(event) => setReason(event.target.value)} className={fieldClass} />
           </div>
         </div>
 
@@ -111,15 +112,15 @@ export function PriceChangeDialog({
           {valid ? (
             <dl className="mt-2 space-y-1.5">
               <div className="flex justify-between gap-3">
-                <dt className="text-muted">Global price</dt>
+                <dt className="text-muted">{tr('Global price')}</dt>
                 <dd><Change from={service.basePrice} to={next} /></dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-muted">Effective</dt>
+                <dt className="text-muted">{tr('Effective')}</dt>
                 <dd className="font-semibold text-ink">{later ? formatDay(effectiveAt, true) : 'Immediately'}</dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-muted">Branches affected</dt>
+                <dt className="text-muted">{tr('Branches affected')}</dt>
                 <dd className="text-right font-semibold text-ink">
                   {following.length === 0 ? 'None' : following.map(({ branch }) => branch).join(', ')}
                 </dd>
@@ -191,12 +192,12 @@ export function BulkUpdateDialog({
       open
       onClose={onClose}
       variant="lg"
-      title="Bulk Price Update"
-      subtitle="Adjust many prices at once. Nothing changes until you confirm."
+      title={tr('Bulk Price Update')}
+      subtitle={tr('Adjust many prices at once. Nothing changes until you confirm.')}
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           {reviewing ? (
             <button type="button" onClick={() => onApply(adjustment)} className={dangerButton}>
@@ -204,7 +205,7 @@ export function BulkUpdateDialog({
             </button>
           ) : (
             <button type="button" disabled={!ready} onClick={() => setReviewing(true)} className={primaryButton}>
-              Review Changes
+              {tr('Review Changes')}
             </button>
           )}
         </>
@@ -213,21 +214,21 @@ export function BulkUpdateDialog({
       <div className="space-y-4">
         <div className="grid gap-3 sm:grid-cols-4">
           <div className="sm:col-span-2">
-            <label htmlFor="bulk-category" className={labelClass}>Services</label>
+            <label htmlFor="bulk-category" className={labelClass}>{tr('Services')}</label>
             <select id="bulk-category" value={adjustment.category} onChange={(event) => patch({ category: event.target.value })} className={fieldClass}>
-              <option value="">All services</option>
+              <option value="">{tr('All services')}</option>
               {categories.map((category) => (
                 <option key={category}>{category}</option>
               ))}
             </select>
           </div>
           <div>
-            <label htmlFor="bulk-direction" className={labelClass}>Change</label>
+            <label htmlFor="bulk-direction" className={labelClass}>{tr('Change')}</label>
             <select id="bulk-direction" value={`${adjustment.direction}-${adjustment.kind}`} onChange={(event) => { const [direction, kind] = event.target.value.split('-'); patch({ direction: direction as BulkAdjustment['direction'], kind: kind as BulkAdjustment['kind'] }) }} className={fieldClass}>
-              <option value="increase-percent">Increase by %</option>
-              <option value="decrease-percent">Decrease by %</option>
-              <option value="increase-fixed">Increase by XAF</option>
-              <option value="decrease-fixed">Decrease by XAF</option>
+              <option value="increase-percent">{tr('Increase by %')}</option>
+              <option value="decrease-percent">{tr('Decrease by %')}</option>
+              <option value="increase-fixed">{tr('Increase by XAF')}</option>
+              <option value="decrease-fixed">{tr('Decrease by XAF')}</option>
             </select>
           </div>
           <div>
@@ -235,17 +236,17 @@ export function BulkUpdateDialog({
             <input id="bulk-value" type="number" min={0} value={adjustment.value} onChange={(event) => patch({ value: Math.max(0, Number(event.target.value)) })} className={fieldClass} />
           </div>
           <div>
-            <label htmlFor="bulk-round" className={labelClass}>Round to nearest</label>
+            <label htmlFor="bulk-round" className={labelClass}>{tr('Round to nearest')}</label>
             <select id="bulk-round" value={adjustment.roundTo} onChange={(event) => patch({ roundTo: Number(event.target.value) })} className={fieldClass}>
-              <option value={1}>No rounding</option>
-              <option value={50}>XAF 50</option>
-              <option value={100}>XAF 100</option>
-              <option value={500}>XAF 500</option>
+              <option value={1}>{tr('No rounding')}</option>
+              <option value={50}>{tr('XAF 50')}</option>
+              <option value={100}>{tr('XAF 100')}</option>
+              <option value={500}>{tr('XAF 500')}</option>
             </select>
           </div>
           <div className="sm:col-span-3">
-            <label htmlFor="bulk-reason" className={labelClass}>Reason (kept in the price history)</label>
-            <input id="bulk-reason" placeholder="e.g. Annual price review" value={adjustment.reason} onChange={(event) => patch({ reason: event.target.value })} className={fieldClass} />
+            <label htmlFor="bulk-reason" className={labelClass}>{tr('Reason (kept in the price history)')}</label>
+            <input id="bulk-reason" placeholder={tr('e.g. Annual price review')} value={adjustment.reason} onChange={(event) => patch({ reason: event.target.value })} className={fieldClass} />
           </div>
           <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-ink sm:col-span-4">
             <input type="checkbox" checked={adjustment.includeOverrides} onChange={(event) => patch({ includeOverrides: event.target.checked })} className="size-4 accent-brand" />
@@ -279,8 +280,8 @@ export function BulkUpdateDialog({
             <table className="w-full min-w-[460px] text-left text-xs">
               <thead className="sticky top-0 bg-field text-[10px] font-bold tracking-wider text-muted uppercase">
                 <tr>
-                  <th scope="col" className="px-3 py-2">Service</th>
-                  <th scope="col" className="px-3 py-2">Scope</th>
+                  <th scope="col" className="px-3 py-2">{tr('Service')}</th>
+                  <th scope="col" className="px-3 py-2">{tr('Scope')}</th>
                   <th scope="col" className="px-3 py-2 text-right">Old → new</th>
                 </tr>
               </thead>
@@ -348,7 +349,7 @@ export function TiersDialog({
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button type="button" disabled={problems.length > 0} onClick={() => onSave(sorted)} className={primaryButton}>
             Save Tiers
@@ -388,7 +389,7 @@ export function TiersDialog({
           className={secondaryButton}
         >
           <Plus className="size-3.5 text-muted" aria-hidden="true" />
-          Add tier
+          {tr('Add tier')}
         </button>
 
         {problems.length > 0 ? (
@@ -440,12 +441,12 @@ export function ImportPreviewDialog({
       open
       onClose={onClose}
       variant="lg"
-      title="Import Prices"
-      subtitle="Review the file before anything is changed."
+      title={tr('Import Prices')}
+      subtitle={tr('Review the file before anything is changed.')}
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button type="button" disabled={valid.length === 0} onClick={() => onApply(valid)} className={primaryButton}>
             Import {valid.length} {valid.length === 1 ? 'price' : 'prices'}
@@ -463,11 +464,11 @@ export function ImportPreviewDialog({
         <table className="w-full min-w-[520px] text-left text-xs">
           <thead className="sticky top-0 bg-field text-[10px] font-bold tracking-wider text-muted uppercase">
             <tr>
-              <th scope="col" className="px-3 py-2">Code</th>
-              <th scope="col" className="px-3 py-2">Service</th>
-              <th scope="col" className="px-3 py-2 text-right">Old price</th>
-              <th scope="col" className="px-3 py-2 text-right">New price</th>
-              <th scope="col" className="px-3 py-2">Validation</th>
+              <th scope="col" className="px-3 py-2">{tr('Code')}</th>
+              <th scope="col" className="px-3 py-2">{tr('Service')}</th>
+              <th scope="col" className="px-3 py-2 text-right">{tr('Old price')}</th>
+              <th scope="col" className="px-3 py-2 text-right">{tr('New price')}</th>
+              <th scope="col" className="px-3 py-2">{tr('Validation')}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-line">

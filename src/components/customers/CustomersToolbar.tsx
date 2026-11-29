@@ -27,6 +27,7 @@ import {
 import Menu from '../ui/Menu'
 import Modal from '../ui/Modal'
 import { Avatar } from './CustomerBits'
+import { tr } from '../../utils/settings'
 
 type SelectKey = Exclude<
   keyof CustomerFilters,
@@ -163,12 +164,12 @@ export function CustomerFiltersDialog({
     <Modal
       open={open}
       onClose={onClose}
-      title="Filters"
-      subtitle="Filters combine: a customer must match all of them."
+      title={tr('Filters')}
+      subtitle={tr('Filters combine: a customer must match all of them.')}
       footer={
         <>
           <button type="button" onClick={onReset} className={secondaryButton}>
-            Reset Filters
+            {tr('Reset Filters')}
           </button>
           <button type="button" onClick={onClose} className={primaryButton}>
             Show {resultCount} {resultCount === 1 ? 'customer' : 'customers'}
@@ -178,7 +179,7 @@ export function CustomerFiltersDialog({
     >
       <div className="space-y-5">
         <section>
-          <h3 className={sectionTitle}>Profile</h3>
+          <h3 className={sectionTitle}>{tr('Profile')}</h3>
           <div className="mt-2 grid gap-2 sm:grid-cols-3">
             {select('status')}
             {select('kind')}
@@ -189,7 +190,7 @@ export function CustomerFiltersDialog({
           </div>
         </section>
         <section>
-          <h3 className={sectionTitle}>Ordering</h3>
+          <h3 className={sectionTitle}>{tr('Ordering')}</h3>
           <div className="mt-2 grid gap-2 sm:grid-cols-3">
             {select('lastOrder')}
             {select('service')}
@@ -198,8 +199,8 @@ export function CustomerFiltersDialog({
               type="number"
               min="0"
               inputMode="numeric"
-              aria-label="Minimum number of orders"
-              placeholder="Min orders"
+              aria-label={tr('Minimum number of orders')}
+              placeholder={tr('Min orders')}
               value={filters.minOrders}
               onChange={(event) => onChange({ minOrders: event.target.value })}
               className={fieldClass}
@@ -208,15 +209,15 @@ export function CustomerFiltersDialog({
         </section>
         {showFinancials && (
           <section>
-            <h3 className={sectionTitle}>Financial</h3>
+            <h3 className={sectionTitle}>{tr('Financial')}</h3>
             <div className="mt-2 grid gap-2 sm:grid-cols-3">
               {select('balance')}
               <input
                 type="number"
                 min="0"
                 inputMode="numeric"
-                aria-label="Minimum total spending in XAF"
-                placeholder="Min spent (XAF)"
+                aria-label={tr('Minimum total spending in XAF')}
+                placeholder={tr('Min spent (XAF)')}
                 value={filters.minSpent}
                 onChange={(event) => onChange({ minSpent: event.target.value })}
                 className={fieldClass}
@@ -290,8 +291,8 @@ function CustomersToolbar({
         <input
           ref={searchRef}
           type="search"
-          aria-label="Search customers"
-          placeholder="Search customers by name, phone number, email, customer ID or order ID…"
+          aria-label={tr('Search customers')}
+          placeholder={tr('Search customers by name, phone number, email, customer ID or order ID…')}
           value={filters.query}
           onChange={(event) => onChange({ query: event.target.value })}
           onKeyDown={(event) => {
@@ -325,14 +326,14 @@ function CustomersToolbar({
                   to={`/customers/${customer.id}`}
                   className={`${secondaryButton} h-7 px-2.5`}
                 >
-                  View
+                  {tr('View')}
                 </Link>
                 {canCreateOrder && (
                   <Link
                     to={`/orders?new=1&customer=${customer.id}`}
                     className={`${primaryButton} h-7 px-2.5`}
                   >
-                    New Order
+                    {tr('New Order')}
                   </Link>
                 )}
               </li>
@@ -361,8 +362,8 @@ function CustomersToolbar({
         </div>
         <button type="button" onClick={onOpenMoreFilters} className={secondaryButton}>
           <SlidersHorizontal className="size-4 text-muted" aria-hidden="true" />
-          <span className="md:hidden">Filters</span>
-          <span className="max-md:hidden">More Filters</span>
+          <span className="md:hidden">{tr('Filters')}</span>
+          <span className="max-md:hidden">{tr('More Filters')}</span>
           {activeCount > 0 && (
             <span className="rounded-full bg-brand px-1.5 text-[10px] font-bold text-white">
               {activeCount}
@@ -375,7 +376,7 @@ function CustomersToolbar({
             onClick={onReset}
             className="rounded-sm text-xs font-semibold text-brand hover:underline focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
           >
-            Reset Filters
+            {tr('Reset Filters')}
           </button>
         )}
         <div className="ml-auto max-md:hidden">
@@ -458,7 +459,7 @@ function CustomersToolbar({
             <InlineNameForm
               autoFocus
               label="Segment name"
-              placeholder="Name these filters…"
+              placeholder={tr('Name these filters…')}
               className="w-64 p-1"
               onSave={(name) => {
                 onSaveSegment(name)

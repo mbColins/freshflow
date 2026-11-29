@@ -47,6 +47,7 @@ import Badge from '../ui/Badge'
 import type { BadgeTone } from '../ui/Badge'
 import Modal from '../ui/Modal'
 import Panel from '../ui/Panel'
+import { tr } from '../../utils/settings'
 
 export type InboxActions = {
   now: number
@@ -166,20 +167,20 @@ export function ChannelHealth() {
   const issues = channelStats.filter(({ status }) => status !== 'Operational')
   if (isLoading) {
     return (
-      <Panel title="Notification System Health" subtitle="Loading the last 30 days…">
+      <Panel title={tr('Notification System Health')} subtitle="Loading the last 30 days…">
         <div className="h-24 animate-pulse rounded-md bg-field" aria-busy="true" />
       </Panel>
     )
   }
   return (
     <Panel
-      title="Notification System Health"
+      title={tr('Notification System Health')}
       subtitle={`${delivered.toLocaleString('en-US')} of ${sent.toLocaleString('en-US')} messages delivered in the last 30 days · ${failed} failed`}
       badge={<Badge tone={issues.length === 0 ? 'success' : 'warning'}>{issues.length === 0 ? 'All channels operational' : `${issues.length} channel degraded`}</Badge>}
     >
       <div className="flex items-center gap-3">
         <p className="text-2xl font-extrabold text-ink tabular-nums">{rate.toFixed(1)}%</p>
-        <div className="h-2 flex-1 overflow-hidden rounded-full bg-field" role="progressbar" aria-label="Delivery rate" aria-valuenow={Math.round(rate)} aria-valuemin={0} aria-valuemax={100}>
+        <div className="h-2 flex-1 overflow-hidden rounded-full bg-field" role="progressbar" aria-label={tr('Delivery rate')} aria-valuenow={Math.round(rate)} aria-valuemin={0} aria-valuemax={100}>
           <div className="h-full rounded-full bg-success" style={{ width: `${rate}%` }} />
         </div>
       </div>
@@ -232,7 +233,7 @@ export function NotificationTabs({
 }) {
   return (
     <div className="relative overflow-x-auto">
-      <div role="tablist" aria-label="Notification filters" className="flex min-w-max gap-1.5">
+      <div role="tablist" aria-label={tr('Notification filters')} className="flex min-w-max gap-1.5">
         {TABS.map(({ value, label }) => {
           const count = notifications.filter((item) => matchesTab(item, value)).length
           const active = selected === value
@@ -282,41 +283,41 @@ export function NotificationToolbar({
         <input
           ref={searchRef}
           type="search"
-          aria-label="Search notifications"
-          placeholder="Search title, message, ID, customer, order..."
+          aria-label={tr('Search notifications')}
+          placeholder={tr('Search title, message, ID, customer, order...')}
           value={filters.query}
           onChange={(event) => onChange({ query: event.target.value })}
           className={`${fieldClass} pl-9`}
         />
       </div>
-      <select aria-label="Priority" value={filters.priority} onChange={(event) => onChange({ priority: event.target.value as NotificationFilters['priority'] })} className={select}>
-        <option value="">Any priority</option>
+      <select aria-label={tr('Priority')} value={filters.priority} onChange={(event) => onChange({ priority: event.target.value as NotificationFilters['priority'] })} className={select}>
+        <option value="">{tr('Any priority')}</option>
         {PRIORITIES.map(({ value }) => (
           <option key={value}>{value}</option>
         ))}
       </select>
-      <select aria-label="Channel" value={filters.channel} onChange={(event) => onChange({ channel: event.target.value as NotificationFilters['channel'] })} className={select}>
-        <option value="">Any channel</option>
+      <select aria-label={tr('Channel')} value={filters.channel} onChange={(event) => onChange({ channel: event.target.value as NotificationFilters['channel'] })} className={select}>
+        <option value="">{tr('Any channel')}</option>
         {CHANNELS.map((channel) => (
           <option key={channel}>{channel}</option>
         ))}
       </select>
-      <select aria-label="Branch" value={filters.branch} onChange={(event) => onChange({ branch: event.target.value })} className={select}>
-        <option value="">All branches</option>
+      <select aria-label={tr('Branch')} value={filters.branch} onChange={(event) => onChange({ branch: event.target.value })} className={select}>
+        <option value="">{tr('All branches')}</option>
         {branches.map(({ id, name }) => (
           <option key={id} value={id}>{name}</option>
         ))}
       </select>
-      <select aria-label="Date" value={filters.date} onChange={(event) => onChange({ date: event.target.value as NotificationFilters['date'] })} className={select}>
-        <option value="">Any date</option>
-        <option value="today">Today</option>
-        <option value="yesterday">Yesterday</option>
-        <option value="week">Last 7 days</option>
+      <select aria-label={tr('Date')} value={filters.date} onChange={(event) => onChange({ date: event.target.value as NotificationFilters['date'] })} className={select}>
+        <option value="">{tr('Any date')}</option>
+        <option value="today">{tr('Today')}</option>
+        <option value="yesterday">{tr('Yesterday')}</option>
+        <option value="week">{tr('Last 7 days')}</option>
       </select>
       {filtersActive && (
         <button type="button" onClick={onReset} className={secondaryButton}>
           <RotateCcw className="size-3.5 text-muted" aria-hidden="true" />
-          Reset
+          {tr('Reset')}
         </button>
       )}
     </div>
@@ -341,7 +342,7 @@ function InboxRow({ notification, selected, onToggle, ...actions }: { notificati
       <CategoryGlyph notification={notification} />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-          {!notification.read && <span className="size-2 shrink-0 self-center rounded-full bg-brand" aria-label="Unread" />}
+          {!notification.read && <span className="size-2 shrink-0 self-center rounded-full bg-brand" aria-label={tr('Unread')} />}
           <button
             type="button"
             onClick={() => onOpen(notification.id)}
@@ -371,17 +372,17 @@ function InboxRow({ notification, selected, onToggle, ...actions }: { notificati
           {notification.failure && (
             <button type="button" onClick={() => onRetry([notification.id])} className={`${primaryButton} h-7`}>
               <RotateCcw className="size-3.5" aria-hidden="true" />
-              Retry
+              {tr('Retry')}
             </button>
           )}
           {scheduled && (
             <>
               <button type="button" onClick={() => onSendNow(notification.id)} className={`${primaryButton} h-7`}>
                 <Send className="size-3.5" aria-hidden="true" />
-                Send Now
+                {tr('Send Now')}
               </button>
               <button type="button" onClick={() => onCancel(notification.id)} className={`${secondaryButton} h-7 text-danger`}>
-                Cancel
+                {tr('Cancel')}
               </button>
             </>
           )}
@@ -394,7 +395,7 @@ function InboxRow({ notification, selected, onToggle, ...actions }: { notificati
           {!scheduled && !notification.resolved && notification.audience !== 'customer' && (
             <button type="button" onClick={() => onResolve([notification.id])} className={`${secondaryButton} h-7`}>
               <Check className="size-3.5 text-success" aria-hidden="true" />
-              Resolve
+              {tr('Resolve')}
             </button>
           )}
           {!scheduled && (
@@ -437,18 +438,18 @@ export function NotificationInbox({
           {selectedIds.length > 0 ? `${selectedIds.length} selected` : `${notifications.length} ${notifications.length === 1 ? 'notification' : 'notifications'}`}
         </label>
         {selectedIds.length > 0 && (
-          <div className="ml-auto flex flex-wrap gap-1.5" role="group" aria-label="Bulk actions">
-            <button type="button" onClick={() => onRead(selectedIds, true)} className={`${secondaryButton} h-8`}>Mark read</button>
-            <button type="button" onClick={() => onRead(selectedIds, false)} className={`${secondaryButton} h-8`}>Mark unread</button>
-            <button type="button" onClick={() => onResolve(selectedIds)} className={`${secondaryButton} h-8`}>Resolve</button>
+          <div className="ml-auto flex flex-wrap gap-1.5" role="group" aria-label={tr('Bulk actions')}>
+            <button type="button" onClick={() => onRead(selectedIds, true)} className={`${secondaryButton} h-8`}>{tr('Mark read')}</button>
+            <button type="button" onClick={() => onRead(selectedIds, false)} className={`${secondaryButton} h-8`}>{tr('Mark unread')}</button>
+            <button type="button" onClick={() => onResolve(selectedIds)} className={`${secondaryButton} h-8`}>{tr('Resolve')}</button>
             {failedSelected.length > 0 && (
               <button type="button" onClick={() => onRetry(failedSelected)} className={`${secondaryButton} h-8`}>Retry failed ({failedSelected.length})</button>
             )}
             <button type="button" onClick={() => onArchive(selectedIds)} className={`${secondaryButton} h-8 text-danger`}>
               <Archive className="size-3.5" aria-hidden="true" />
-              Archive
+              {tr('Archive')}
             </button>
-            <button type="button" aria-label="Clear selection" onClick={() => onSelect([])} className={iconButton}>
+            <button type="button" aria-label={tr('Clear selection')} onClick={() => onSelect([])} className={iconButton}>
               <X className="size-4" aria-hidden="true" />
             </button>
           </div>
@@ -512,7 +513,7 @@ export function NotificationDrawer({ notification, onClose, ...actions }: { noti
       }
       footer={
         <button type="button" onClick={onClose} className={secondaryButton}>
-          Close Drawer
+          {tr('Close Drawer')}
         </button>
       }
     >
@@ -536,13 +537,13 @@ export function NotificationDrawer({ notification, onClose, ...actions }: { noti
           {notification.failure && (
             <button type="button" onClick={run(() => onRetry([notification.id]))} className={primaryButton}>
               <RotateCcw className="size-4" aria-hidden="true" />
-              Retry
+              {tr('Retry')}
             </button>
           )}
           {notification.delivery === 'scheduled' && (
             <button type="button" onClick={run(() => onSendNow(notification.id))} className={primaryButton}>
               <Send className="size-4" aria-hidden="true" />
-              Send Now
+              {tr('Send Now')}
             </button>
           )}
           {notification.related && (
@@ -556,7 +557,7 @@ export function NotificationDrawer({ notification, onClose, ...actions }: { noti
               {!notification.resolved && (
                 <button type="button" onClick={run(() => onResolve([notification.id]))} className={secondaryButton}>
                   <Check className="size-4 text-success" aria-hidden="true" />
-                  Resolve
+                  {tr('Resolve')}
                 </button>
               )}
               <button type="button" onClick={() => onRead([notification.id], !notification.read)} className={secondaryButton}>
@@ -566,7 +567,7 @@ export function NotificationDrawer({ notification, onClose, ...actions }: { noti
           )}
           <button type="button" onClick={run(() => onArchive([notification.id]))} className={`${secondaryButton} text-danger`}>
             <Archive className="size-4" aria-hidden="true" />
-            Archive
+            {tr('Archive')}
           </button>
         </div>
 

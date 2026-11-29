@@ -23,6 +23,7 @@ import {
 import Badge from '../ui/Badge'
 import type { BadgeTone } from '../ui/Badge'
 import DashboardCard from './DashboardCard'
+import { tr } from '../../utils/settings'
 
 // Where an order sits on the operations pipeline; finished orders have no stage
 const STAGE_OF: Partial<Record<OrderStatus, StageId>> = {
@@ -77,7 +78,7 @@ function OrderDrawer({ order, now, onClose }: { order: Order | null; now: number
     <dialog
       ref={dialogRef}
       onClose={onClose}
-      aria-label="Order details"
+      aria-label={tr('Order details')}
       className="m-0 ml-auto h-full max-h-none w-full max-w-sm bg-white p-6 text-ink shadow-xl backdrop:bg-ink/40"
     >
       {order && (
@@ -87,7 +88,7 @@ function OrderDrawer({ order, now, onClose }: { order: Order | null; now: number
               <p className="text-[10px] font-bold tracking-wider text-muted uppercase">Order</p>
               <h3 className="text-lg font-bold">{order.id}</h3>
             </div>
-            <button type="button" onClick={onClose} aria-label="Close order details" className={iconButtonClass}>
+            <button type="button" onClick={onClose} aria-label={tr('Close order details')} className={iconButtonClass}>
               <X className="size-4" aria-hidden="true" />
             </button>
           </div>
@@ -116,7 +117,7 @@ function OrderDrawer({ order, now, onClose }: { order: Order | null; now: number
           </dl>
 
           <Link to={`/orders?order=${encodeURIComponent(order.id)}`} className="mt-5 inline-block text-xs font-bold text-brand hover:underline">
-            Open in Orders
+            {tr('Open in Orders')}
           </Link>
         </>
       )}
@@ -170,7 +171,7 @@ function OrdersTable({ branch, stageFilter, onStageFilterChange }: OrdersTablePr
 
   return (
     <DashboardCard
-      title="Laundry Orders"
+      title={tr('Laundry Orders')}
       subtitle={
         seesAllBranches
           ? branch
@@ -189,20 +190,20 @@ function OrdersTable({ branch, stageFilter, onStageFilterChange }: OrdersTablePr
             />
             <input
               type="search"
-              aria-label="Search orders"
-              placeholder="Search client, order #, phone…"
+              aria-label={tr('Search orders')}
+              placeholder={tr('Search client, order #, phone…')}
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               className={`${filterClass} w-52 pl-8 font-medium placeholder:font-normal placeholder:text-muted/70`}
             />
           </div>
           <select
-            aria-label="Filter by stage"
+            aria-label={tr('Filter by stage')}
             value={stageFilter ?? ''}
             onChange={(event) => onStageFilterChange((event.target.value as StageId) || null)}
             className={filterClass}
           >
-            <option value="">All Stages</option>
+            <option value="">{tr('All Stages')}</option>
             {STAGES.map(({ id, label }) => (
               <option key={id} value={id}>
                 {label}
@@ -210,12 +211,12 @@ function OrdersTable({ branch, stageFilter, onStageFilterChange }: OrdersTablePr
             ))}
           </select>
           <select
-            aria-label="Filter by service"
+            aria-label={tr('Filter by service')}
             value={serviceShown}
             onChange={(event) => setService(event.target.value)}
             className={filterClass}
           >
-            <option value="">All Services</option>
+            <option value="">{tr('All Services')}</option>
             {services.map((name) => (
               <option key={name}>{name}</option>
             ))}
@@ -252,15 +253,15 @@ function OrdersTable({ branch, stageFilter, onStageFilterChange }: OrdersTablePr
             <table className="w-full min-w-[760px] text-left text-xs">
               <thead>
                 <tr className="border-b border-line text-[9px] font-bold tracking-wider text-muted uppercase">
-                  <th scope="col" className="py-2 pr-3">Order ID</th>
-                  <th scope="col" className="py-2 pr-3">Customer</th>
-                  {showBranchColumn && <th scope="col" className="py-2 pr-3">Branch</th>}
-                  <th scope="col" className="py-2 pr-3">Service & items</th>
-                  <th scope="col" className="py-2 pr-3 text-right">Amount</th>
+                  <th scope="col" className="py-2 pr-3">{tr('Order ID')}</th>
+                  <th scope="col" className="py-2 pr-3">{tr('Customer')}</th>
+                  {showBranchColumn && <th scope="col" className="py-2 pr-3">{tr('Branch')}</th>}
+                  <th scope="col" className="py-2 pr-3">{tr('Service & items')}</th>
+                  <th scope="col" className="py-2 pr-3 text-right">{tr('Amount')}</th>
                   <th scope="col" className="py-2 pr-3">Intake → Due</th>
-                  <th scope="col" className="py-2 pr-3">Pipeline stage</th>
-                  <th scope="col" className="py-2 pr-3">Payment</th>
-                  <th scope="col" className="py-2 text-right">Actions</th>
+                  <th scope="col" className="py-2 pr-3">{tr('Pipeline stage')}</th>
+                  <th scope="col" className="py-2 pr-3">{tr('Payment')}</th>
+                  <th scope="col" className="py-2 text-right">{tr('Actions')}</th>
                 </tr>
               </thead>
               <tbody>

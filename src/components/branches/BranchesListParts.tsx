@@ -55,6 +55,7 @@ import {
 import Menu, { MenuItem } from '../ui/Menu'
 import Panel from '../ui/Panel'
 import { BranchArt, BranchStatusBadge, HealthMeter } from './BranchBits'
+import { tr } from '../../utils/settings'
 
 const periodShort = (period: BranchPeriod) =>
   BRANCH_PERIODS.find(({ value }) => value === period)!.short
@@ -153,7 +154,7 @@ export function StatusSummary({
     count: branches.filter((branch) => branch.status === status.value).length,
   }))
   return (
-    <Panel title="Branch Status" subtitle="Click a status to filter the list">
+    <Panel title={tr('Branch Status')} subtitle={tr('Click a status to filter the list')}>
       <div className="flex h-2.5 gap-0.5 overflow-hidden rounded-full" aria-hidden="true">
         {groups
           .filter(({ count }) => count > 0)
@@ -209,8 +210,8 @@ export function BranchToolbar({
         <input
           ref={searchRef}
           type="search"
-          aria-label="Search branches"
-          placeholder="Search branches, cities, phone numbers..."
+          aria-label={tr('Search branches')}
+          placeholder={tr('Search branches, cities, phone numbers...')}
           value={filters.query}
           onChange={(event) => onChange({ query: event.target.value })}
           className={`${fieldClass} h-10 pl-9`}
@@ -218,40 +219,40 @@ export function BranchToolbar({
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <select
-          aria-label="Status"
+          aria-label={tr('Status')}
           value={filters.status}
           onChange={(event) => onChange({ status: event.target.value as BranchStatus | '' })}
           className={select}
         >
-          <option value="">All statuses</option>
+          <option value="">{tr('All statuses')}</option>
           {BRANCH_STATUSES.map(({ value, label }) => (
             <option key={value} value={value}>{label}</option>
           ))}
         </select>
         <select
-          aria-label="City"
+          aria-label={tr('City')}
           value={filters.city}
           onChange={(event) => onChange({ city: event.target.value })}
           className={select}
         >
-          <option value="">All cities</option>
+          <option value="">{tr('All cities')}</option>
           {cities.map((city) => (
             <option key={city}>{city}</option>
           ))}
         </select>
         <select
-          aria-label="Performance"
+          aria-label={tr('Performance')}
           value={filters.performance}
           onChange={(event) => onChange({ performance: event.target.value as BranchFilters['performance'] })}
           className={select}
         >
-          <option value="">All performance</option>
+          <option value="">{tr('All performance')}</option>
           {PERFORMANCE_TIERS.map(({ value, label }) => (
             <option key={value} value={value}>{label}</option>
           ))}
         </select>
         <select
-          aria-label="Period"
+          aria-label={tr('Period')}
           value={filters.period}
           onChange={(event) => onChange({ period: event.target.value as BranchPeriod })}
           className={select}
@@ -263,7 +264,7 @@ export function BranchToolbar({
         {filtersActive && (
           <button type="button" onClick={onReset} className={secondaryButton}>
             <RotateCcw className="size-3.5 text-muted" aria-hidden="true" />
-            Reset Filters
+            {tr('Reset Filters')}
           </button>
         )}
       </div>
@@ -451,13 +452,13 @@ function BranchCard({ branch, ...actions }: { branch: Branch } & BranchListActio
 
         <div className="flex items-center gap-2">
           <Link to={`/branches/${branch.id}`} className={`${primaryButton} flex-1`}>
-            View Branch
+            {tr('View Branch')}
           </Link>
           {permissions.manage && (
             <button
               type="button"
               aria-label={`Edit ${branch.name}`}
-              title="Edit"
+              title={tr('Edit')}
               onClick={() => onEdit(branch.id)}
               className={`${iconButton} ring-1 ring-line`}
             >
@@ -546,7 +547,7 @@ export function BranchTable({
               </th>
             ))}
             <th scope="col" className="sticky right-0 bg-field px-3 py-2.5 text-right">
-              Actions
+              {tr('Actions')}
             </th>
           </tr>
         </thead>
@@ -593,13 +594,13 @@ export function BranchTable({
                 >
                   <div className="flex items-center justify-end gap-1.5">
                     <Link to={`/branches/${branch.id}`} className={`${secondaryButton} h-8`}>
-                      View
+                      {tr('View')}
                     </Link>
                     {permissions.manage && (
                       <button
                         type="button"
                         aria-label={`Edit ${branch.name}`}
-                        title="Edit"
+                        title={tr('Edit')}
                         onClick={() => onEdit(branch.id)}
                         className={`${iconButton} ring-1 ring-line`}
                       >

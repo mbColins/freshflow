@@ -38,6 +38,7 @@ import type { BranchStatus } from '../types/branch'
 import type { OrderRole } from '../types/order'
 import { branchesToCsv, formatHoursSummary, getHealth } from '../utils/branches'
 import { downloadFile } from '../utils/orders'
+import { tr } from '../utils/settings'
 
 const TABS = [
   { id: 'overview', label: 'Overview', panel: OverviewTab, financial: false },
@@ -88,10 +89,10 @@ function BranchDetailPage() {
   if (noAccess) {
     return (
       <div role="alert" className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
-        <h1 className="text-sm font-bold text-ink">No access to this branch</h1>
+        <h1 className="text-sm font-bold text-ink">{tr('No access to this branch')}</h1>
         <p className="text-xs text-muted">Your account can’t open {listed?.name ?? 'this branch'}. Ask an administrator for access.</p>
         <Link to="/branches" className={`${primaryButton} mt-2`}>
-          Back to Branches
+          {tr('Back to Branches')}
         </Link>
       </div>
     )
@@ -110,10 +111,10 @@ function BranchDetailPage() {
   if (!branch) {
     return (
       <div className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
-        <h1 className="text-sm font-bold text-ink">Branch not found</h1>
+        <h1 className="text-sm font-bold text-ink">{tr('Branch not found')}</h1>
         <p className="text-xs text-muted">This branch doesn’t exist or was removed.</p>
         <Link to="/branches" className={`${primaryButton} mt-2`}>
-          Back to Branches
+          {tr('Back to Branches')}
         </Link>
       </div>
     )
@@ -205,7 +206,7 @@ function BranchDetailPage() {
         className="inline-flex items-center gap-1.5 rounded-sm text-xs font-semibold text-muted hover:text-ink focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
       >
         <ArrowLeft className="size-3.5" aria-hidden="true" />
-        Branches
+        {tr('Branches')}
       </Link>
 
       <section className="overflow-hidden rounded-xl bg-white ring-1 ring-line">
@@ -225,16 +226,16 @@ function BranchDetailPage() {
               {permissions.manage && (
                 <button type="button" onClick={() => setWizardStep(0)} className={primaryButton}>
                   <Pencil className="size-4" aria-hidden="true" />
-                  Edit Branch
+                  {tr('Edit Branch')}
                 </button>
               )}
               <button type="button" onClick={() => openTab('staff')} className={secondaryButton}>
                 <Users className="size-4 text-muted" aria-hidden="true" />
-                Manage Staff
+                {tr('Manage Staff')}
               </button>
               <button type="button" onClick={() => openTab('machines')} className={secondaryButton}>
                 <Cpu className="size-4 text-muted" aria-hidden="true" />
-                Manage Machines
+                {tr('Manage Machines')}
               </button>
               <Menu
                 label="More branch actions"
@@ -330,7 +331,7 @@ function BranchDetailPage() {
                     onClick={() => openTab('settings')}
                     className="rounded-sm font-semibold text-brand hover:underline focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
                   >
-                    Review in Settings
+                    {tr('Review in Settings')}
                   </button>
                 </p>
               )}
@@ -339,7 +340,7 @@ function BranchDetailPage() {
         </div>
 
         <div className="overflow-x-auto border-t border-line px-2">
-          <div role="tablist" aria-label="Branch sections" className="flex min-w-max gap-1">
+          <div role="tablist" aria-label={tr('Branch sections')} className="flex min-w-max gap-1">
             {tabs.map(({ id, label }) => {
               const selected = id === activeTab.id
               return (

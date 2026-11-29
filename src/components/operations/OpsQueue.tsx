@@ -34,6 +34,7 @@ import { formatTime } from '../../utils/orders'
 import { fieldClass, iconButton, primaryButton, secondaryButton } from '../orders/styles'
 import Badge from '../ui/Badge'
 import Panel from '../ui/Panel'
+import { tr } from '../../utils/settings'
 
 export type OpsActions = {
   now: number
@@ -184,7 +185,7 @@ export function OpsKpis({
 export function Pipeline({ jobs, now, selected, onSelect }: { jobs: OpsJob[]; now: number; selected: StageId | ''; onSelect: (stage: StageId | '') => void }) {
   const stats = getStageStats(jobs, now)
   return (
-    <Panel title="Processing Pipeline" subtitle="Click a stage to show its jobs. Each stage shows what is running and what is waiting.">
+    <Panel title={tr('Processing Pipeline')} subtitle={tr('Click a stage to show its jobs. Each stage shows what is running and what is waiting.')}>
       <div className="relative overflow-x-auto pb-1">
         <ol className="flex min-w-max items-stretch gap-1">
           {stats.map((stage, index) => {
@@ -209,7 +210,7 @@ export function Pipeline({ jobs, now, selected, onSelect }: { jobs: OpsJob[]; no
                   </span>
                   <span className="mt-1 block truncate text-xs font-bold text-ink">{stage.label}</span>
                   <span className="block text-[10px] text-muted tabular-nums">
-                    {stage.items} items · {stage.kg} kg
+                    {stage.items} items · {stage.kg} {tr('kg')}
                   </span>
                   <span className={`mt-1 block text-[10px] font-semibold ${stuck ? 'text-warning' : 'text-muted'}`}>
                     {stage.id === 'received'
@@ -255,42 +256,42 @@ export function OpsToolbar({
     <div className="flex flex-wrap items-center gap-2">
       <div className="relative min-w-48 flex-1">
         <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" aria-hidden="true" />
-        <input ref={searchRef} type="search" aria-label="Search jobs" placeholder="Search order, customer, staff, machine..." value={filters.query} onChange={(event) => onChange({ query: event.target.value })} className={`${fieldClass} pl-9`} />
+        <input ref={searchRef} type="search" aria-label={tr('Search jobs')} placeholder={tr('Search order, customer, staff, machine...')} value={filters.query} onChange={(event) => onChange({ query: event.target.value })} className={`${fieldClass} pl-9`} />
       </div>
-      <select aria-label="Stage" value={filters.stage} onChange={(event) => onChange({ stage: event.target.value as OpsFilters['stage'] })} className={select}>
-        <option value="">All stages</option>
+      <select aria-label={tr('Stage')} value={filters.stage} onChange={(event) => onChange({ stage: event.target.value as OpsFilters['stage'] })} className={select}>
+        <option value="">{tr('All stages')}</option>
         {STAGES.map(({ id, label }) => (
           <option key={id} value={id}>{label}</option>
         ))}
       </select>
-      <select aria-label="Quick view" value={filters.view} onChange={(event) => onChange({ view: event.target.value as OpsFilters['view'] })} className={select}>
-        <option value="">All jobs</option>
-        <option value="delayed">Delayed</option>
-        <option value="express">Express</option>
-        <option value="waiting">Waiting</option>
-        <option value="special">Special handling</option>
+      <select aria-label={tr('Quick view')} value={filters.view} onChange={(event) => onChange({ view: event.target.value as OpsFilters['view'] })} className={select}>
+        <option value="">{tr('All jobs')}</option>
+        <option value="delayed">{tr('Delayed')}</option>
+        <option value="express">{tr('Express')}</option>
+        <option value="waiting">{tr('Waiting')}</option>
+        <option value="special">{tr('Special handling')}</option>
       </select>
-      <select aria-label="Staff" value={filters.staff} onChange={(event) => onChange({ staff: event.target.value })} className={select}>
-        <option value="">All staff</option>
+      <select aria-label={tr('Staff')} value={filters.staff} onChange={(event) => onChange({ staff: event.target.value })} className={select}>
+        <option value="">{tr('All staff')}</option>
         {staffNames.map((name) => (
           <option key={name}>{name}</option>
         ))}
       </select>
-      <select aria-label="Service" value={filters.service} onChange={(event) => onChange({ service: event.target.value })} className={select}>
-        <option value="">All services</option>
+      <select aria-label={tr('Service')} value={filters.service} onChange={(event) => onChange({ service: event.target.value })} className={select}>
+        <option value="">{tr('All services')}</option>
         {services.map((service) => (
           <option key={service}>{service}</option>
         ))}
       </select>
-      <select aria-label="Hand-over" value={filters.method} onChange={(event) => onChange({ method: event.target.value as OpsFilters['method'] })} className={select}>
-        <option value="">Pickup and delivery</option>
-        <option value="Pickup">Customer pickup</option>
-        <option value="Delivery">Delivery</option>
+      <select aria-label={tr('Hand-over')} value={filters.method} onChange={(event) => onChange({ method: event.target.value as OpsFilters['method'] })} className={select}>
+        <option value="">{tr('Pickup and delivery')}</option>
+        <option value="Pickup">{tr('Customer pickup')}</option>
+        <option value="Delivery">{tr('Delivery')}</option>
       </select>
       {filtersActive && (
         <button type="button" onClick={onReset} className={secondaryButton}>
           <RotateCcw className="size-3.5 text-muted" aria-hidden="true" />
-          Reset
+          {tr('Reset')}
         </button>
       )}
     </div>
@@ -306,14 +307,14 @@ export function QueueTable({ jobs, ...actions }: { jobs: OpsJob[] } & OpsActions
       <table className="w-full min-w-[1040px] text-left text-xs">
         <thead className="bg-field text-[10px] font-bold tracking-wider text-muted uppercase">
           <tr>
-            <th scope="col" className="px-3 py-2.5">Order</th>
-            <th scope="col" className="px-3 py-2.5">Customer & service</th>
-            <th scope="col" className="px-3 py-2.5 text-right">Load</th>
-            <th scope="col" className="px-3 py-2.5">Stage</th>
-            <th scope="col" className="px-3 py-2.5">Progress</th>
-            <th scope="col" className="px-3 py-2.5">Staff</th>
-            <th scope="col" className="px-3 py-2.5">Due</th>
-            <th scope="col" className="sticky right-0 bg-field px-3 py-2.5 text-right">Next step</th>
+            <th scope="col" className="px-3 py-2.5">{tr('Order')}</th>
+            <th scope="col" className="px-3 py-2.5">{tr('Customer & service')}</th>
+            <th scope="col" className="px-3 py-2.5 text-right">{tr('Load')}</th>
+            <th scope="col" className="px-3 py-2.5">{tr('Stage')}</th>
+            <th scope="col" className="px-3 py-2.5">{tr('Progress')}</th>
+            <th scope="col" className="px-3 py-2.5">{tr('Staff')}</th>
+            <th scope="col" className="px-3 py-2.5">{tr('Due')}</th>
+            <th scope="col" className="sticky right-0 bg-field px-3 py-2.5 text-right">{tr('Next step')}</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-line">
@@ -342,7 +343,7 @@ export function QueueTable({ jobs, ...actions }: { jobs: OpsJob[] } & OpsActions
                 <td className="px-3 py-2.5 align-top whitespace-nowrap">
                   {job.staff || <span className="text-muted">Unassigned</span>}
                   {permissions.manage && job.stage !== 'ready' && (
-                    <button type="button" aria-label={`Assign staff to ${job.id}`} title="Assign staff" onClick={() => onAssign(job.id)} className={`${iconButton} ml-1 inline-flex size-6 align-middle`}>
+                    <button type="button" aria-label={`Assign staff to ${job.id}`} title={tr('Assign staff')} onClick={() => onAssign(job.id)} className={`${iconButton} ml-1 inline-flex size-6 align-middle`}>
                       <UserPlus className="size-3.5" aria-hidden="true" />
                     </button>
                   )}

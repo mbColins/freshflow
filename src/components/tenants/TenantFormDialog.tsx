@@ -24,6 +24,7 @@ import { fieldClass, primaryButton, secondaryButton, sectionTitle } from '../ord
 import FormAlert from '../ui/FormAlert'
 import FormField from '../ui/FormField'
 import Modal from '../ui/Modal'
+import { tr } from '../../utils/settings'
 
 const FORM_ID = 'tenant-form'
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -177,7 +178,7 @@ function TenantFormDialog({
           autoComplete="off"
           autoFocus={options.autoFocus}
           spellCheck={options.mono ? false : undefined}
-          placeholder={options.placeholder}
+          placeholder={options.placeholder ? tr(options.placeholder) : undefined}
           aria-invalid={fieldError ? true : undefined}
           aria-describedby={fieldError ? `${fieldId(name)}-error` : undefined}
           {...register(name, rules)}
@@ -197,7 +198,7 @@ function TenantFormDialog({
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button type="submit" form={FORM_ID} disabled={isSubmitting} className={primaryButton}>
             {isSubmitting ? 'Saving…' : editing ? 'Save Changes' : 'Create Tenant'}
@@ -218,7 +219,7 @@ function TenantFormDialog({
         )}
 
         <section>
-          <h3 className={sectionTitle}>Business</h3>
+          <h3 className={sectionTitle}>{tr('Business')}</h3>
           <div className="mt-2 grid gap-3 sm:grid-cols-2 md:grid-cols-3">
             <div className="sm:col-span-2 md:col-span-3">
               <Controller
@@ -233,7 +234,7 @@ function TenantFormDialog({
                 }}
                 render={({ field, fieldState }) => (
                   <FormField
-                    label="Logo (optional)"
+                    label={tr('Logo (optional)')}
                     htmlFor={fieldId('logo')}
                     error={fieldState.error?.message}
                     hint={`PNG, JPEG or WebP, up to ${LOGO_MAX_BYTES / 1024 / 1024} MB`}
@@ -284,7 +285,7 @@ function TenantFormDialog({
                               className="inline-flex h-9 items-center gap-1.5 rounded-md px-2.5 text-xs font-semibold text-muted transition hover:bg-field hover:text-danger focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
                             >
                               <Trash2 className="size-4" aria-hidden="true" />
-                              Remove
+                              {tr('Remove')}
                             </button>
                           )}
                         </div>
@@ -302,7 +303,7 @@ function TenantFormDialog({
               />
             </div>
             <FormField
-              label="Business name"
+              label={tr('Business name')}
               htmlFor={fieldId('businessName')}
               error={errors.businessName?.message}
             >
@@ -347,7 +348,7 @@ function TenantFormDialog({
 
         {!editing && (
           <section>
-            <h3 className={sectionTitle}>Owner account</h3>
+            <h3 className={sectionTitle}>{tr('Owner account')}</h3>
             <p className="mt-1 text-[11px] text-muted">
               The owner signs in with this username and sets their password on first login.
             </p>
@@ -377,9 +378,9 @@ function TenantFormDialog({
         )}
 
         <section>
-          <h3 className={sectionTitle}>Subscription</h3>
+          <h3 className={sectionTitle}>{tr('Subscription')}</h3>
           <div className="mt-2 grid gap-3 sm:grid-cols-2 md:grid-cols-3">
-            <FormField label="Plan" htmlFor={fieldId('subscriptionPlan')} error={errors.subscriptionPlan?.message}>
+            <FormField label={tr('Plan')} htmlFor={fieldId('subscriptionPlan')} error={errors.subscriptionPlan?.message}>
               <select
                 id={fieldId('subscriptionPlan')}
                 aria-invalid={errors.subscriptionPlan ? true : undefined}
@@ -390,7 +391,7 @@ function TenantFormDialog({
                 {loadingPlans ? (
                   <option value="">Loading plans…</option>
                 ) : (
-                  plans.length === 0 && <option value="">No active plans</option>
+                  plans.length === 0 && <option value="">{tr('No active plans')}</option>
                 )}
                 {plans.map((plan) => (
                   <option key={plan.code} value={plan.code}>
@@ -400,7 +401,7 @@ function TenantFormDialog({
               </select>
             </FormField>
             <FormField
-              label="Status"
+              label={tr('Status')}
               htmlFor={fieldId('status')}
               hint={editing ? undefined : `A trial lasts ${TRIAL_DAYS} days`}
             >

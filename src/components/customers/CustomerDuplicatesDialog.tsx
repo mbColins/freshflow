@@ -5,6 +5,7 @@ import { saveFailureMessage } from '../../utils/apiErrors'
 import { formatDate } from '../../utils/customers'
 import { primaryButton, secondaryButton } from '../orders/styles'
 import Modal from '../ui/Modal'
+import { tr } from '../../utils/settings'
 
 // Customers sharing a phone number or an email. Pick the record to keep; the
 // others' orders, payments, messages, notes and points move to it and they are
@@ -41,11 +42,11 @@ export default function CustomerDuplicatesDialog({ onClose, onMerged }: { onClos
       open
       onClose={onClose}
       variant="lg"
-      title="Duplicate Customers"
-      subtitle="Customers who share a phone number or an email."
+      title={tr('Duplicate Customers')}
+      subtitle={tr('Customers who share a phone number or an email.')}
       footer={
         <button type="button" onClick={onClose} className={secondaryButton}>
-          Close
+          {tr('Close')}
         </button>
       }
     >

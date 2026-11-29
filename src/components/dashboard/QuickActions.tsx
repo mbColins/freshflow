@@ -1,5 +1,6 @@
 import { Banknote, CalendarPlus, Plus, RefreshCw, UserPlus } from 'lucide-react'
 import { Link } from 'react-router'
+import { tr } from '../../utils/settings'
 
 const SECONDARY_ACTIONS = [
   { label: 'Add Customer', icon: UserPlus, to: '/customers' },
@@ -37,7 +38,7 @@ function QuickActions({
           className="inline-flex h-8 items-center gap-1.5 rounded-md bg-brand px-3 text-[11px] font-bold text-white transition hover:bg-brand-dark focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:outline-none"
         >
           <Plus className="size-3.5" aria-hidden="true" />
-          New Order
+          {tr('New Order')}
         </Link>
         {SECONDARY_ACTIONS.map(({ label, icon: Icon, to }) => (
           <Link key={label} to={to} className={secondaryClass}>
@@ -50,12 +51,12 @@ function QuickActions({
       <div className="flex flex-wrap items-center gap-2">
         {branches && (
           <select
-            aria-label="Show the dashboard for branch"
+            aria-label={tr('Show the dashboard for branch')}
             value={branch}
             onChange={(event) => onBranchChange(event.target.value)}
             className="h-8 rounded-md bg-field px-2.5 text-[11px] font-semibold text-ink outline-none transition focus:ring-2 focus:ring-brand"
           >
-            <option value="">All branches</option>
+            <option value="">{tr('All branches')}</option>
             {branches.map(({ id, name }) => (
               <option key={id} value={id}>
                 {name}
@@ -64,7 +65,7 @@ function QuickActions({
           </select>
         )}
         {userTypeLabel && (
-          <div className="inline-flex rounded-md bg-field p-0.5" title="The dashboard shown for your account type">
+          <div className="inline-flex rounded-md bg-field p-0.5" title={tr('The dashboard shown for your account type')}>
             <span className="rounded bg-white px-2.5 py-1 text-[11px] font-semibold text-brand shadow-sm">
               {userTypeLabel}
             </span>
@@ -73,7 +74,7 @@ function QuickActions({
         <button
           type="button"
           onClick={onRefresh}
-          aria-label="Refresh dashboard"
+          aria-label={tr('Refresh dashboard')}
           className={`${secondaryClass} w-8 justify-center px-0`}
         >
           <RefreshCw

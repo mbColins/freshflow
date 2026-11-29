@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { ChevronLeft, ChevronRight, CircleCheck, RotateCcw } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { secondaryButton } from '../orders/styles'
+import { tr } from '../../utils/settings'
 
 const TOAST_MS = 4000
 
@@ -91,7 +92,7 @@ export function Pager({ page, totalPages, total, busy, onPage }: { page: number;
       <div className="flex gap-1.5">
         <button type="button" onClick={() => onPage(page - 1)} disabled={page === 0 || busy} className={secondaryButton}>
           <ChevronLeft className="size-3.5" aria-hidden="true" />
-          Previous
+          {tr('Previous')}
         </button>
         <button type="button" onClick={() => onPage(page + 1)} disabled={page + 1 >= totalPages || busy} className={secondaryButton}>
           Next

@@ -10,6 +10,7 @@ import {
 } from '../../services/inAppNotificationApi'
 import type { InAppNotification } from '../../types/inAppNotification'
 import { formatRelative } from '../../utils/notifications'
+import { tr } from '../../utils/settings'
 
 const PANEL_TABS = [
   { value: 'all', label: 'All', match: () => true },
@@ -102,7 +103,7 @@ function NotificationBell() {
             <p className="text-sm font-bold text-ink">Notifications</p>
             <p className="text-[11px] text-muted">{unreadCount} unread</p>
           </div>
-          <div role="tablist" aria-label="Notification panel filters" className="flex gap-1 px-3 pt-2">
+          <div role="tablist" aria-label={tr('Notification panel filters')} className="flex gap-1 px-3 pt-2">
             {PANEL_TABS.map(({ value, label }) => (
               <button
                 key={value}
@@ -180,7 +181,7 @@ function NotificationBell() {
               className="flex items-center gap-1.5 rounded-sm text-[11px] font-semibold text-muted hover:text-ink focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none disabled:opacity-50"
             >
               <CheckCheck className="size-3.5" aria-hidden="true" />
-              Mark all as read
+              {tr('Mark all as read')}
             </button>
           </div>
         </div>

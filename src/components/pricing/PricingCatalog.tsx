@@ -37,6 +37,7 @@ import {
 import { fieldClass, iconButton, primaryButton, secondaryButton } from '../orders/styles'
 import { ServiceIcon, ServiceStatusBadge } from '../services/ServiceBits'
 import Menu, { MenuItem } from '../ui/Menu'
+import { tr } from '../../utils/settings'
 
 export type PricingActions = {
   permissions: PricingPermissions
@@ -102,7 +103,7 @@ export function CategoryTabs({
   ]
   return (
     <div className="relative overflow-x-auto">
-      <div role="group" aria-label="Service categories" className="flex min-w-max gap-1.5">
+      <div role="group" aria-label={tr('Service categories')} className="flex min-w-max gap-1.5">
         {tabs.map(([value, label, count]) => (
           <button
             key={label}
@@ -147,27 +148,27 @@ export function PricingToolbar({
         <input
           ref={searchRef}
           type="search"
-          aria-label="Search services"
-          placeholder="Search service name, code, category..."
+          aria-label={tr('Search services')}
+          placeholder={tr('Search service name, code, category...')}
           value={filters.query}
           onChange={(event) => onChange({ query: event.target.value })}
           className={`${fieldClass} pl-9`}
         />
       </div>
-      <select aria-label="Branch" value={filters.branch} onChange={(event) => onChange({ branch: event.target.value })} className={select}>
-        <option value="">All branches</option>
+      <select aria-label={tr('Branch')} value={filters.branch} onChange={(event) => onChange({ branch: event.target.value })} className={select}>
+        <option value="">{tr('All branches')}</option>
         {branches.map((branch) => (
           <option key={branch}>{branch}</option>
         ))}
       </select>
-      <select aria-label="Pricing model" value={filters.model} onChange={(event) => onChange({ model: event.target.value })} className={select}>
-        <option value="">All pricing models</option>
+      <select aria-label={tr('Pricing model')} value={filters.model} onChange={(event) => onChange({ model: event.target.value })} className={select}>
+        <option value="">{tr('All pricing models')}</option>
         {PRICING_MODELS.map(({ id, label }) => (
           <option key={id} value={id}>{label}</option>
         ))}
       </select>
-      <select aria-label="Status" value={filters.status} onChange={(event) => onChange({ status: event.target.value })} className={select}>
-        <option value="">All statuses</option>
+      <select aria-label={tr('Status')} value={filters.status} onChange={(event) => onChange({ status: event.target.value })} className={select}>
+        <option value="">{tr('All statuses')}</option>
         {SERVICE_STATUSES.map(({ id, label }) => (
           <option key={id} value={id}>{label}</option>
         ))}
@@ -175,7 +176,7 @@ export function PricingToolbar({
       {filtersActive && (
         <button type="button" onClick={onReset} className={secondaryButton}>
           <RotateCcw className="size-3.5 text-muted" aria-hidden="true" />
-          Reset
+          {tr('Reset')}
         </button>
       )}
     </div>
@@ -203,7 +204,7 @@ function ServiceMenu({ service, permissions, onEdit, onChangePrice, onTiers }: {
               to={`/services/${service.id}`}
               className="flex w-full items-center rounded-md px-2.5 py-1.5 text-xs font-semibold text-ink hover:bg-field focus-visible:bg-field focus-visible:outline-none"
             >
-              Open service page
+              {tr('Open service page')}
             </Link>
             {permissions.manage && (
               <>
@@ -305,10 +306,10 @@ function PricingCard({ service, ...actions }: { service: LaundryService } & Pric
         </p>
         <Link to={`/services/${service.id}`} className={`${secondaryButton} h-8`}>
           <Receipt className="size-3.5 text-muted" aria-hidden="true" />
-          View Pricing
+          {tr('View Pricing')}
         </Link>
         {permissions.manage && (
-          <button type="button" aria-label={`Edit ${service.name}`} title="Edit" onClick={() => onEdit(service.id)} className={`${iconButton} ring-1 ring-line`}>
+          <button type="button" aria-label={`Edit ${service.name}`} title={tr('Edit')} onClick={() => onEdit(service.id)} className={`${iconButton} ring-1 ring-line`}>
             <Pencil className="size-4" aria-hidden="true" />
           </button>
         )}
@@ -382,7 +383,7 @@ export function PricingTable({
                 )}
               </th>
             ))}
-            <th scope="col" className="sticky right-0 bg-field px-3 py-2.5 text-right">Actions</th>
+            <th scope="col" className="sticky right-0 bg-field px-3 py-2.5 text-right">{tr('Actions')}</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-line">
@@ -414,7 +415,7 @@ export function PricingTable({
                   <div className="flex items-center justify-end gap-1.5">
                     {permissions.manage && !custom && (
                       <button type="button" onClick={() => onChangePrice(service.id)} className={`${primaryButton} h-8 whitespace-nowrap`}>
-                        Change price
+                        {tr('Change price')}
                       </button>
                     )}
                     <ServiceMenu service={service} {...actions} />

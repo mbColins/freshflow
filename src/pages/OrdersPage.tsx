@@ -72,6 +72,7 @@ import {
 } from '../utils/orders'
 import type { SortKey } from '../utils/orders'
 import { toOrderCustomer } from '../utils/customers'
+import { tr } from '../utils/settings'
 
 const PAGE_SIZES = [10, 25, 50]
 const TOAST_MS = 4000
@@ -637,7 +638,7 @@ function OrdersPage() {
                     type="button"
                     onClick={() => setPage(currentPage - 1)}
                     disabled={currentPage === 1}
-                    aria-label="Previous page"
+                    aria-label={tr('Previous page')}
                     className={`${secondaryButton} h-8 w-8 px-0`}
                   >
                     <ChevronLeft className="size-4" aria-hidden="true" />
@@ -649,7 +650,7 @@ function OrdersPage() {
                     type="button"
                     onClick={() => setPage(currentPage + 1)}
                     disabled={currentPage === pageCount}
-                    aria-label="Next page"
+                    aria-label={tr('Next page')}
                     className={`${secondaryButton} h-8 w-8 px-0`}
                   >
                     <ChevronRight className="size-4" aria-hidden="true" />
@@ -668,7 +669,7 @@ function OrdersPage() {
           className={`${primaryButton} fixed right-4 bottom-4 z-20 h-12 rounded-full px-5 shadow-lg md:hidden`}
         >
           <Plus className="size-4" aria-hidden="true" />
-          New Order
+          {tr('New Order')}
         </button>
       )}
 

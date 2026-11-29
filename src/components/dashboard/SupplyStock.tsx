@@ -5,6 +5,7 @@ import type { SupplyLevel } from '../../services/dashboardCardsApi'
 import Badge from '../ui/Badge'
 import { CardEmpty, CardError, CardLoading } from './CardStatus'
 import DashboardCard from './DashboardCard'
+import { tr } from '../../utils/settings'
 
 const LEVELS: Record<SupplyLevel, { label: string; fill: string; track: string; tone: 'success' | 'warning' | 'danger' }> = {
   OK: { label: 'Healthy', fill: 'bg-success', track: 'bg-success/15', tone: 'success' },
@@ -22,17 +23,17 @@ function SupplyStock({ branch }: { branch?: string }) {
 
   return (
     <DashboardCard
-      title="Chemical & Supplies Stock"
-      subtitle="The stock running lowest"
+      title={tr('Chemical & Supplies Stock')}
+      subtitle={tr('The stock running lowest')}
       icon={FlaskConical}
       badge={data && data.critical > 0 ? <Badge tone="danger">{data.critical} critical</Badge> : undefined}
     >
       {isLoading ? (
         <CardLoading label="Loading supplies…" />
       ) : isError && !data ? (
-        <CardError title="Couldn’t load the supplies" error={error} retrying={isFetching} onRetry={() => void refetch()} />
+        <CardError title={tr('Couldn’t load the supplies')} error={error} retrying={isFetching} onRetry={() => void refetch()} />
       ) : items.length === 0 ? (
-        <CardEmpty title="No stock yet">Items you add to the inventory appear here.</CardEmpty>
+        <CardEmpty title={tr('No stock yet')}>Items you add to the inventory appear here.</CardEmpty>
       ) : (
         <ul className={`space-y-3 transition-opacity ${isFetching ? 'opacity-60' : ''}`}>
           {items.map(({ id, name, stock, max, unit, level, daysLeft }) => {
@@ -76,7 +77,7 @@ function SupplyStock({ branch }: { branch?: string }) {
         to="/inventory"
         className="mt-4 flex h-9 w-full items-center justify-center rounded-md bg-field text-[11px] font-bold text-ink transition hover:bg-brand/10 focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
       >
-        Open inventory
+        {tr('Open inventory')}
       </Link>
     </DashboardCard>
   )

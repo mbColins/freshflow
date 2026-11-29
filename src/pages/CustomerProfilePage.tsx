@@ -67,6 +67,7 @@ import {
   getAverageOrder,
 } from '../utils/customers'
 import { downloadFile, formatXaf } from '../utils/orders'
+import { tr } from '../utils/settings'
 
 const TABS = [
   { id: 'overview', label: 'Overview', panel: OverviewTab, financial: false },
@@ -127,12 +128,12 @@ function CustomerProfilePage() {
   if (!customer || customer.archived) {
     return (
       <div className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
-        <h1 className="text-sm font-bold text-ink">Customer not found</h1>
+        <h1 className="text-sm font-bold text-ink">{tr('Customer not found')}</h1>
         <p className="text-xs text-muted">
           This profile doesn’t exist or was deleted.
         </p>
         <Link to="/customers" className={`${primaryButton} mt-2`}>
-          Back to Customers
+          {tr('Back to Customers')}
         </Link>
       </div>
     )
@@ -212,7 +213,7 @@ function CustomerProfilePage() {
         className="inline-flex items-center gap-1.5 rounded-sm text-xs font-semibold text-muted hover:text-ink focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
       >
         <ArrowLeft className="size-3.5" aria-hidden="true" />
-        Customers
+        {tr('Customers')}
       </Link>
 
       <section className="rounded-xl bg-white p-4 ring-1 ring-line">
@@ -295,7 +296,7 @@ function CustomerProfilePage() {
                 className={primaryButton}
               >
                 <ShoppingCart className="size-4" aria-hidden="true" />
-                New Order
+                {tr('New Order')}
               </Link>
             )}
             {permissions.financials && customer.outstanding > 0 && (
@@ -305,7 +306,7 @@ function CustomerProfilePage() {
                 className={secondaryButton}
               >
                 <Banknote className="size-4 text-muted" aria-hidden="true" />
-                Record Payment
+                {tr('Record Payment')}
               </button>
             )}
             <a
@@ -313,7 +314,7 @@ function CustomerProfilePage() {
               className={secondaryButton}
             >
               <Phone className="size-4 text-muted" aria-hidden="true" />
-              Call
+              {tr('Call')}
             </a>
             <a
               href={`https://wa.me/${customer.phone.replace(/\D/g, '')}`}
@@ -322,7 +323,7 @@ function CustomerProfilePage() {
               className={secondaryButton}
             >
               <MessageCircle className="size-4 text-muted" aria-hidden="true" />
-              Message
+              {tr('Message')}
             </a>
             {permissions.edit && (
               <Menu
@@ -404,7 +405,7 @@ function CustomerProfilePage() {
 
       <div
         role="tablist"
-        aria-label="Customer profile sections"
+        aria-label={tr('Customer profile sections')}
         className="flex gap-1 overflow-x-auto rounded-xl bg-white p-1 ring-1 ring-line"
       >
         {tabs.map(({ id, label }) => (

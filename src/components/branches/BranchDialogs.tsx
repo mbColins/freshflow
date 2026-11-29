@@ -7,6 +7,7 @@ import type { Branch } from '../../types/branch'
 import { COMPARE_METRICS, getPeriodStats } from '../../utils/branches'
 import { fieldClass, labelClass, primaryButton, secondaryButton } from '../orders/styles'
 import Modal from '../ui/Modal'
+import { tr } from '../../utils/settings'
 
 // ---------- Compare branches ----------
 
@@ -35,11 +36,11 @@ export function CompareDialog({
       open
       onClose={onClose}
       variant="lg"
-      title="Compare Branches"
+      title={tr('Compare Branches')}
       subtitle={`Select ${MIN_COMPARE}–${MAX_COMPARE} branches. ${selectedIds.length} selected.`}
       footer={
         <button type="button" onClick={onClose} className={secondaryButton}>
-          Done
+          {tr('Done')}
         </button>
       }
     >
@@ -78,7 +79,7 @@ export function CompareDialog({
             <table className="w-full min-w-[560px] text-left text-xs">
               <thead className="bg-field text-[11px] text-muted">
                 <tr>
-                  <th scope="col" className="px-3 py-2 font-bold">Metric</th>
+                  <th scope="col" className="px-3 py-2 font-bold">{tr('Metric')}</th>
                   {selected.map((branch) => (
                     <th key={branch.id} scope="col" className="px-3 py-2 text-right font-bold text-ink">
                       {branch.name}
@@ -111,8 +112,8 @@ export function CompareDialog({
                               <span className="text-muted">n/a</span>
                             ) : (
                               <span className="inline-flex items-center gap-1">
-                                {isBest && <ArrowUp className="size-3" aria-label="Strongest" />}
-                                {isWorst && <ArrowDown className="size-3" aria-label="Weakest" />}
+                                {isBest && <ArrowUp className="size-3" aria-label={tr('Strongest')} />}
+                                {isWorst && <ArrowDown className="size-3" aria-label={tr('Weakest')} />}
                                 {format(value)}
                               </span>
                             )}
@@ -170,7 +171,7 @@ export function QuickAddDialog({
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button type="submit" form="quick-add" disabled={!name.trim()} className={primaryButton}>
             {submitLabel}

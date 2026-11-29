@@ -68,6 +68,7 @@ import type { StaffFilters, StaffMember } from '../types/staff'
 import { NETWORK_ERROR_MESSAGE, saveFailureMessage, serverMessage } from '../utils/apiErrors'
 import { downloadFile } from '../utils/orders'
 import { matchesStaffFilters, memberFromUser, staffToCsv } from '../utils/staff'
+import { tr } from '../utils/settings'
 
 const TOAST_MS = 4000
 // Platform admins (no tenant) read GET /users; one page is enough for now
@@ -405,7 +406,7 @@ function StaffPage() {
   if (loadingStaff || loadFailed) {
     return (
       <div className="space-y-3">
-        <h1 className="text-xl font-bold text-ink">Staff</h1>
+        <h1 className="text-xl font-bold text-ink">{tr('Staff')}</h1>
         {loadingStaff ? (
           <div className="space-y-2 rounded-xl bg-white p-3 ring-1 ring-line" aria-busy="true">
             <p className="sr-only" role="status">Loading staff…</p>
@@ -415,7 +416,7 @@ function StaffPage() {
           </div>
         ) : (
           <div role="alert" className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
-            <h2 className="text-sm font-bold text-ink">Couldn’t load the staff</h2>
+            <h2 className="text-sm font-bold text-ink">{tr('Couldn’t load the staff')}</h2>
             <p className="max-w-md text-xs text-muted">
               {serverMessage(source.error) ?? NETWORK_ERROR_MESSAGE}
             </p>
@@ -439,7 +440,7 @@ function StaffPage() {
       <div className="space-y-3">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h1 className="text-xl font-bold text-ink">Staff</h1>
+            <h1 className="text-xl font-bold text-ink">{tr('Staff')}</h1>
             <p className="text-xs text-muted">
               Manage employees, schedules, attendance, workload, roles, and performance.
             </p>
@@ -447,7 +448,7 @@ function StaffPage() {
           <div className="flex flex-wrap items-center gap-2">
             <button type="button" onClick={() => exportStaff(filtered)} className={secondaryButton}>
               <Download className="size-4 text-muted" aria-hidden="true" />
-              Export
+              {tr('Export')}
             </button>
             {permissions.manage && (
               <>
@@ -458,7 +459,7 @@ function StaffPage() {
                   className={secondaryButton}
                 >
                   <CalendarClock className="size-4 text-muted" aria-hidden="true" />
-                  Schedule Staff
+                  {tr('Schedule Staff')}
                 </button>
                 <button
                   type="button"
@@ -466,7 +467,7 @@ function StaffPage() {
                   className={secondaryButton}
                 >
                   <Clock className="size-4 text-muted" aria-hidden="true" />
-                  Record Attendance
+                  {tr('Record Attendance')}
                 </button>
                 <button
                   type="button"
@@ -474,7 +475,7 @@ function StaffPage() {
                   className={secondaryButton}
                 >
                   <ClipboardList className="size-4 text-muted" aria-hidden="true" />
-                  Assign Work
+                  {tr('Assign Work')}
                 </button>
                 <button
                   type="button"
@@ -482,7 +483,7 @@ function StaffPage() {
                   className={`${primaryButton} max-md:hidden`}
                 >
                   <UserPlus className="size-4" aria-hidden="true" />
-                  Add Staff
+                  {tr('Add Staff')}
                 </button>
               </>
             )}
@@ -593,7 +594,7 @@ function StaffPage() {
           className={`${primaryButton} fixed right-4 bottom-4 z-20 h-12 rounded-full px-5 shadow-lg md:hidden`}
         >
           <UserPlus className="size-4" aria-hidden="true" />
-          Add Staff
+          {tr('Add Staff')}
         </button>
       )}
 

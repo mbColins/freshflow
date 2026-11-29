@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { Activity, ReceiptText, ShieldCheck, Store, Truck, WashingMachine } from 'lucide-react'
 import AuthPanel from './AuthPanel'
+import { tr } from '../../utils/settings'
 
 const after = (seconds: number) => ({ '--delay': `${seconds}s` }) as CSSProperties
 
@@ -34,7 +35,7 @@ function BrandPanel() {
     <AuthPanel
       badgeIcon={WashingMachine}
       badge="Next-gen laundry ops"
-      title="Effortless linen & commercial wash operations."
+      title={tr('Effortless linen & commercial wash operations.')}
       description="Continuous real-time washer cycle telemetry, multi-store dispatch, and counter intake synced automatically across your network."
       footer={
         <figure className="flex items-center gap-3">
@@ -52,7 +53,7 @@ function BrandPanel() {
         </figure>
       }
     >
-      <h2 className="text-xs font-semibold">Everything your laundry runs on</h2>
+      <h2 className="text-xs font-semibold">{tr('Everything your laundry runs on')}</h2>
 
       <ul className="mt-4 grid gap-3">
         {HIGHLIGHTS.map(({ icon: Icon, title, text }, index) => (

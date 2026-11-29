@@ -6,6 +6,7 @@ import type { PipelineStage } from '../../services/dashboardCardsApi'
 import Badge from '../ui/Badge'
 import { CardError, CardLoading } from './CardStatus'
 import DashboardCard from './DashboardCard'
+import { tr } from '../../utils/settings'
 
 type OperationsPipelineProps = {
   branch?: string
@@ -28,8 +29,8 @@ function OperationsPipeline({ branch, selectedStage, onSelectStage }: Operations
 
   return (
     <DashboardCard
-      title="Live Laundry Operations Pipeline"
-      subtitle="Click any stage to filter the orders register below"
+      title={tr('Live Laundry Operations Pipeline')}
+      subtitle={tr('Click any stage to filter the orders register below')}
       icon={Activity}
       badge={data ? <Badge tone="brand">{data.inFlight} in flight</Badge> : undefined}
       action={
@@ -43,7 +44,7 @@ function OperationsPipeline({ branch, selectedStage, onSelectStage }: Operations
       {isLoading ? (
         <CardLoading label="Loading the pipeline…" rows={2} />
       ) : isError && !data ? (
-        <CardError title="Couldn’t load the pipeline" error={error} retrying={isFetching} onRetry={() => void refetch()} />
+        <CardError title={tr('Couldn’t load the pipeline')} error={error} retrying={isFetching} onRetry={() => void refetch()} />
       ) : (
         <ol className={`grid grid-cols-2 gap-2 transition-opacity sm:grid-cols-4 xl:grid-cols-7 ${isFetching ? 'opacity-60' : ''}`}>
           {STAGES.map(({ id, step, short, label, color }, index) => {

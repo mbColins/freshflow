@@ -27,6 +27,7 @@ import { describeError } from '../utils/apiReasons'
 import useNow from '../hooks/useNow'
 import { formatRuntime, getMaintenance, getOpenFault, isOperational } from '../utils/machines'
 import { formatDay } from '../utils/promotions'
+import { tr } from '../utils/settings'
 
 const TABS = [
   { id: 'overview', label: 'Overview', panel: OverviewTab },
@@ -75,10 +76,10 @@ function MachineDetailPage() {
   if (!machine) {
     return (
       <div className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
-        <h1 className="text-sm font-bold text-ink">Machine not found</h1>
+        <h1 className="text-sm font-bold text-ink">{tr('Machine not found')}</h1>
         <p className="text-xs text-muted">This machine doesn’t exist in the equipment register.</p>
         <Link to="/machines" className={`${primaryButton} mt-2`}>
-          Back to Machines
+          {tr('Back to Machines')}
         </Link>
       </div>
     )
@@ -130,7 +131,7 @@ function MachineDetailPage() {
         className="inline-flex items-center gap-1.5 rounded-sm text-xs font-semibold text-muted hover:text-ink focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
       >
         <ArrowLeft className="size-3.5" aria-hidden="true" />
-        Machines
+        {tr('Machines')}
       </Link>
 
       <section className="rounded-xl bg-white ring-1 ring-line">
@@ -150,19 +151,19 @@ function MachineDetailPage() {
               <div className="flex flex-wrap items-center gap-2">
                 <button type="button" onClick={() => open('fault')} className={`${secondaryButton} text-danger max-sm:order-first max-sm:h-11 max-sm:w-full`}>
                   <TriangleAlert className="size-4" aria-hidden="true" />
-                  Report Fault
+                  {tr('Report Fault')}
                 </button>
                 {permissions.maintain && (
                   <button type="button" onClick={() => open('maintenance')} className={secondaryButton}>
                     <Wrench className="size-4 text-muted" aria-hidden="true" />
-                    Schedule Maintenance
+                    {tr('Schedule Maintenance')}
                   </button>
                 )}
                 {permissions.manage && (
                   <>
                     <button type="button" onClick={() => open('edit')} className={primaryButton}>
                       <Pencil className="size-4" aria-hidden="true" />
-                      Edit
+                      {tr('Edit')}
                     </button>
                     <Menu
                       label="More machine actions"
@@ -217,7 +218,7 @@ function MachineDetailPage() {
         </div>
 
         <div className="overflow-x-auto border-t border-line px-2">
-          <div role="tablist" aria-label="Machine sections" className="flex min-w-max gap-1">
+          <div role="tablist" aria-label={tr('Machine sections')} className="flex min-w-max gap-1">
             {TABS.map(({ id, label }) => {
               const selected = id === activeTab.id
               return (

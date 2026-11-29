@@ -21,6 +21,7 @@ import {
   secondaryButton,
 } from './styles'
 import { printReceipt } from '../../utils/printReceipt'
+import { tr } from '../../utils/settings'
 
 export type ConfirmRequest = {
   title: string
@@ -46,7 +47,7 @@ export function ConfirmDialog({
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Keep as is
+            {tr('Keep as is')}
           </button>
           <button
             type="button"
@@ -95,13 +96,13 @@ export function ScanOrderDialog({
       open
       onClose={onClose}
       variant="sm"
-      title="Scan Order"
-      subtitle="Scan a tag with a barcode scanner, or type the order number."
+      title={tr('Scan Order')}
+      subtitle={tr('Scan a tag with a barcode scanner, or type the order number.')}
     >
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-3">
         <div>
           <label htmlFor="scan-code" className={labelClass}>
-            Order reference
+            {tr('Order reference')}
           </label>
           <div className="relative">
             <ScanLine
@@ -112,7 +113,7 @@ export function ScanOrderDialog({
               id="scan-code"
               autoFocus
               autoComplete="off"
-              placeholder="e.g. ORD-10452"
+              placeholder={tr('e.g. ORD-10452')}
               {...register('code', {
                 validate: (value) => value.trim() !== '',
                 onChange: () => clearErrors('code'),
@@ -135,7 +136,7 @@ export function ScanOrderDialog({
           disabled={!code.trim()}
           className={`${primaryButton} w-full`}
         >
-          Open Order
+          {tr('Open Order')}
         </button>
       </form>
     </Modal>
@@ -153,11 +154,11 @@ export function NotificationPrefsDialog({ onClose }: { onClose: () => void }) {
       open
       onClose={onClose}
       variant="sm"
-      title="Notification preferences"
-      subtitle="Choose which order events notify you."
+      title={tr('Notification preferences')}
+      subtitle={tr('Choose which order events notify you.')}
       footer={
         <button type="button" onClick={onClose} className={primaryButton}>
-          Done
+          {tr('Done')}
         </button>
       }
     >
@@ -203,11 +204,11 @@ export function ReceiptDialog({
       open
       onClose={onClose}
       variant="sm"
-      title="Receipt"
+      title={tr('Receipt')}
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Close
+            {tr('Close')}
           </button>
           <button
             type="button"
@@ -215,7 +216,7 @@ export function ReceiptDialog({
             className={primaryButton}
           >
             <Printer className="size-4" aria-hidden="true" />
-            Print Receipt
+            {tr('Print Receipt')}
           </button>
         </>
       }
@@ -242,9 +243,9 @@ export function ReceiptDialog({
         <table className="w-full text-left">
           <thead>
             <tr className="text-[10px] text-muted">
-              <th scope="col" className="pb-1 font-semibold">Item</th>
-              <th scope="col" className="pb-1 font-semibold">Service</th>
-              <th scope="col" className="pb-1 text-right font-semibold">Amount</th>
+              <th scope="col" className="pb-1 font-semibold">{tr('Item')}</th>
+              <th scope="col" className="pb-1 font-semibold">{tr('Service')}</th>
+              <th scope="col" className="pb-1 text-right font-semibold">{tr('Amount')}</th>
             </tr>
           </thead>
           <tbody>
@@ -283,15 +284,15 @@ export function ReceiptDialog({
             <dd className="tabular-nums">{formatXaf(getTotal(order))}</dd>
           </div>
           <div className="flex justify-between gap-4">
-            <dt className="text-muted">Paid</dt>
+            <dt className="text-muted">{tr('Paid')}</dt>
             <dd className="tabular-nums">{formatXaf(getPaid(order))}</dd>
           </div>
           <div className="flex justify-between gap-4">
-            <dt className="text-muted">Balance</dt>
+            <dt className="text-muted">{tr('Balance')}</dt>
             <dd className="tabular-nums">{formatXaf(getBalance(order))}</dd>
           </div>
           <div className="flex justify-between gap-4">
-            <dt className="text-muted">Payment</dt>
+            <dt className="text-muted">{tr('Payment')}</dt>
             <dd className="font-semibold capitalize">
               {paymentStatus}
               {lastPayment && ` · ${lastPayment.method}`}

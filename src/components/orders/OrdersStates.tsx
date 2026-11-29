@@ -1,9 +1,10 @@
 import { CircleAlert, Inbox, Plus, RefreshCw } from 'lucide-react'
 import { primaryButton, secondaryButton } from './styles'
+import { tr } from '../../utils/settings'
 
 export function OrdersSkeleton() {
   return (
-    <div className="animate-pulse space-y-4" aria-label="Loading orders">
+    <div className="animate-pulse space-y-4" aria-label={tr('Loading orders')}>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-8">
         {Array.from({ length: 8 }, (_, index) => (
           <div key={index} className="h-[76px] rounded-xl bg-white ring-1 ring-line">
@@ -64,13 +65,13 @@ export function OrdersEmptyState({
       <div className="mt-2 flex flex-wrap justify-center gap-2">
         {filtered && (
           <button type="button" onClick={onClearFilters} className={secondaryButton}>
-            Clear Filters
+            {tr('Clear Filters')}
           </button>
         )}
         {canCreate && (
           <button type="button" onClick={onNewOrder} className={primaryButton}>
             <Plus className="size-4" aria-hidden="true" />
-            Create New Order
+            {tr('Create New Order')}
           </button>
         )}
       </div>
@@ -85,13 +86,13 @@ export function OrdersErrorState({ onRetry }: { onRetry: () => void }) {
       className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line"
     >
       <CircleAlert className="size-8 text-danger" aria-hidden="true" />
-      <h2 className="text-sm font-bold text-ink">Unable to load orders.</h2>
+      <h2 className="text-sm font-bold text-ink">{tr('Unable to load orders.')}</h2>
       <p className="text-xs text-muted">
         Something went wrong while retrieving order information.
       </p>
       <button type="button" onClick={onRetry} className={`${primaryButton} mt-2`}>
         <RefreshCw className="size-4" aria-hidden="true" />
-        Retry
+        {tr('Retry')}
       </button>
     </div>
   )

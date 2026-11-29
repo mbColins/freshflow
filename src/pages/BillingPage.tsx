@@ -19,6 +19,7 @@ import type { PlatformPlan } from '../types/platformPlan'
 import { NETWORK_ERROR_MESSAGE, errorMessage, serverMessage } from '../utils/apiErrors'
 import { formatXaf } from '../utils/orders'
 import { annualSavingPct, limitLabel } from '../utils/platformPlans'
+import { tr } from '../utils/settings'
 
 const TOAST_MS = 5000
 const NO_SUBSCRIPTIONS: Subscription[] = []
@@ -109,7 +110,7 @@ function BillingPage() {
   return (
     <>
       <div>
-        <h1 className="text-xl font-bold text-ink">Subscription</h1>
+        <h1 className="text-xl font-bold text-ink">{tr('Subscription')}</h1>
         <p className="text-xs text-muted">
           {isPlatformAdmin ? 'Every business’s subscription history.' : 'Your plan on the platform, and the plans you can move to.'}
         </p>
@@ -121,7 +122,7 @@ function BillingPage() {
         </div>
       ) : subscriptions.isError && history.length === 0 ? (
         <div role="alert" className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-10 text-center ring-1 ring-line">
-          <h2 className="text-sm font-bold text-ink">Couldn’t load the subscription</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('Couldn’t load the subscription')}</h2>
           <p className="max-w-md text-xs text-muted">
             {serverMessage(subscriptions.error) ?? (errorMessage(subscriptions.error, 'The server refused the request.') ?? NETWORK_ERROR_MESSAGE)}
           </p>
@@ -132,7 +133,7 @@ function BillingPage() {
         </div>
       ) : (
         !isPlatformAdmin && (
-          <section className="rounded-xl bg-white p-4 ring-1 ring-line" aria-label="Current subscription">
+          <section className="rounded-xl bg-white p-4 ring-1 ring-line" aria-label={tr('Current subscription')}>
             {running ? (
               <>
                 <p className="flex flex-wrap items-center gap-2 text-sm font-bold text-ink">
@@ -161,7 +162,7 @@ function BillingPage() {
       )}
 
       {!isPlatformAdmin && (
-        <section aria-label="Plans">
+        <section aria-label={tr('Plans')}>
           {plansQuery.isLoading ? (
             <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3" aria-busy="true">
               <p className="sr-only" role="status">Loading plans…</p>
@@ -202,7 +203,7 @@ function BillingPage() {
                       <li>{limitLabel(plan.maxStaff, 'staff')}</li>
                       <li>{limitLabel(plan.maxOrdersPerMonth, 'orders / month')}</li>
                     </ul>
-                    <ul className="flex flex-wrap gap-1.5" aria-label="Modules">
+                    <ul className="flex flex-wrap gap-1.5" aria-label={tr('Modules')}>
                       {plan.enabledFeatures.map((module) => (
                         <li key={module} className="flex items-center gap-1 rounded-full bg-brand/10 px-2 py-0.5 text-[10px] font-semibold text-brand">
                           <Check className="size-3" aria-hidden="true" />
@@ -232,8 +233,8 @@ function BillingPage() {
         </section>
       )}
 
-      <section className="rounded-xl bg-white ring-1 ring-line" aria-label="History">
-        <h2 className="border-b border-line px-4 py-3 text-sm font-bold text-ink">History</h2>
+      <section className="rounded-xl bg-white ring-1 ring-line" aria-label={tr('History')}>
+        <h2 className="border-b border-line px-4 py-3 text-sm font-bold text-ink">{tr('History')}</h2>
         {subscriptions.isLoading ? (
           <div className="animate-pulse space-y-2 p-4" aria-busy="true">
             {[0, 1, 2].map((key) => (
@@ -247,12 +248,12 @@ function BillingPage() {
             <table className="w-full min-w-[560px] text-left text-xs">
               <thead className="bg-field text-[11px] text-muted">
                 <tr>
-                  {isPlatformAdmin && <th scope="col" className="px-3 py-2 font-bold">Business</th>}
-                  <th scope="col" className="px-3 py-2 font-bold">Plan</th>
-                  <th scope="col" className="px-3 py-2 font-bold">Status</th>
-                  <th scope="col" className="px-3 py-2 font-bold">Starts</th>
-                  <th scope="col" className="px-3 py-2 font-bold">Ends</th>
-                  {isPlatformAdmin && <th scope="col" className="px-3 py-2"><span className="sr-only">Actions</span></th>}
+                  {isPlatformAdmin && <th scope="col" className="px-3 py-2 font-bold">{tr('Business')}</th>}
+                  <th scope="col" className="px-3 py-2 font-bold">{tr('Plan')}</th>
+                  <th scope="col" className="px-3 py-2 font-bold">{tr('Status')}</th>
+                  <th scope="col" className="px-3 py-2 font-bold">{tr('Starts')}</th>
+                  <th scope="col" className="px-3 py-2 font-bold">{tr('Ends')}</th>
+                  {isPlatformAdmin && <th scope="col" className="px-3 py-2"><span className="sr-only">{tr('Actions')}</span></th>}
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">

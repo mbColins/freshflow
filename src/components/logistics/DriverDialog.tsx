@@ -8,6 +8,7 @@ import { fieldClass, primaryButton, secondaryButton, sectionTitle } from '../ord
 import FormAlert from '../ui/FormAlert'
 import FormField from '../ui/FormField'
 import Modal from '../ui/Modal'
+import { tr } from '../../utils/settings'
 
 const FORM_ID = 'driver-form'
 const invalidClass = 'aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-danger'
@@ -122,11 +123,11 @@ function DriverDialog({ initial, branches, agents, agentsLoading, requireBranch,
       open
       onClose={onClose}
       title={editing ? `Edit ${initial.name || 'driver'}` : 'New driver'}
-      subtitle="The person who does pickups and deliveries, and the vehicle they use."
+      subtitle={tr('The person who does pickups and deliveries, and the vehicle they use.')}
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button type="submit" form={FORM_ID} disabled={isSubmitting} className={primaryButton}>
             {isSubmitting ? 'Saving…' : editing ? 'Save Driver' : 'Create Driver'}
@@ -138,8 +139,8 @@ function DriverDialog({ initial, branches, agents, agentsLoading, requireBranch,
         {error && <FormAlert>{error}</FormAlert>}
 
         <section className="grid gap-3 sm:grid-cols-2">
-          <h3 className={`${sectionTitle} sm:col-span-2`}>Driver</h3>
-          <FormField label="Full name" htmlFor={fieldId('name')} error={errors.name?.message}>
+          <h3 className={`${sectionTitle} sm:col-span-2`}>{tr('Driver')}</h3>
+          <FormField label={tr('Full name')} htmlFor={fieldId('name')} error={errors.name?.message}>
             <input
               id={fieldId('name')}
               autoComplete="off"
@@ -148,7 +149,7 @@ function DriverDialog({ initial, branches, agents, agentsLoading, requireBranch,
               className={`${fieldClass} ${invalidClass}`}
             />
           </FormField>
-          <FormField label="Phone number" htmlFor={fieldId('phoneNumber')} error={errors.phoneNumber?.message}>
+          <FormField label={tr('Phone number')} htmlFor={fieldId('phoneNumber')} error={errors.phoneNumber?.message}>
             <input
               id={fieldId('phoneNumber')}
               type="tel"
@@ -159,7 +160,7 @@ function DriverDialog({ initial, branches, agents, agentsLoading, requireBranch,
               className={`${fieldClass} ${invalidClass}`}
             />
           </FormField>
-          <FormField label="Email" htmlFor={fieldId('email')} hint="Optional" error={errors.email?.message}>
+          <FormField label={tr('Email')} htmlFor={fieldId('email')} hint={tr('Optional')} error={errors.email?.message}>
             <input
               id={fieldId('email')}
               type="email"
@@ -172,7 +173,7 @@ function DriverDialog({ initial, branches, agents, agentsLoading, requireBranch,
             />
           </FormField>
           <FormField
-            label="App login"
+            label={tr('App login')}
             htmlFor={fieldId('user')}
             hint={
               agentsLoading
@@ -189,9 +190,9 @@ function DriverDialog({ initial, branches, agents, agentsLoading, requireBranch,
               className={fieldClass}
             >
               {/* A linked login can be changed but not removed */}
-              {!(editing && initial.userId) && <option value="">No login</option>}
+              {!(editing && initial.userId) && <option value="">{tr('No login')}</option>}
               {editing && initial.userId && !agents.some(({ uuid }) => uuid === initial.userId) && (
-                <option value={initial.userId}>Current login</option>
+                <option value={initial.userId}>{tr('Current login')}</option>
               )}
               {agents.map((agent) => (
                 <option key={agent.uuid} value={agent.uuid}>
@@ -204,8 +205,8 @@ function DriverDialog({ initial, branches, agents, agentsLoading, requireBranch,
         </section>
 
         <section className="space-y-2">
-          <h3 className={sectionTitle}>Works for</h3>
-          <div className="flex flex-wrap gap-4" role="radiogroup" aria-label="Branches the driver serves">
+          <h3 className={sectionTitle}>{tr('Works for')}</h3>
+          <div className="flex flex-wrap gap-4" role="radiogroup" aria-label={tr('Branches the driver serves')}>
             <label className="flex items-center gap-2 text-xs font-semibold text-ink">
               <input type="radio" value="branch" {...register('scope')} className="size-4 accent-brand" />
               One branch
@@ -216,7 +217,7 @@ function DriverDialog({ initial, branches, agents, agentsLoading, requireBranch,
             </label>
           </div>
           {scope === 'branch' ? (
-            <FormField label="Branch" htmlFor={fieldId('branch')} error={errors.branch?.message}>
+            <FormField label={tr('Branch')} htmlFor={fieldId('branch')} error={errors.branch?.message}>
               <select
                 id={fieldId('branch')}
                 {...describedBy('branch')}
@@ -225,7 +226,7 @@ function DriverDialog({ initial, branches, agents, agentsLoading, requireBranch,
                 })}
                 className={`${fieldClass} ${invalidClass}`}
               >
-                <option value="">Choose a branch</option>
+                <option value="">{tr('Choose a branch')}</option>
                 {editing && initial.branchId && !branches.some(({ uuid }) => uuid === initial.branchId) && (
                   <option value={initial.branchId}>{initial.branchName || 'Current branch'}</option>
                 )}
@@ -243,8 +244,8 @@ function DriverDialog({ initial, branches, agents, agentsLoading, requireBranch,
         </section>
 
         <section className="grid gap-3 sm:grid-cols-2">
-          <h3 className={`${sectionTitle} sm:col-span-2`}>Vehicle</h3>
-          <FormField label="Vehicle type" htmlFor={fieldId('vehicleType')}>
+          <h3 className={`${sectionTitle} sm:col-span-2`}>{tr('Vehicle')}</h3>
+          <FormField label={tr('Vehicle type')} htmlFor={fieldId('vehicleType')}>
             <input id={fieldId('vehicleType')} list={`${id}-vehicle-types`} autoComplete="off" {...register('vehicleType')} className={fieldClass} />
             <datalist id={`${id}-vehicle-types`}>
               {VEHICLE_TYPES.map((type) => (
@@ -252,7 +253,7 @@ function DriverDialog({ initial, branches, agents, agentsLoading, requireBranch,
               ))}
             </datalist>
           </FormField>
-          <FormField label="Plate number" htmlFor={fieldId('vehiclePlate')}>
+          <FormField label={tr('Plate number')} htmlFor={fieldId('vehiclePlate')}>
             <input
               id={fieldId('vehiclePlate')}
               autoComplete="off"
@@ -261,10 +262,10 @@ function DriverDialog({ initial, branches, agents, agentsLoading, requireBranch,
               className={`${fieldClass} uppercase`}
             />
           </FormField>
-          <FormField label="Vehicle model" htmlFor={fieldId('vehicleModel')}>
-            <input id={fieldId('vehicleModel')} autoComplete="off" placeholder="e.g. Honda CG 125" {...register('vehicleModel')} className={fieldClass} />
+          <FormField label={tr('Vehicle model')} htmlFor={fieldId('vehicleModel')}>
+            <input id={fieldId('vehicleModel')} autoComplete="off" placeholder={tr('e.g. Honda CG 125')} {...register('vehicleModel')} className={fieldClass} />
           </FormField>
-          <FormField label="Status" htmlFor={fieldId('status')}>
+          <FormField label={tr('Status')} htmlFor={fieldId('status')}>
             <select id={fieldId('status')} {...register('status')} className={fieldClass}>
               {DRIVER_AVAILABILITY.map(({ id: value, label }) => (
                 <option key={value} value={value}>

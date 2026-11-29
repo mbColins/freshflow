@@ -1,6 +1,7 @@
 import { Fragment } from 'react'
 import { PIPELINE_STATUSES } from '../../constants/orders'
 import type { Order, OrderStatus } from '../../types/order'
+import { tr } from '../../utils/settings'
 
 type OrderPipelineProps = {
   orders: Order[]
@@ -16,7 +17,7 @@ function OrderPipeline({ orders, selected, onSelect }: OrderPipelineProps) {
 
   return (
     <nav
-      aria-label="Order status pipeline"
+      aria-label={tr('Order status pipeline')}
       className="flex items-center overflow-x-auto rounded-xl bg-white p-2 ring-1 ring-line"
     >
       <button
@@ -26,7 +27,7 @@ function OrderPipeline({ orders, selected, onSelect }: OrderPipelineProps) {
         className={`${stageClass} ${selected === '' ? 'bg-brand text-white' : 'bg-field text-ink hover:bg-brand/10'}`}
       >
         <span className="text-[9px] font-bold tracking-wider uppercase opacity-80">
-          All
+          {tr('All')}
         </span>
         <span className="text-base font-bold">{active.length}</span>
       </button>

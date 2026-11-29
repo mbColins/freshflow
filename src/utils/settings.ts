@@ -1,4 +1,9 @@
 import { ACCENTS } from '../constants/settings'
+import { FRENCH_FORMS } from '../i18n/frenchForms'
+import { FRENCH_UI_A } from '../i18n/frenchUiA'
+import { FRENCH_UI_B } from '../i18n/frenchUiB'
+import { FRENCH_UI_C } from '../i18n/frenchUiC'
+import { getSettings } from '../hooks/useSettings'
 import type { AppSettings, Language } from '../types/settings'
 
 const DARK_QUERY = '(prefers-color-scheme: dark)'
@@ -30,6 +35,10 @@ export function applySettings(settings: AppSettings) {
 
 // Navigation labels; the rest of the interface is English only for now
 const FRENCH: Record<string, string> = {
+  ...FRENCH_FORMS,
+  ...FRENCH_UI_A,
+  ...FRENCH_UI_B,
+  ...FRENCH_UI_C,
   Operations: 'Opérations',
   Management: 'Gestion',
   Platform: 'Plateforme',
@@ -53,6 +62,11 @@ const FRENCH: Record<string, string> = {
   Promotions: 'Promotions',
   Settings: 'Paramètres',
   'Sign out': 'Se déconnecter',
+  Theme: 'Thème',
+  Language: 'Langue',
+  Light: 'Clair',
+  Dark: 'Sombre',
+  System: 'Système',
   'Collapse Sidebar': 'Réduire le menu',
   'Expand Sidebar': 'Agrandir le menu',
 }
@@ -60,6 +74,10 @@ const FRENCH: Record<string, string> = {
 export function translate(text: string, language: Language) {
   return language === 'fr' ? (FRENCH[text] ?? text) : text
 }
+
+// For code that is not a component (labels, placeholders): reads the language chosen right now.
+// Screens that are open when the language changes re-render through useSettings; dialogs read it when they open.
+export const tr = (text: string) => translate(text, getSettings().language)
 
 // Date in the user's chosen numeric format, or null to keep the caller's own wording
 export function formatDateSetting(date: Date, settings: AppSettings, withYear = true) {

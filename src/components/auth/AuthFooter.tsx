@@ -1,4 +1,5 @@
 import { ShieldCheck } from 'lucide-react'
+import { tr } from '../../utils/settings'
 
 type AuthFooterProps = {
   showAssistance?: boolean
@@ -23,7 +24,7 @@ function AuthFooter({ showAssistance = true }: AuthFooterProps) {
         <p>
           Assistance or locked account? Call Central Dispatch or{' '}
           <a href="#" className="font-semibold text-brand hover:underline">
-            Support Portal
+            {tr('Support Portal')}
           </a>
         </p>
       )}

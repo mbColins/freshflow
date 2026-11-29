@@ -61,6 +61,7 @@ import {
   withAudit,
 } from '../utils/services'
 import type { ServiceSortKey } from '../utils/services'
+import { tr } from '../utils/settings'
 
 const PAGE_SIZES = [10, 25, 50]
 const TOAST_MS = 4000
@@ -246,7 +247,7 @@ function ServicesPage() {
       <div className="space-y-3">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h1 className="text-xl font-bold text-ink">Services</h1>
+            <h1 className="text-xl font-bold text-ink">{tr('Services')}</h1>
             <p className="text-xs text-muted">
               Manage laundry services, pricing, availability and processing rules
             </p>
@@ -256,7 +257,7 @@ function ServicesPage() {
               // TODO: needs an agreed file format and an import endpoint
               <button type="button" disabled className={secondaryButton}>
                 <Upload className="size-4 text-muted" aria-hidden="true" />
-                Import Services
+                {tr('Import Services')}
               </button>
             )}
             <Menu
@@ -298,7 +299,7 @@ function ServicesPage() {
                 className={`${primaryButton} max-md:hidden`}
               >
                 <Plus className="size-4" aria-hidden="true" />
-                Add Service
+                {tr('Add Service')}
               </button>
             )}
           </div>
@@ -337,7 +338,7 @@ function ServicesPage() {
           className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line"
         >
           <CircleAlert className="size-8 text-danger" aria-hidden="true" />
-          <h2 className="text-sm font-bold text-ink">Unable to load services.</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('Unable to load services.')}</h2>
           <p className="text-xs text-muted">
             Something went wrong while retrieving service information.
           </p>
@@ -347,7 +348,7 @@ function ServicesPage() {
             className={`${primaryButton} mt-2`}
           >
             <RefreshCw className="size-4" aria-hidden="true" />
-            Retry
+            {tr('Retry')}
           </button>
         </div>
       )}
@@ -418,7 +419,7 @@ function ServicesPage() {
             </div>
           ) : servicesQuery.isError ? (
             <div role="alert" className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
-              <h2 className="text-sm font-bold text-ink">Couldn’t load the services</h2>
+              <h2 className="text-sm font-bold text-ink">{tr('Couldn’t load the services')}</h2>
               <p className="text-xs text-muted">{serviceErrorMessage(servicesQuery.error)}</p>
               <button
                 type="button"
@@ -447,7 +448,7 @@ function ServicesPage() {
                     onClick={() => replaceFilters(EMPTY_SERVICE_FILTERS)}
                     className={secondaryButton}
                   >
-                    Clear Filters
+                    {tr('Clear Filters')}
                   </button>
                 )}
                 {permissions.edit && (
@@ -457,7 +458,7 @@ function ServicesPage() {
                     className={primaryButton}
                   >
                     <Plus className="size-4" aria-hidden="true" />
-                    Add Service
+                    {tr('Add Service')}
                   </button>
                 )}
               </div>
@@ -521,7 +522,7 @@ function ServicesPage() {
                     type="button"
                     onClick={() => setPage(currentPage - 1)}
                     disabled={currentPage === 1}
-                    aria-label="Previous page"
+                    aria-label={tr('Previous page')}
                     className={`${secondaryButton} h-8 w-8 px-0`}
                   >
                     <ChevronLeft className="size-4" aria-hidden="true" />
@@ -533,7 +534,7 @@ function ServicesPage() {
                     type="button"
                     onClick={() => setPage(currentPage + 1)}
                     disabled={currentPage === pageCount}
-                    aria-label="Next page"
+                    aria-label={tr('Next page')}
                     className={`${secondaryButton} h-8 w-8 px-0`}
                   >
                     <ChevronRight className="size-4" aria-hidden="true" />
@@ -556,7 +557,7 @@ function ServicesPage() {
           className={`${primaryButton} fixed right-4 bottom-4 z-20 h-12 rounded-full px-5 shadow-lg md:hidden`}
         >
           <Plus className="size-4" aria-hidden="true" />
-          Add Service
+          {tr('Add Service')}
         </button>
       )}
 

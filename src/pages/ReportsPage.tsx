@@ -10,6 +10,7 @@ import { exportFailure, useExportReportMutation, useGetReportCatalogQuery, useRu
 import type { ExportFormat, ReportInfo, ReportQuery } from '../services/reportsApi'
 import { NETWORK_ERROR_MESSAGE, errorMessage, serverMessage } from '../utils/apiErrors'
 import { daysBetween, formatReportValue, humanize, isNumeric, isoDay, totalType } from '../utils/reports'
+import { tr } from '../utils/settings'
 
 const PAGE_SIZE = 25
 const MAX_RANGE_DAYS = 366
@@ -107,7 +108,7 @@ function ReportsPage() {
     <>
       <div className="space-y-3">
         <div>
-          <h1 className="text-xl font-bold text-ink">Reports</h1>
+          <h1 className="text-xl font-bold text-ink">{tr('Reports')}</h1>
           <p className="text-xs text-muted">Sales, payments, stock, people and operations. Run a report for any period and export it.</p>
         </div>
 
@@ -117,7 +118,7 @@ function ReportsPage() {
           </p>
         ) : catalogQuery.isError && !catalog ? (
           <div role="alert" className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-12 text-center ring-1 ring-line">
-            <h2 className="text-sm font-bold text-ink">Couldn’t load the reports</h2>
+            <h2 className="text-sm font-bold text-ink">{tr('Couldn’t load the reports')}</h2>
             <p className="max-w-md text-xs text-muted">{failure(catalogQuery.error)} Only the owner and managers, or roles with Reports access, can open this page.</p>
             <button type="button" onClick={() => void catalogQuery.refetch()} disabled={catalogQuery.isFetching} className={`${secondaryButton} mt-1`}>
               {catalogQuery.isFetching ? 'Retrying…' : 'Try again'}
@@ -125,7 +126,7 @@ function ReportsPage() {
           </div>
         ) : (
           <div className="grid items-start gap-4 lg:grid-cols-[16rem_minmax(0,1fr)]">
-            <nav aria-label="Reports" className="space-y-3 rounded-xl bg-white p-3 ring-1 ring-line lg:sticky lg:top-20">
+            <nav aria-label={tr('Reports')} className="space-y-3 rounded-xl bg-white p-3 ring-1 ring-line lg:sticky lg:top-20">
               {groups.map(([group, reports]) => (
                 <div key={group}>
                   <p className="px-2 pb-1 text-[10px] font-bold tracking-wider text-muted uppercase">{group}</p>
@@ -175,7 +176,7 @@ function ReportsPage() {
                 <div className="flex flex-wrap items-end gap-3">
                   <div>
                     <label htmlFor="report-from" className={labelClass}>
-                      From
+                      {tr('From')}
                     </label>
                     <input
                       id="report-from"
@@ -229,7 +230,7 @@ function ReportsPage() {
                   {branches.length > 1 && (
                     <div>
                       <label htmlFor="report-branch" className={labelClass}>
-                        Branch
+                        {tr('Branch')}
                       </label>
                       <select
                         id="report-branch"
@@ -240,7 +241,7 @@ function ReportsPage() {
                         }}
                         className={`${fieldClass} w-44`}
                       >
-                        <option value="">All branches</option>
+                        <option value="">{tr('All branches')}</option>
                         {branches.map(({ uuid, name }) => (
                           <option key={uuid} value={uuid}>
                             {name}
@@ -281,7 +282,7 @@ function ReportsPage() {
                 </p>
               ) : result.isError && !data ? (
                 <div role="alert" className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-10 text-center ring-1 ring-line">
-                  <h2 className="text-sm font-bold text-ink">The report couldn’t run</h2>
+                  <h2 className="text-sm font-bold text-ink">{tr('The report couldn’t run')}</h2>
                   <p className="max-w-md text-xs text-muted">{failure(result.error)}</p>
                   <button type="button" onClick={() => void result.refetch()} disabled={result.isFetching} className={`${secondaryButton} mt-1`}>
                     {result.isFetching ? 'Retrying…' : 'Try again'}
@@ -307,7 +308,7 @@ function ReportsPage() {
                   )}
 
                   {data.chart && data.rows.length > 0 && (
-                    <Panel title="Chart">
+                    <Panel title={tr('Chart')}>
                       <ReportChart chart={data.chart} rows={data.rows} columns={data.columns} currency={data.currency} />
                     </Panel>
                   )}
@@ -358,7 +359,7 @@ function ReportsPage() {
                         <span className="flex gap-1.5">
                           <button
                             type="button"
-                            aria-label="Previous page"
+                            aria-label={tr('Previous page')}
                             disabled={page === 0}
                             onClick={() => setPage(page - 1)}
                             className={`${secondaryButton} h-7 w-8 shrink-0 px-0`}
@@ -367,7 +368,7 @@ function ReportsPage() {
                           </button>
                           <button
                             type="button"
-                            aria-label="Next page"
+                            aria-label={tr('Next page')}
                             disabled={page + 1 >= data.totalPages}
                             onClick={() => setPage(page + 1)}
                             className={`${secondaryButton} h-7 w-8 shrink-0 px-0`}

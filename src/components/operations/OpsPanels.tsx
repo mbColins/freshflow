@@ -41,6 +41,7 @@ import type { BadgeTone } from '../ui/Badge'
 import Panel, { PanelEmpty } from '../ui/Panel'
 import { ActionButton, DueLabel, StageState } from './OpsQueue'
 import type { OpsActions } from './OpsQueue'
+import { tr } from '../../utils/settings'
 
 const HEALTH_TONES: Record<string, { tone: BadgeTone; text: string }> = {
   Good: { tone: 'success', text: 'text-success' },
@@ -59,7 +60,7 @@ export function CapacityPanel({ jobs, machines, now }: { jobs: OpsJob[]; machine
     <div className="grid gap-4 lg:grid-cols-3">
       <div className="min-w-0 lg:col-span-2">
         <Panel
-          title="Today’s Processing Capacity"
+          title={tr('Today’s Processing Capacity')}
           icon={Gauge}
           badge={<Badge tone={capacity.percent >= 90 ? 'danger' : capacity.percent >= 75 ? 'warning' : 'brand'}>{capacity.percent.toFixed(1)}% used</Badge>}
         >
@@ -67,7 +68,7 @@ export function CapacityPanel({ jobs, machines, now }: { jobs: OpsJob[]; machine
             <span className="text-3xl font-extrabold text-ink tabular-nums">{capacity.workload} kg</span>
             <span className="text-xs text-muted">of {DAILY_CAPACITY_KG} kg daily capacity</span>
           </p>
-          <div className="mt-2 flex h-3 gap-0.5 overflow-hidden rounded-full bg-field" role="progressbar" aria-label="Capacity used" aria-valuenow={Math.round(capacity.percent)} aria-valuemin={0} aria-valuemax={100}>
+          <div className="mt-2 flex h-3 gap-0.5 overflow-hidden rounded-full bg-field" role="progressbar" aria-label={tr('Capacity used')} aria-valuenow={Math.round(capacity.percent)} aria-valuemin={0} aria-valuemax={100}>
             <span className="bg-success" style={{ width: `${(capacity.finished / DAILY_CAPACITY_KG) * 100}%` }} />
             <span className="bg-brand" style={{ width: `${(capacity.inProcess / DAILY_CAPACITY_KG) * 100}%` }} />
           </div>
@@ -90,7 +91,7 @@ export function CapacityPanel({ jobs, machines, now }: { jobs: OpsJob[]; machine
           </dl>
         </Panel>
       </div>
-      <Panel title="Operational Health" icon={Activity}>
+      <Panel title={tr('Operational Health')} icon={Activity}>
         <p className={`text-2xl font-extrabold ${tones.text}`}>{health.level}</p>
         <p className="text-xs text-muted">{health.onSchedule}% of open orders are on schedule.</p>
         {health.reasons.length === 0 ? (
@@ -119,12 +120,12 @@ export function MyWork({ jobs, name, onScan, ...actions }: { jobs: OpsJob[]; nam
   const next = mine.filter(({ active }) => !active)
   return (
     <Panel
-      title="My Work"
+      title={tr('My Work')}
       subtitle={`${name} · ${current.length} in progress · ${next.length} up next`}
       action={
         <button type="button" onClick={onScan} className={`${primaryButton} h-11 px-4`}>
           <ScanLine className="size-5" aria-hidden="true" />
-          Scan Order
+          {tr('Scan Order')}
         </button>
       }
     >
@@ -179,12 +180,12 @@ export function MachineStrip({ machines, now }: { machines: Machine[]; now: numb
     .slice(0, 8)
   return (
     <Panel
-      title="Machine Status"
+      title={tr('Machine Status')}
       subtitle={`${machines.filter(({ status }) => status === 'running').length} running · ${machines.filter(({ status }) => status === 'available').length} available · ${machines.filter(({ status }) => status === 'fault' || status === 'maintenance').length} out of service`}
       icon={Cpu}
       action={
         <Link to="/machines" className={secondaryButton}>
-          View Machines
+          {tr('View Machines')}
           <ArrowUpRight className="size-3.5 text-muted" aria-hidden="true" />
         </Link>
       }
@@ -237,7 +238,7 @@ export function MachineStrip({ machines, now }: { machines: Machine[]; now: numb
 export function StaffWorkload({ jobs, selected, onSelect }: { jobs: OpsJob[]; selected: string; onSelect: (name: string) => void }) {
   const staff = getStaffLoad(jobs, useStaff().map(({ name }) => name))
   return (
-    <Panel title="Staff Workload" subtitle="Click a name to show their jobs" icon={Users}>
+    <Panel title={tr('Staff Workload')} subtitle={tr('Click a name to show their jobs')} icon={Users}>
       <ul className="space-y-2">
         {staff.map(({ name, activeJobs, completed, stage, load }) => (
           <li key={name}>
@@ -269,7 +270,7 @@ export function StaffWorkload({ jobs, selected, onSelect }: { jobs: OpsJob[]; se
 export function BottleneckPanel({ jobs, now, onStage }: { jobs: OpsJob[]; now: number; onStage: (stage: StageId) => void }) {
   const bottlenecks = getBottlenecks(jobs, now)
   return (
-    <Panel title="Operational Bottlenecks" subtitle="Stages where loads are waiting for a free machine or person" icon={TriangleAlert}>
+    <Panel title={tr('Operational Bottlenecks')} subtitle={tr('Stages where loads are waiting for a free machine or person')} icon={TriangleAlert}>
       {bottlenecks.length === 0 ? (
         <PanelEmpty>No stage is backing up. Work is flowing.</PanelEmpty>
       ) : (
@@ -318,17 +319,17 @@ export function AttentionPanel({ jobs, ...actions }: { jobs: OpsJob[] } & OpsAct
       <span className="text-[11px]"><DueLabel job={job} now={now} /></span>
       {permissions.manage && (
         <button type="button" onClick={() => onAssign(job.id)} className={`${secondaryButton} h-7`}>
-          Reassign
+          {tr('Reassign')}
         </button>
       )}
     </li>
   )
   return (
     <div className="grid gap-4 lg:grid-cols-2">
-      <Panel title="Delayed Jobs" badge={delayed.length > 0 && <Badge tone="danger">{delayed.length}</Badge>} subtitle="Past the time promised to the customer, most overdue first">
+      <Panel title={tr('Delayed Jobs')} badge={delayed.length > 0 && <Badge tone="danger">{delayed.length}</Badge>} subtitle={tr('Past the time promised to the customer, most overdue first')}>
         {delayed.length === 0 ? <PanelEmpty>Every open order is still on time.</PanelEmpty> : <ul className="space-y-1.5">{delayed.map(row)}</ul>}
       </Panel>
-      <Panel title="Express Queue" icon={Zap} badge={express.length > 0 && <Badge tone="warning">{express.length}</Badge>} subtitle="Express orders still on time, soonest due first">
+      <Panel title={tr('Express Queue')} icon={Zap} badge={express.length > 0 && <Badge tone="warning">{express.length}</Badge>} subtitle={tr('Express orders still on time, soonest due first')}>
         {express.length === 0 ? <PanelEmpty>No express orders are in progress.</PanelEmpty> : <ul className="space-y-1.5">{express.map(row)}</ul>}
       </Panel>
     </div>
@@ -360,11 +361,11 @@ export function SuppliesPanel({ machines, now }: { machines: Machine[]; now: num
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <Panel
-        title="Operational Supplies"
+        title={tr('Operational Supplies')}
         icon={Package}
         action={
           <Link to="/inventory" className={secondaryButton}>
-            View Inventory
+            {tr('View Inventory')}
           </Link>
         }
       >
@@ -391,11 +392,11 @@ export function SuppliesPanel({ machines, now }: { machines: Machine[]; now: num
         <p className="mt-3 text-[10px] text-muted">Available stock against each item’s maximum, from Inventory.</p>
       </Panel>
       <Panel
-        title="Maintenance"
-        subtitle="In progress, overdue and due within 7 days"
+        title={tr('Maintenance')}
+        subtitle={tr('In progress, overdue and due within 7 days')}
         action={
           <Link to="/machines" className={secondaryButton}>
-            View Maintenance
+            {tr('View Maintenance')}
           </Link>
         }
       >
@@ -452,8 +453,8 @@ export function OpsAnalytics({ jobs, summary }: { jobs: OpsJob[]; summary: OpsSu
           className="flex w-full items-center gap-2 rounded-xl px-4 py-3 text-left text-sm font-bold text-ink focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
         >
           <BarChart3 className="size-4 text-brand" aria-hidden="true" />
-          Performance Analytics
-          <span className="text-[11px] font-normal text-muted">Processing times and daily production</span>
+          {tr('Performance Analytics')}
+          <span className="text-[11px] font-normal text-muted">{tr('Processing times and daily production')}</span>
           <ChevronDown className={`ml-auto size-4 text-muted transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
         </button>
       </h2>
@@ -529,7 +530,7 @@ export function OpsAnalytics({ jobs, summary }: { jobs: OpsJob[]; summary: OpsSu
 
 export function FloorTimeline({ events }: { events: JobEvent[] }) {
   return (
-    <Panel title="Today’s Timeline" subtitle="Latest floor activity, newest first" icon={History}>
+    <Panel title={tr('Today’s Timeline')} subtitle={tr('Latest floor activity, newest first')} icon={History}>
       {events.length === 0 ? (
         <PanelEmpty>No activity recorded yet today.</PanelEmpty>
       ) : (
@@ -559,7 +560,7 @@ export function BranchWorkload({ branches, currentId }: { branches: Branch[]; cu
     }))
     .sort((a, b) => b.load - a.load)
   return (
-    <Panel title="Branch Workload" subtitle="Orders today against each branch’s daily order capacity">
+    <Panel title={tr('Branch Workload')} subtitle={tr('Orders today against each branch’s daily order capacity')}>
       <ul className="space-y-2.5">
         {rows.map(({ branch, load }) => (
           <li key={branch.id}>

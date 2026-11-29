@@ -34,6 +34,7 @@ import { serviceStore, useServicesQuery } from '../hooks/useServices'
 import type { OrderRole } from '../types/order'
 import type { LaundryService } from '../types/service'
 import { formatCompactXaf, formatPrice, withAudit } from '../utils/services'
+import { tr } from '../utils/settings'
 
 const TABS = [
   { id: 'overview', label: 'Overview', panel: OverviewTab, needs: null },
@@ -92,12 +93,12 @@ function ServiceDetailPage() {
   if (!service || (service.status === 'draft' && !permissions.edit)) {
     return (
       <div className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
-        <h1 className="text-sm font-bold text-ink">Service not found</h1>
+        <h1 className="text-sm font-bold text-ink">{tr('Service not found')}</h1>
         <p className="text-xs text-muted">
           This service doesn’t exist or isn’t available to your role.
         </p>
         <Link to="/services" className={`${primaryButton} mt-2`}>
-          Back to Services
+          {tr('Back to Services')}
         </Link>
       </div>
     )
@@ -164,7 +165,7 @@ function ServiceDetailPage() {
         className="inline-flex items-center gap-1.5 rounded-sm text-xs font-semibold text-muted hover:text-ink focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
       >
         <ArrowLeft className="size-3.5" aria-hidden="true" />
-        Services
+        {tr('Services')}
       </Link>
 
       <section className="rounded-xl bg-white p-4 ring-1 ring-line">
@@ -183,7 +184,7 @@ function ServiceDetailPage() {
             {active && PERMISSIONS[role].create && (
               <Link to="/orders?new=1" className={primaryButton}>
                 <ShoppingCart className="size-4" aria-hidden="true" />
-                New Order
+                {tr('New Order')}
               </Link>
             )}
             {permissions.edit && (
@@ -194,7 +195,7 @@ function ServiceDetailPage() {
                   className={secondaryButton}
                 >
                   <Pencil className="size-4 text-muted" aria-hidden="true" />
-                  Edit
+                  {tr('Edit')}
                 </button>
                 {service.status !== 'draft' && (
                   <button
@@ -244,7 +245,7 @@ function ServiceDetailPage() {
 
       <div
         role="tablist"
-        aria-label="Service sections"
+        aria-label={tr('Service sections')}
         className="flex gap-1 overflow-x-auto rounded-xl bg-white p-1 ring-1 ring-line"
       >
         {tabs.map(({ id, label }) => (

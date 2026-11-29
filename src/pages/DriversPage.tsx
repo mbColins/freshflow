@@ -22,6 +22,7 @@ import type { UserListParams } from '../services/userApi'
 import type { DeliveryDriver, DriverAvailability, DriverRequest } from '../types/driver'
 import type { AppUser } from '../types/user'
 import { NETWORK_ERROR_MESSAGE, errorMessage, serverMessage } from '../utils/apiErrors'
+import { tr } from '../utils/settings'
 
 const TOAST_MS = 4000
 // TODO: page through these lists once a tenant has more than this
@@ -155,12 +156,12 @@ function DriversPage() {
     <>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-ink">Drivers</h1>
+          <h1 className="text-xl font-bold text-ink">{tr('Drivers')}</h1>
           <p className="text-xs text-muted">Delivery agents, their vehicles and who is free to take a job.</p>
         </div>
         <button type="button" onClick={() => setForm({ id: '' })} className={primaryButton}>
           <Plus className="size-4" aria-hidden="true" />
-          New Driver
+          {tr('New Driver')}
         </button>
       </div>
 
@@ -173,7 +174,7 @@ function DriversPage() {
         </div>
       ) : isError && drivers.length === 0 ? (
         <div role="alert" className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
-          <h2 className="text-sm font-bold text-ink">Couldn’t load the drivers</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('Couldn’t load the drivers')}</h2>
           <p className="max-w-md text-xs text-muted">
             {serverMessage(loadError) ?? (errorMessage(loadError, 'The server refused the request.') ?? NETWORK_ERROR_MESSAGE)}
           </p>
@@ -185,10 +186,10 @@ function DriversPage() {
       ) : drivers.length === 0 ? (
         <div className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
           <Truck className="size-6 text-muted" aria-hidden="true" />
-          <h2 className="text-sm font-bold text-ink">No drivers yet</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('No drivers yet')}</h2>
           <p className="max-w-sm text-xs text-muted">Add the people who do your pickups and deliveries so they can be given jobs.</p>
           <button type="button" onClick={() => setForm({ id: '' })} className={`${secondaryButton} mt-2`}>
-            New Driver
+            {tr('New Driver')}
           </button>
         </div>
       ) : (
@@ -200,12 +201,12 @@ function DriversPage() {
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search name, phone, plate or branch"
-                aria-label="Search drivers"
+                placeholder={tr('Search name, phone, plate or branch')}
+                aria-label={tr('Search drivers')}
                 className={`${fieldClass} pl-9`}
               />
             </div>
-            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by status">
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label={tr('Filter by status')}>
               {[{ id: '' as const, label: 'All', total: drivers.length }, ...DRIVER_AVAILABILITY.map(({ id, label }) => ({ id, label, total: count(id) }))].map(
                 ({ id, label, total }) => (
                   <button
@@ -227,13 +228,13 @@ function DriversPage() {
             <table className="w-full min-w-[820px] text-left text-xs">
               <thead className="bg-field text-[11px] text-muted">
                 <tr>
-                  <th scope="col" className="px-3 py-2 font-bold">Driver</th>
-                  <th scope="col" className="px-3 py-2 font-bold">Branch</th>
-                  <th scope="col" className="px-3 py-2 font-bold">Vehicle</th>
-                  <th scope="col" className="px-3 py-2 font-bold">Status</th>
-                  <th scope="col" className="px-3 py-2 font-bold">Last location</th>
-                  <th scope="col" className="px-3 py-2 text-right font-bold">Score</th>
-                  <th scope="col" className="px-3 py-2"><span className="sr-only">Actions</span></th>
+                  <th scope="col" className="px-3 py-2 font-bold">{tr('Driver')}</th>
+                  <th scope="col" className="px-3 py-2 font-bold">{tr('Branch')}</th>
+                  <th scope="col" className="px-3 py-2 font-bold">{tr('Vehicle')}</th>
+                  <th scope="col" className="px-3 py-2 font-bold">{tr('Status')}</th>
+                  <th scope="col" className="px-3 py-2 font-bold">{tr('Last location')}</th>
+                  <th scope="col" className="px-3 py-2 text-right font-bold">{tr('Score')}</th>
+                  <th scope="col" className="px-3 py-2"><span className="sr-only">{tr('Actions')}</span></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
@@ -265,7 +266,7 @@ function DriversPage() {
                               className="inline-flex items-center gap-1 font-semibold text-brand hover:underline"
                             >
                               <MapPin className="size-3.5" aria-hidden="true" />
-                              View on map
+                              {tr('View on map')}
                             </a>
                             {formatSeen(driver.locationUpdatedAt) && (
                               <p className="text-[11px] text-muted">{formatSeen(driver.locationUpdatedAt)}</p>

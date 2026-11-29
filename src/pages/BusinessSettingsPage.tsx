@@ -24,6 +24,7 @@ import type { AppConfig, AppConfigChanges, ConfigChannel, DomainStatus, TenantCo
 import { useGetTenantDropdownQuery } from '../services/tenantApi'
 import { describeError } from '../utils/apiReasons'
 import { logoProblem } from '../utils/logo'
+import { tr } from '../utils/settings'
 
 type NumericKey = 'pointsPerXaf' | 'xafPerPoint' | 'loyaltySilverMin' | 'loyaltyGoldMin' | 'loyaltyPlatinumMin' | 'vipSpendThreshold'
 
@@ -130,7 +131,7 @@ function ConfigurationPanel({ tenantId, onToast }: { tenantId: string; onToast: 
   }
 
   return (
-    <Panel title="Business Settings" subtitle="Branding, defaults and the channels your business uses" icon={Palette}>
+    <Panel title={tr('Business Settings')} subtitle={tr('Branding, defaults and the channels your business uses')} icon={Palette}>
       {isLoading ? (
         <div className="h-48 animate-pulse rounded-md bg-field" aria-busy="true">
           <p className="sr-only" role="status">Loading settings…</p>
@@ -139,10 +140,10 @@ function ConfigurationPanel({ tenantId, onToast }: { tenantId: string; onToast: 
         <div className="space-y-3">
           {missing && <p className="rounded-lg bg-field p-3 text-xs text-muted">This business hasn’t been configured yet. Saving creates its settings.</p>}
           <div className="grid gap-3 sm:grid-cols-2">
-            <Field id="cfg-color" label="Brand colour">
+            <Field id="cfg-color" label={tr('Brand colour')}>
               <div className="flex items-center gap-2">
                 <input id="cfg-color" type="color" value={form.primaryColor || '#2a78d6'} onChange={(event) => patch({ primaryColor: event.target.value })} className="h-9 w-12 rounded-md bg-field p-1" />
-                <input aria-label="Brand colour code" value={form.primaryColor} onChange={(event) => patch({ primaryColor: event.target.value })} className={`${fieldClass} font-mono`} />
+                <input aria-label={tr('Brand colour code')} value={form.primaryColor} onChange={(event) => patch({ primaryColor: event.target.value })} className={`${fieldClass} font-mono`} />
               </div>
             </Field>
             {missing ? (
@@ -157,20 +158,20 @@ function ConfigurationPanel({ tenantId, onToast }: { tenantId: string; onToast: 
                 onChoose={(file) => void handleLogo(file)}
               />
             )}
-            <Field id="cfg-currency" label="Currency">
+            <Field id="cfg-currency" label={tr('Currency')}>
               <input id="cfg-currency" value={form.defaultCurrency} onChange={(event) => patch({ defaultCurrency: event.target.value.toUpperCase() })} className={fieldClass} />
             </Field>
-            <Field id="cfg-language" label="Language">
+            <Field id="cfg-language" label={tr('Language')}>
               <select id="cfg-language" value={form.defaultLanguage} onChange={(event) => patch({ defaultLanguage: event.target.value })} className={fieldClass}>
-                <option value="en">English</option>
-                <option value="fr">Français</option>
+                <option value="en">{tr('English')}</option>
+                <option value="fr">{tr('Français')}</option>
               </select>
             </Field>
-            <Field id="cfg-timezone" label="Time zone">
-              <input id="cfg-timezone" value={form.defaultTimezone} onChange={(event) => patch({ defaultTimezone: event.target.value })} placeholder="Africa/Douala" className={fieldClass} />
+            <Field id="cfg-timezone" label={tr('Time zone')}>
+              <input id="cfg-timezone" value={form.defaultTimezone} onChange={(event) => patch({ defaultTimezone: event.target.value })} placeholder={tr('Africa/Douala')} className={fieldClass} />
             </Field>
             <fieldset>
-              <legend className={labelClass}>Notification channels</legend>
+              <legend className={labelClass}>{tr('Notification channels')}</legend>
               <div className="flex flex-wrap gap-4 pt-1.5">
                 {CHANNELS.map(({ id, label }) => (
                   <label key={id} className="flex items-center gap-2 text-xs font-semibold text-ink">
@@ -192,7 +193,7 @@ function ConfigurationPanel({ tenantId, onToast }: { tenantId: string; onToast: 
               </div>
             </fieldset>
           </div>
-          <Field id="cfg-receipt" label="Receipt template">
+          <Field id="cfg-receipt" label={tr('Receipt template')}>
             <textarea id="cfg-receipt" rows={3} value={form.receiptTemplate} onChange={(event) => patch({ receiptTemplate: event.target.value })} className={`${fieldClass} h-auto py-2`} />
           </Field>
           <fieldset>
@@ -217,7 +218,7 @@ function ConfigurationPanel({ tenantId, onToast }: { tenantId: string; onToast: 
           <div className="flex justify-end gap-2">
             {draft && (
               <button type="button" onClick={() => setDraft(null)} className={secondaryButton}>
-                Discard
+                {tr('Discard')}
               </button>
             )}
             <button type="button" onClick={() => void handleSave()} disabled={!draft || creating || updating || problem !== null} className={primaryButton}>
@@ -251,8 +252,8 @@ function DomainsPanel({ tenantId, onToast }: { tenantId: string; onToast: (messa
 
   return (
     <Panel
-      title="Domains"
-      subtitle="Where customers and staff reach your business"
+      title={tr('Domains')}
+      subtitle={tr('Where customers and staff reach your business')}
       icon={Globe}
       action={
         !hasPlatform && (
@@ -317,7 +318,7 @@ function DomainsPanel({ tenantId, onToast }: { tenantId: string; onToast: (messa
       >
         <div className="min-w-56 flex-1">
           <label htmlFor="domain-host" className={labelClass}>
-            Use your own domain
+            {tr('Use your own domain')}
           </label>
           <input id="domain-host" value={hostname} onChange={(event) => setHostname(event.target.value)} placeholder="laundry.example.com" className={fieldClass} />
         </div>
@@ -368,31 +369,31 @@ function AppConfigPanel({ config, onToast }: { config: AppConfig; onToast: (mess
   }
 
   return (
-    <Panel title="Platform Mail & SMS" subtitle="The account the platform sends from. Platform admins only" icon={Mail}>
+    <Panel title={tr('Platform Mail & SMS')} subtitle={tr('The account the platform sends from. Platform admins only')} icon={Mail}>
       <div className="grid gap-3 sm:grid-cols-2">
-        <Field id="app-email" label="Mail account">
+        <Field id="app-email" label={tr('Mail account')}>
           <input id="app-email" value={draft.email} onChange={(event) => set('email', event.target.value)} className={fieldClass} />
         </Field>
-        <Field id="app-password" label="Mail password">
-          <input id="app-password" type="password" autoComplete="new-password" placeholder="Leave blank to keep it" value={draft.emailPassword} onChange={(event) => set('emailPassword', event.target.value)} className={fieldClass} />
+        <Field id="app-password" label={tr('Mail password')}>
+          <input id="app-password" type="password" autoComplete="new-password" placeholder={tr('Leave blank to keep it')} value={draft.emailPassword} onChange={(event) => set('emailPassword', event.target.value)} className={fieldClass} />
         </Field>
-        <Field id="app-host" label="Mail server">
+        <Field id="app-host" label={tr('Mail server')}>
           <input id="app-host" value={draft.host} onChange={(event) => set('host', event.target.value)} className={fieldClass} />
         </Field>
-        <Field id="app-port" label="Port">
+        <Field id="app-port" label={tr('Port')}>
           <input id="app-port" type="number" inputMode="numeric" value={draft.port} onChange={(event) => set('port', event.target.value)} className={fieldClass} />
         </Field>
-        <Field id="app-from" label="Sender address">
+        <Field id="app-from" label={tr('Sender address')}>
           <input id="app-from" value={draft.appEmail} onChange={(event) => set('appEmail', event.target.value)} className={fieldClass} />
         </Field>
-        <Field id="app-otp" label="One-time code validity (minutes)">
+        <Field id="app-otp" label={tr('One-time code validity (minutes)')}>
           <input id="app-otp" type="number" inputMode="numeric" value={draft.optExpiryTime} onChange={(event) => set('optExpiryTime', event.target.value)} className={fieldClass} />
         </Field>
-        <Field id="app-sms-public" label="SMS public key">
+        <Field id="app-sms-public" label={tr('SMS public key')}>
           <input id="app-sms-public" value={draft.smsPublicKey} onChange={(event) => set('smsPublicKey', event.target.value)} className={fieldClass} />
         </Field>
-        <Field id="app-sms-private" label="SMS private key">
-          <input id="app-sms-private" type="password" autoComplete="new-password" placeholder="Leave blank to keep it" value={draft.smsPrivateKey} onChange={(event) => set('smsPrivateKey', event.target.value)} className={fieldClass} />
+        <Field id="app-sms-private" label={tr('SMS private key')}>
+          <input id="app-sms-private" type="password" autoComplete="new-password" placeholder={tr('Leave blank to keep it')} value={draft.smsPrivateKey} onChange={(event) => set('smsPrivateKey', event.target.value)} className={fieldClass} />
         </Field>
       </div>
       <div className="mt-3 flex justify-end">
@@ -424,7 +425,7 @@ function BusinessSettingsPage() {
     <>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-ink">Business Settings</h1>
+          <h1 className="text-xl font-bold text-ink">{tr('Business Settings')}</h1>
           <p className="text-xs text-muted">How your business looks, where it lives online, and what it sends.</p>
         </div>
         {isPlatformAdmin && (tenants.data?.length ?? 0) > 1 && (

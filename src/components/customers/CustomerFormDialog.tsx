@@ -19,6 +19,7 @@ import { fieldClass, primaryButton, secondaryButton, sectionTitle } from '../ord
 import FormAlert from '../ui/FormAlert'
 import FormField from '../ui/FormField'
 import Modal from '../ui/Modal'
+import { tr } from '../../utils/settings'
 
 const FORM_ID = 'customer-form'
 
@@ -252,7 +253,7 @@ function CustomerFormDialog({
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           {!customer && (
             <button
@@ -262,7 +263,7 @@ function CustomerFormDialog({
               disabled={!valid || isSubmitting}
               className={secondaryButton}
             >
-              Save & Create Order
+              {tr('Save & Create Order')}
             </button>
           )}
           <button
@@ -280,17 +281,17 @@ function CustomerFormDialog({
       <form id={FORM_ID} onSubmit={handleSubmit(onValid)} className="space-y-5">
         {error && <FormAlert>{error}</FormAlert>}
         <section>
-          <h3 className={sectionTitle}>Basic information</h3>
+          <h3 className={sectionTitle}>{tr('Basic information')}</h3>
           <div className="mt-2 grid gap-3 sm:grid-cols-2">
-            <FormField label="Customer type" htmlFor="customer-kind">
+            <FormField label={tr('Customer type')} htmlFor="customer-kind">
               <select id="customer-kind" {...register('kind')} className={fieldClass}>
-                <option value="individual">Individual</option>
-                <option value="corporate">Corporate</option>
+                <option value="individual">{tr('Individual')}</option>
+                <option value="corporate">{tr('Corporate')}</option>
               </select>
             </FormField>
             {kind === 'corporate' ? (
               <>
-                <FormField label="Company name" htmlFor="customer-company">
+                <FormField label={tr('Company name')} htmlFor="customer-company">
                   <input
                     id="customer-company"
                     required
@@ -299,7 +300,7 @@ function CustomerFormDialog({
                     className={fieldClass}
                   />
                 </FormField>
-                <FormField label="Contact person" htmlFor="customer-contact">
+                <FormField label={tr('Contact person')} htmlFor="customer-contact">
                   <input
                     id="customer-contact"
                     autoComplete="off"
@@ -307,7 +308,7 @@ function CustomerFormDialog({
                     className={fieldClass}
                   />
                 </FormField>
-                <FormField label="Tax / business ID" htmlFor="customer-tax">
+                <FormField label={tr('Tax / business ID')} htmlFor="customer-tax">
                   <input
                     id="customer-tax"
                     autoComplete="off"
@@ -315,14 +316,14 @@ function CustomerFormDialog({
                     className={fieldClass}
                   />
                 </FormField>
-                <FormField label="Payment terms" htmlFor="customer-terms">
+                <FormField label={tr('Payment terms')} htmlFor="customer-terms">
                   <select id="customer-terms" {...register('terms')} className={fieldClass}>
                     {['Due on receipt', 'Net 15', 'Net 30'].map((option) => (
                       <option key={option}>{option}</option>
                     ))}
                   </select>
                 </FormField>
-                <FormField label="Credit limit (XAF)" htmlFor="customer-credit">
+                <FormField label={tr('Credit limit (XAF)')} htmlFor="customer-credit">
                   <input
                     id="customer-credit"
                     type="number"
@@ -336,7 +337,7 @@ function CustomerFormDialog({
             ) : (
               <>
                 <span className="max-sm:hidden" />
-                <FormField label="First name" htmlFor="customer-first-name">
+                <FormField label={tr('First name')} htmlFor="customer-first-name">
                   <input
                     id="customer-first-name"
                     required
@@ -345,7 +346,7 @@ function CustomerFormDialog({
                     className={fieldClass}
                   />
                 </FormField>
-                <FormField label="Last name" htmlFor="customer-last-name">
+                <FormField label={tr('Last name')} htmlFor="customer-last-name">
                   <input
                     id="customer-last-name"
                     autoComplete="off"
@@ -355,18 +356,18 @@ function CustomerFormDialog({
                 </FormField>
               </>
             )}
-            <FormField label="Phone number" htmlFor="customer-phone">
+            <FormField label={tr('Phone number')} htmlFor="customer-phone">
               <input
                 id="customer-phone"
                 type="tel"
                 required
                 autoComplete="off"
-                placeholder="+237 6XX XXX XXX"
+                placeholder={tr('+237 6XX XXX XXX')}
                 {...register('phone')}
                 className={fieldClass}
               />
             </FormField>
-            <FormField label="Email (optional)" htmlFor="customer-email">
+            <FormField label={tr('Email (optional)')} htmlFor="customer-email">
               <input
                 id="customer-email"
                 type="email"
@@ -379,17 +380,17 @@ function CustomerFormDialog({
         </section>
 
         <section>
-          <h3 className={sectionTitle}>Account</h3>
+          <h3 className={sectionTitle}>{tr('Account')}</h3>
           <div className="mt-2 grid gap-3 sm:grid-cols-2">
             <FormField
-              label="Branch"
+              label={tr('Branch')}
               htmlFor="customer-branch"
               hint={branchNames.isError ? 'Couldn’t load your branches.' : undefined}
             >
               <select id="customer-branch" {...register('branch')} className={fieldClass}>
                 {branchNames.isLoading && <option value="">Loading branches…</option>}
                 {!branchNames.isLoading && branchNames.names.length === 0 && (
-                  <option value="">No branches</option>
+                  <option value="">{tr('No branches')}</option>
                 )}
                 {branchNames.names.map((option) => (
                   <option key={option}>{option}</option>
@@ -400,7 +401,7 @@ function CustomerFormDialog({
                 )}
               </select>
             </FormField>
-            <FormField label="Referral source (optional)" htmlFor="customer-referral" hint="How they heard about you">
+            <FormField label={tr('Referral source (optional)')} htmlFor="customer-referral" hint={tr('How they heard about you')}>
               <input
                 id="customer-referral"
                 list="customer-referral-options"
@@ -414,7 +415,7 @@ function CustomerFormDialog({
                 ))}
               </datalist>
             </FormField>
-            <FormField label="Customer status" htmlFor="customer-status">
+            <FormField label={tr('Customer status')} htmlFor="customer-status">
               <select id="customer-status" {...register('status')} className={fieldClass}>
                 {CUSTOMER_STATUSES.filter(
                   ({ id }) => id !== 'suspended' || canManage,
@@ -429,57 +430,57 @@ function CustomerFormDialog({
         </section>
 
         <section>
-          <h3 className={sectionTitle}>Address</h3>
+          <h3 className={sectionTitle}>{tr('Address')}</h3>
           <div className="mt-2 grid gap-3 sm:grid-cols-2">
-            <FormField label="Address" htmlFor="customer-street" wide>
+            <FormField label={tr('Address')} htmlFor="customer-street" wide>
               <input id="customer-street" autoComplete="off" {...register('street')} className={fieldClass} />
             </FormField>
-            <FormField label="City" htmlFor="customer-city">
+            <FormField label={tr('City')} htmlFor="customer-city">
               <input id="customer-city" autoComplete="off" {...register('city')} className={fieldClass} />
             </FormField>
-            <FormField label="Region" htmlFor="customer-region">
+            <FormField label={tr('Region')} htmlFor="customer-region">
               <input id="customer-region" autoComplete="off" {...register('region')} className={fieldClass} />
             </FormField>
-            <FormField label="Landmark" htmlFor="customer-landmark" wide>
+            <FormField label={tr('Landmark')} htmlFor="customer-landmark" wide>
               <input id="customer-landmark" autoComplete="off" {...register('landmark')} className={fieldClass} />
             </FormField>
           </div>
         </section>
 
         <section>
-          <h3 className={sectionTitle}>Preferences</h3>
+          <h3 className={sectionTitle}>{tr('Preferences')}</h3>
           <div className="mt-2 grid gap-3 sm:grid-cols-2">
-            <FormField label="Preferred service" htmlFor="customer-service">
+            <FormField label={tr('Preferred service')} htmlFor="customer-service">
               <select id="customer-service" {...register('service')} className={fieldClass}>
                 {SERVICES.map((option) => (
                   <option key={option}>{option}</option>
                 ))}
               </select>
             </FormField>
-            <FormField label="Preferred handover" htmlFor="customer-method">
+            <FormField label={tr('Preferred handover')} htmlFor="customer-method">
               <select id="customer-method" {...register('method')} className={fieldClass}>
-                <option value="pickup">Customer pickup</option>
-                <option value="delivery">Delivery</option>
+                <option value="pickup">{tr('Customer pickup')}</option>
+                <option value="delivery">{tr('Delivery')}</option>
               </select>
             </FormField>
-            <FormField label="Detergent" htmlFor="customer-detergent">
+            <FormField label={tr('Detergent')} htmlFor="customer-detergent">
               <select id="customer-detergent" {...register('detergent')} className={fieldClass}>
                 {LAUNDRY_OPTIONS.detergent.map((option) => (
                   <option key={option}>{option}</option>
                 ))}
               </select>
             </FormField>
-            <FormField label="Fabric softener" htmlFor="customer-softener">
+            <FormField label={tr('Fabric softener')} htmlFor="customer-softener">
               <select id="customer-softener" {...register('softener')} className={fieldClass}>
                 {LAUNDRY_OPTIONS.softener.map((option) => (
                   <option key={option}>{option}</option>
                 ))}
               </select>
             </FormField>
-            <FormField label="Special laundry instructions" htmlFor="customer-instructions" wide>
+            <FormField label={tr('Special laundry instructions')} htmlFor="customer-instructions" wide>
               <input
                 id="customer-instructions"
-                placeholder="e.g. Do not use bleach."
+                placeholder={tr('e.g. Do not use bleach.')}
                 {...register('instructions')}
                 className={fieldClass}
               />
@@ -488,7 +489,7 @@ function CustomerFormDialog({
         </section>
 
         <fieldset>
-          <legend className={sectionTitle}>Communication</legend>
+          <legend className={sectionTitle}>{tr('Communication')}</legend>
           <p className="mt-1 text-[11px] text-muted">Preferred channel for order updates and receipts</p>
           <div className="mt-2 grid gap-2 sm:grid-cols-3">
             {CHANNELS.map(({ value, label }) => (
@@ -517,7 +518,7 @@ function CustomerFormDialog({
         </fieldset>
 
         <fieldset>
-          <legend className={sectionTitle}>Tags</legend>
+          <legend className={sectionTitle}>{tr('Tags')}</legend>
           <Controller
             control={control}
             name="tags"
@@ -553,7 +554,7 @@ function CustomerFormDialog({
         </fieldset>
 
         {!customer && (
-          <FormField label="Notes" htmlFor="customer-note">
+          <FormField label={tr('Notes')} htmlFor="customer-note">
             <textarea
               id="customer-note"
               rows={2}

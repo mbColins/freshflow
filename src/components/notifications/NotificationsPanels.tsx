@@ -17,6 +17,7 @@ import { describeRule, formatStamp, getCategory } from '../../utils/notification
 import { fieldClass, iconButton, primaryButton, secondaryButton } from '../orders/styles'
 import Badge from '../ui/Badge'
 import Panel, { PanelEmpty } from '../ui/Panel'
+import { tr } from '../../utils/settings'
 
 const headClass = 'text-[10px] font-bold tracking-wider text-muted uppercase'
 
@@ -56,14 +57,14 @@ export function RulesPanel({
   const active = rules.filter((rule) => rule.active).length
   return (
     <Panel
-      title="Automation Rules"
+      title={tr('Automation Rules')}
       subtitle={`${active} of ${rules.length} rules active. They describe what should be sent when something happens.`}
       icon={Zap}
       action={
         canManage && (
           <button type="button" onClick={onCreate} className={primaryButton}>
             <Plus className="size-4" aria-hidden="true" />
-            New Rule
+            {tr('New Rule')}
           </button>
         )
       }
@@ -100,7 +101,7 @@ export function RulesPanel({
               {canManage && (
                 <div className="flex shrink-0 flex-col items-end gap-2">
                   <Switch label={`${rule.name} rule active`} checked={rule.active} onChange={() => onToggle(rule)} />
-                  <button type="button" aria-label={`Edit ${rule.name}`} title="Edit" onClick={() => onEdit(rule.id)} className={iconButton}>
+                  <button type="button" aria-label={`Edit ${rule.name}`} title={tr('Edit')} onClick={() => onEdit(rule.id)} className={iconButton}>
                     <Pencil className="size-3.5" aria-hidden="true" />
                   </button>
                 </div>
@@ -140,14 +141,14 @@ export function TemplatesPanel({
 }) {
   return (
     <Panel
-      title="Message Templates"
+      title={tr('Message Templates')}
       subtitle="Reusable wording with variables such as {{customerName}}"
       icon={FileText}
       action={
         canManage && (
           <button type="button" onClick={onCreate} className={secondaryButton}>
             <Plus className="size-4 text-muted" aria-hidden="true" />
-            New Template
+            {tr('New Template')}
           </button>
         )
       }
@@ -157,7 +158,7 @@ export function TemplatesPanel({
       ) : failed ? (
         <div role="alert" className="flex flex-col items-start gap-2 text-xs text-muted">
           <p>The templates couldn’t be loaded.</p>
-          <button type="button" onClick={onRetry} className={`${secondaryButton} h-7`}>Try Again</button>
+          <button type="button" onClick={onRetry} className={`${secondaryButton} h-7`}>{tr('Try Again')}</button>
         </div>
       ) : templates.length === 0 ? (
         <PanelEmpty>No templates yet. Create one to reuse its wording.</PanelEmpty>
@@ -166,13 +167,13 @@ export function TemplatesPanel({
           <table className="w-full min-w-[640px] text-left text-xs">
             <thead className={headClass}>
               <tr>
-                <th scope="col" className="py-2 pr-3">Template</th>
-                <th scope="col" className="py-2 pr-3">Category</th>
-                <th scope="col" className="py-2 pr-3">Channel</th>
-                <th scope="col" className="py-2 pr-3">Language</th>
-                <th scope="col" className="py-2 pr-3">Status</th>
-                <th scope="col" className="py-2 pr-3">Updated</th>
-                {canManage && <th scope="col" className="py-2 text-right"><span className="sr-only">Actions</span></th>}
+                <th scope="col" className="py-2 pr-3">{tr('Template')}</th>
+                <th scope="col" className="py-2 pr-3">{tr('Category')}</th>
+                <th scope="col" className="py-2 pr-3">{tr('Channel')}</th>
+                <th scope="col" className="py-2 pr-3">{tr('Language')}</th>
+                <th scope="col" className="py-2 pr-3">{tr('Status')}</th>
+                <th scope="col" className="py-2 pr-3">{tr('Updated')}</th>
+                {canManage && <th scope="col" className="py-2 text-right"><span className="sr-only">{tr('Actions')}</span></th>}
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
@@ -190,7 +191,7 @@ export function TemplatesPanel({
                   {canManage && (
                     <td className="py-2 text-right whitespace-nowrap">
                       <span className="inline-flex gap-1.5">
-                        <button type="button" onClick={() => onEdit(template.id)} className={`${secondaryButton} h-7`}>Edit</button>
+                        <button type="button" onClick={() => onEdit(template.id)} className={`${secondaryButton} h-7`}>{tr('Edit')}</button>
                         <button type="button" onClick={() => onToggle(template)} className={`${secondaryButton} h-7`}>{template.active ? 'Disable' : 'Enable'}</button>
                       </span>
                     </td>
@@ -216,7 +217,7 @@ export function NotificationAnalytics({ notifications }: { notifications: AppNot
   const topType = Math.max(...types.map(({ count }) => count), 1)
   return (
     <div className="grid gap-4 lg:grid-cols-2">
-      <Panel title="Channel Performance" subtitle="Messages sent in the last 30 days, with the share delivered" icon={BarChart3}>
+      <Panel title={tr('Channel Performance')} subtitle={tr('Messages sent in the last 30 days, with the share delivered')} icon={BarChart3}>
         <ul className="space-y-2">
           {[...channelStats].sort((a, b) => b.sent - a.sent).map((stats) => (
             <li key={stats.channel} className="grid grid-cols-[5rem_1fr_7.5rem] items-center gap-2 text-xs" title={`${stats.channel}: ${stats.sent} sent, ${stats.delivered} delivered, ${stats.failed} failed`}>
@@ -232,7 +233,7 @@ export function NotificationAnalytics({ notifications }: { notifications: AppNot
           ))}
         </ul>
       </Panel>
-      <Panel title="Notifications by Type" subtitle="What is generating alerts in the inbox right now">
+      <Panel title={tr('Notifications by Type')} subtitle={tr('What is generating alerts in the inbox right now')}>
         {types.length === 0 ? (
           <PanelEmpty>Nothing in the inbox.</PanelEmpty>
         ) : (
@@ -282,12 +283,12 @@ export function PreferencesPanel({
   return (
     <div className="grid gap-4 lg:grid-cols-3">
       <div className="min-w-0 lg:col-span-2">
-        <Panel title="Who Gets Which Alerts" subtitle="Tick the alert types each role receives" icon={SlidersHorizontal}>
+        <Panel title={tr('Who Gets Which Alerts')} subtitle={tr('Tick the alert types each role receives')} icon={SlidersHorizontal}>
           <div className="relative overflow-x-auto">
             <table className="w-full min-w-[640px] text-left text-xs">
               <thead className={headClass}>
                 <tr>
-                  <th scope="col" className="py-2 pr-3">Role</th>
+                  <th scope="col" className="py-2 pr-3">{tr('Role')}</th>
                   {CATEGORIES.map(({ value, label }) => (
                     <th key={value} scope="col" className="px-1 py-2 text-center font-bold normal-case">{label.replace('Laundry ', '').replace('Pickup & ', '')}</th>
                   ))}
@@ -316,16 +317,16 @@ export function PreferencesPanel({
           </div>
         </Panel>
       </div>
-      <Panel title="Quiet Hours" icon={Moon}>
+      <Panel title={tr('Quiet Hours')} icon={Moon}>
         <div className="space-y-3">
           <div className="flex items-center justify-between gap-3">
             <p className="text-xs text-ink">Hold non-critical notifications overnight</p>
             <Switch label="Quiet hours" checked={quiet.enabled} disabled={!canManage} onChange={(enabled) => setQuiet({ enabled })} />
           </div>
           <div className="flex items-center gap-2 text-xs text-muted">
-            <input type="time" aria-label="Quiet hours start" value={quiet.from} disabled={!canManage || !quiet.enabled} onChange={(event) => setQuiet({ from: event.target.value })} className={`${fieldClass} w-28! disabled:opacity-60`} />
+            <input type="time" aria-label={tr('Quiet hours start')} value={quiet.from} disabled={!canManage || !quiet.enabled} onChange={(event) => setQuiet({ from: event.target.value })} className={`${fieldClass} w-28! disabled:opacity-60`} />
             to
-            <input type="time" aria-label="Quiet hours end" value={quiet.to} disabled={!canManage || !quiet.enabled} onChange={(event) => setQuiet({ to: event.target.value })} className={`${fieldClass} w-28! disabled:opacity-60`} />
+            <input type="time" aria-label={tr('Quiet hours end')} value={quiet.to} disabled={!canManage || !quiet.enabled} onChange={(event) => setQuiet({ to: event.target.value })} className={`${fieldClass} w-28! disabled:opacity-60`} />
           </div>
           <p className="text-[11px] text-muted">
             Critical alerts, payment failures, security alerts and machine failures are always sent straight away.
@@ -340,7 +341,7 @@ export function PreferencesPanel({
 
 export function ActivityLogPanel({ log }: { log: NotificationLogEntry[] }) {
   return (
-    <Panel title="Activity Log" subtitle="Who changed or sent what" icon={History}>
+    <Panel title={tr('Activity Log')} subtitle={tr('Who changed or sent what')} icon={History}>
       {log.length === 0 ? (
         <PanelEmpty>No activity recorded.</PanelEmpty>
       ) : (
@@ -348,10 +349,10 @@ export function ActivityLogPanel({ log }: { log: NotificationLogEntry[] }) {
           <table className="w-full min-w-[520px] text-left text-xs">
             <thead className={`${headClass} sticky top-0 bg-white`}>
               <tr>
-                <th scope="col" className="py-2 pr-3">When</th>
-                <th scope="col" className="py-2 pr-3">User</th>
-                <th scope="col" className="py-2 pr-3">Action</th>
-                <th scope="col" className="py-2">Detail</th>
+                <th scope="col" className="py-2 pr-3">{tr('When')}</th>
+                <th scope="col" className="py-2 pr-3">{tr('User')}</th>
+                <th scope="col" className="py-2 pr-3">{tr('Action')}</th>
+                <th scope="col" className="py-2">{tr('Detail')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">

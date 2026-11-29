@@ -1,0 +1,41 @@
+- main [ref=f2e3]:
+  - complementary [ref=f2e4]:
+    - generic [ref=f2e5]:
+      - generic [ref=f2e6]: Secure account recovery
+      - heading "Récupération rapide pour les opérateurs." [level=1] [ref=f2e10]
+      - paragraph [ref=f2e11]: Reset your master security credentials or request hardware key re-pairing to resume laundry bay shift operations without downtime.
+    - generic [ref=f2e12]:
+      - generic [ref=f2e13]:
+        - paragraph [ref=f2e14]: Support & Dispatch Protocols
+        - generic [ref=f2e15]: Dispatch online
+      - list [ref=f2e17]:
+        - listitem [ref=f2e18]:
+          - generic [ref=f2e23]: Central Helpdesk Ext. 402
+        - listitem [ref=f2e24]: Authorized Supervisor Override Available
+        - listitem [ref=f2e28]:
+          - generic [ref=f2e32]: "SLA Response: Immediate (< 2 mins)"
+    - paragraph [ref=f2e34]: Encrypted recovery token linked to operator NFC badge ID
+  - generic [ref=f2e38]:
+    - generic [ref=f2e39]:
+      - generic [ref=f2e46]:
+        - heading "Réinitialiser votre mot de passe" [level=2] [ref=f2e47]
+        - paragraph [ref=f2e48]: Récupération de compte FreshFlow
+      - generic [ref=f2e49]: "Terminal #402"
+    - paragraph [ref=f2e51]: Enter your verified operator email to receive a password reset otp.
+    - generic [ref=f2e52]:
+      - generic [ref=f2e53]:
+        - text: E-mail
+        - textbox "E-mail" [ref=f2e55]:
+          - /placeholder: ex. nom.operateur@freshflow.io
+        - paragraph [ref=f2e56]: You will receive a one-time code (OTP) at the email address you provide, to reset your password.
+      - button "Send Reset OTP & Instructions" [ref=f2e61]
+      - generic [ref=f2e64]:
+        - link "Retour à la connexion" [ref=f2e65] [cursor=pointer]:
+          - /url: /login
+        - generic [ref=f2e68]: Step 1 of 3
+    - generic [ref=f2e69]:
+      - paragraph [ref=f2e73]: Need urgent on-premise override? Call Dispatch (Ext. 402)
+      - button "Poste" [ref=f2e74]
+    - generic [ref=f2e78]:
+      - paragraph [ref=f2e79]: 256-bit SSL Hardware Encryption Active
+      - paragraph

@@ -20,6 +20,7 @@ import Modal from '../ui/Modal'
 import { StaffStatusBadge, WorkloadBar } from './StaffBits'
 import { AttendanceHistorySection, TasksSection, TrainingSection } from './StaffDrawerData'
 import { DetailBox } from '../ui/Details'
+import { tr } from '../../utils/settings'
 
 type Tab = 'overview' | 'work' | 'performance' | 'skills' | 'permissions' | 'activity' | 'pay'
 
@@ -79,7 +80,7 @@ function StaffDrawer({
       }
       footer={
         <button type="button" onClick={onClose} className={secondaryButton}>
-          Close Drawer
+          {tr('Close Drawer')}
         </button>
       }
     >
@@ -90,7 +91,7 @@ function StaffDrawer({
               <>
                 <button type="button" onClick={() => onAssign(member.id)} className={primaryButton}>
                   <ClipboardList className="size-4" aria-hidden="true" />
-                  Assign Work
+                  {tr('Assign Work')}
                 </button>
                 <button
                   type="button"
@@ -98,7 +99,7 @@ function StaffDrawer({
                   className={secondaryButton}
                 >
                   <Clock className="size-4 text-muted" aria-hidden="true" />
-                  Attendance
+                  {tr('Attendance')}
                 </button>
               </>
             )}
@@ -107,7 +108,7 @@ function StaffDrawer({
               className={secondaryButton}
             >
               <Phone className="size-4 text-muted" aria-hidden="true" />
-              Call
+              {tr('Call')}
             </a>
             {permissions.manage && (
               <button
@@ -124,7 +125,7 @@ function StaffDrawer({
                 onClick={() => onDelete(member.id)}
                 className={`${secondaryButton} text-danger`}
               >
-                Delete Account
+                {tr('Delete Account')}
               </button>
             )}
           </div>
@@ -149,7 +150,7 @@ function StaffDrawer({
 
           <div
             role="tablist"
-            aria-label="Staff profile sections"
+            aria-label={tr('Staff profile sections')}
             className="flex gap-1 overflow-x-auto rounded-lg bg-field p-1"
           >
             {tabs.map(({ id, label }) => (
@@ -171,7 +172,7 @@ function StaffDrawer({
           {active === 'overview' && (
             <div className="space-y-4">
               <section>
-                <h3 className={sectionTitle}>Employment</h3>
+                <h3 className={sectionTitle}>{tr('Employment')}</h3>
                 <div className="mt-2">
                   <DetailBox
                     rows={[
@@ -186,7 +187,7 @@ function StaffDrawer({
                 </div>
               </section>
               <section>
-                <h3 className={sectionTitle}>Contact</h3>
+                <h3 className={sectionTitle}>{tr('Contact')}</h3>
                 <div className="mt-2">
                   <DetailBox
                     rows={[
@@ -204,7 +205,7 @@ function StaffDrawer({
           {active === 'work' && (
             <div className="space-y-4">
               <section>
-                <h3 className={sectionTitle}>Current work</h3>
+                <h3 className={sectionTitle}>{tr('Current work')}</h3>
                 <div className="mt-2 rounded-lg bg-field p-3 text-xs">
                   <p className="font-semibold text-ink">
                     {member.assignment || 'No work assigned.'}
@@ -220,7 +221,7 @@ function StaffDrawer({
                 </div>
               </section>
               <section>
-                <h3 className={sectionTitle}>Today’s workload</h3>
+                <h3 className={sectionTitle}>{tr('Today’s workload')}</h3>
                 <div className="mt-2 rounded-lg bg-white p-3 ring-1 ring-line">
                   <WorkloadBar member={member} />
                   <p className="mt-2 text-[11px] text-muted">
@@ -233,7 +234,7 @@ function StaffDrawer({
                 </div>
               </section>
               <section>
-                <h3 className={sectionTitle}>Shift & attendance today</h3>
+                <h3 className={sectionTitle}>{tr('Shift & attendance today')}</h3>
                 <div className="mt-2">
                   <DetailBox
                     rows={[
@@ -299,7 +300,7 @@ function StaffDrawer({
                 ))}
               </ul>
               <section>
-                <h3 className={sectionTitle}>Certification & training</h3>
+                <h3 className={sectionTitle}>{tr('Certification & training')}</h3>
                 <div className="mt-2">
                   <DetailBox
                     rows={[

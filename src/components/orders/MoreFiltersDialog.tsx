@@ -8,6 +8,7 @@ import {
   secondaryButton,
   sectionTitle,
 } from './styles'
+import { tr } from '../../utils/settings'
 
 type MoreFiltersDialogProps = {
   open: boolean
@@ -36,12 +37,12 @@ function MoreFiltersDialog({
     <Modal
       open={open}
       onClose={onClose}
-      title="Filters"
-      subtitle="Filters combine: an order must match all of them."
+      title={tr('Filters')}
+      subtitle={tr('Filters combine: an order must match all of them.')}
       footer={
         <>
           <button type="button" onClick={onReset} className={secondaryButton}>
-            Reset Filters
+            {tr('Reset Filters')}
           </button>
           <button type="button" onClick={onClose} className={primaryButton}>
             Show {resultCount} {resultCount === 1 ? 'order' : 'orders'}
@@ -51,7 +52,7 @@ function MoreFiltersDialog({
     >
       <div className="space-y-5">
         <section>
-          <h3 className={sectionTitle}>Order</h3>
+          <h3 className={sectionTitle}>{tr('Order')}</h3>
           <div className="mt-2 grid gap-2 sm:grid-cols-3">
             {select('status')}
             {select('due')}
@@ -60,7 +61,7 @@ function MoreFiltersDialog({
         </section>
 
         <section>
-          <h3 className={sectionTitle}>Customer</h3>
+          <h3 className={sectionTitle}>{tr('Customer')}</h3>
           <div className="mt-2 grid gap-2 sm:grid-cols-3">
             {select('customerType')}
           </div>
@@ -68,19 +69,19 @@ function MoreFiltersDialog({
 
         {showFinancials && (
           <section>
-            <h3 className={sectionTitle}>Financial</h3>
+            <h3 className={sectionTitle}>{tr('Financial')}</h3>
             <div className="mt-2 grid gap-2 sm:grid-cols-3">
               {select('payment')}
               <div>
                 <label htmlFor="filter-min-amount" className="sr-only">
-                  Minimum amount (XAF)
+                  {tr('Minimum amount (XAF)')}
                 </label>
                 <input
                   id="filter-min-amount"
                   type="number"
                   min="0"
                   inputMode="numeric"
-                  placeholder="Min amount (XAF)"
+                  placeholder={tr('Min amount (XAF)')}
                   value={filters.minAmount}
                   onChange={(event) =>
                     onChange({ minAmount: event.target.value })
@@ -90,14 +91,14 @@ function MoreFiltersDialog({
               </div>
               <div>
                 <label htmlFor="filter-max-amount" className="sr-only">
-                  Maximum amount (XAF)
+                  {tr('Maximum amount (XAF)')}
                 </label>
                 <input
                   id="filter-max-amount"
                   type="number"
                   min="0"
                   inputMode="numeric"
-                  placeholder="Max amount (XAF)"
+                  placeholder={tr('Max amount (XAF)')}
                   value={filters.maxAmount}
                   onChange={(event) =>
                     onChange({ maxAmount: event.target.value })
@@ -110,7 +111,7 @@ function MoreFiltersDialog({
         )}
 
         <section>
-          <h3 className={sectionTitle}>Operations</h3>
+          <h3 className={sectionTitle}>{tr('Operations')}</h3>
           <div className="mt-2 grid gap-2 sm:grid-cols-3">
             {select('service')}
             {select('staff')}
@@ -118,7 +119,7 @@ function MoreFiltersDialog({
         </section>
 
         <section>
-          <h3 className={sectionTitle}>Logistics & branch</h3>
+          <h3 className={sectionTitle}>{tr('Logistics & branch')}</h3>
           <div className="mt-2 grid gap-2 sm:grid-cols-3">
             {select('method')}
             {select('branch')}

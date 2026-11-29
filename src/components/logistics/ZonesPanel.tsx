@@ -10,6 +10,7 @@ import { isClosed } from '../../utils/logistics'
 import { formatXaf } from '../../utils/orders'
 import { fieldClass, secondaryButton } from '../orders/styles'
 import Panel, { PanelEmpty } from '../ui/Panel'
+import { tr } from '../../utils/settings'
 
 // A job belongs to a zone by its uuid; jobs read before the API sent one fall
 // back to the zone's name
@@ -37,12 +38,12 @@ export function ZonesTable({ jobs, className }: { jobs: DispatchJob[]; className
 
   return (
     <Panel
-      title="Delivery Zones"
+      title={tr('Delivery Zones')}
       subtitle={zones.length ? `${zones.length} ${zones.length === 1 ? 'zone' : 'zones'}` : undefined}
       className={className}
       action={
         <Link to="/pickup-delivery/zones" className="text-[11px] font-bold text-brand hover:underline">
-          Manage zones
+          {tr('Manage zones')}
         </Link>
       }
     >
@@ -60,7 +61,7 @@ export function ZonesTable({ jobs, className }: { jobs: DispatchJob[]; className
         <PanelEmpty>
           No delivery zones yet.{' '}
           <Link to="/pickup-delivery/zones" className="font-bold text-brand hover:underline">
-            Add one
+            {tr('Add one')}
           </Link>{' '}
           to set the fees for the neighborhoods you serve.
         </PanelEmpty>
@@ -69,13 +70,13 @@ export function ZonesTable({ jobs, className }: { jobs: DispatchJob[]; className
           <table className="w-full min-w-[620px] text-left text-xs">
             <thead>
               <tr className="text-[9px] font-bold tracking-wider text-muted uppercase">
-                <th scope="col" className="py-1.5 pr-3">Zone</th>
-                <th scope="col" className="py-1.5 pr-3 text-right">Active now</th>
-                <th scope="col" className="py-1.5 pr-3 text-right">Completed</th>
-                <th scope="col" className="py-1.5 pr-3 text-right">Failed</th>
-                <th scope="col" className="py-1.5 pr-3 text-right">Drivers</th>
-                <th scope="col" className="py-1.5 pr-3 text-right">Pickup fee</th>
-                <th scope="col" className="py-1.5 text-right">Delivery fee</th>
+                <th scope="col" className="py-1.5 pr-3">{tr('Zone')}</th>
+                <th scope="col" className="py-1.5 pr-3 text-right">{tr('Active now')}</th>
+                <th scope="col" className="py-1.5 pr-3 text-right">{tr('Completed')}</th>
+                <th scope="col" className="py-1.5 pr-3 text-right">{tr('Failed')}</th>
+                <th scope="col" className="py-1.5 pr-3 text-right">{tr('Drivers')}</th>
+                <th scope="col" className="py-1.5 pr-3 text-right">{tr('Pickup fee')}</th>
+                <th scope="col" className="py-1.5 text-right">{tr('Delivery fee')}</th>
               </tr>
             </thead>
             <tbody>
@@ -115,18 +116,18 @@ export function PricingPanel() {
 
   return (
       <Panel
-        title="Delivery Pricing"
+        title={tr('Delivery Pricing')}
         subtitle={branchName ? `${branchName} · added to the zone fee` : 'Added to the zone fee'}
         action={
           <Link to="/pickup-delivery/zones" className="text-[11px] font-bold text-brand hover:underline">
-            Edit
+            {tr('Edit')}
           </Link>
         }
       >
         {branches.length > 1 && (
           <div className="mb-2">
             <label htmlFor="pricing-branch" className="sr-only">
-              Branch
+              {tr('Branch')}
             </label>
             <select id="pricing-branch" value={branchId} onChange={(event) => setPicked(event.target.value)} className={fieldClass}>
               {branches.map(({ uuid, name }) => (

@@ -14,6 +14,7 @@ import useStaff from '../../hooks/useStaff'
 import type { Permissions } from '../../constants/orders'
 import type { FulfilmentMethod, OrderStatus } from '../../types/order'
 import Menu, { MenuItem } from '../ui/Menu'
+import { tr } from '../../utils/settings'
 
 const actionClass =
   'inline-flex h-8 items-center gap-1.5 rounded-md bg-white/10 px-2.5 text-[11px] font-semibold text-white transition hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none'
@@ -45,7 +46,7 @@ function BulkActionBar({
   return (
     <div
       role="region"
-      aria-label="Bulk actions"
+      aria-label={tr('Bulk actions')}
       className="flex flex-wrap items-center gap-2 rounded-xl bg-ink px-3 py-2.5 text-white"
     >
       <p className="mr-2 text-xs font-bold">
@@ -84,7 +85,7 @@ function BulkActionBar({
             className={actionClass}
           >
             <PackageCheck className="size-3.5" aria-hidden="true" />
-            Mark as Ready
+            {tr('Mark as Ready')}
           </button>
         </>
       )}
@@ -119,7 +120,7 @@ function BulkActionBar({
       {permissions.payments && (
         <button type="button" onClick={onMarkPaid} className={actionClass}>
           <CircleCheck className="size-3.5" aria-hidden="true" />
-          Mark as Paid
+          {tr('Mark as Paid')}
         </button>
       )}
 
@@ -131,7 +132,7 @@ function BulkActionBar({
             className={actionClass}
           >
             <CalendarClock className="size-3.5" aria-hidden="true" />
-            Schedule Pickup
+            {tr('Schedule Pickup')}
           </button>
           <button
             type="button"
@@ -139,14 +140,14 @@ function BulkActionBar({
             className={actionClass}
           >
             <Truck className="size-3.5" aria-hidden="true" />
-            Schedule Delivery
+            {tr('Schedule Delivery')}
           </button>
         </>
       )}
 
       <button type="button" onClick={onExport} className={actionClass}>
         <Download className="size-3.5" aria-hidden="true" />
-        Export
+        {tr('Export')}
       </button>
 
       {permissions.cancel && (
@@ -156,14 +157,14 @@ function BulkActionBar({
           className={`${actionClass} bg-danger/80 hover:bg-danger`}
         >
           <Ban className="size-3.5" aria-hidden="true" />
-          Cancel Orders
+          {tr('Cancel Orders')}
         </button>
       )}
 
       <button
         type="button"
         onClick={onClear}
-        aria-label="Clear selection"
+        aria-label={tr('Clear selection')}
         className={`${actionClass} ml-auto w-8 justify-center px-0`}
       >
         <X className="size-4" aria-hidden="true" />

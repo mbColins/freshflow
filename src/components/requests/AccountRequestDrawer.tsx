@@ -7,6 +7,7 @@ import { primaryButton, secondaryButton } from '../orders/styles'
 import Badge from '../ui/Badge'
 import { DetailBox, DrawerSection } from '../ui/Details'
 import Modal from '../ui/Modal'
+import { tr } from '../../utils/settings'
 
 const number = (value: number | null) => (value === null ? null : value.toLocaleString('en-US'))
 
@@ -45,11 +46,11 @@ function AccountRequestDrawer({
           <>
             <button type="button" onClick={onReject} className={secondaryButton}>
               <X className="size-4" aria-hidden="true" />
-              Reject
+              {tr('Reject')}
             </button>
             <button type="button" onClick={onApprove} className={primaryButton}>
               <Check className="size-4" aria-hidden="true" />
-              Approve
+              {tr('Approve')}
             </button>
           </>
         ) : undefined
@@ -57,7 +58,7 @@ function AccountRequestDrawer({
     >
       <div className="space-y-5">
         {!pending && (
-          <DrawerSection title="Decision">
+          <DrawerSection title={tr('Decision')}>
             <DetailBox
               rows={[
                 ['Decision', status.label],
@@ -70,7 +71,7 @@ function AccountRequestDrawer({
           </DrawerSection>
         )}
 
-        <DrawerSection title="Business">
+        <DrawerSection title={tr('Business')}>
           <DetailBox
             rows={[
               ['Legal name', request.legalName],
@@ -85,7 +86,7 @@ function AccountRequestDrawer({
           />
         </DrawerSection>
 
-        <DrawerSection title="Proposed administrator">
+        <DrawerSection title={tr('Proposed administrator')}>
           <DetailBox
             rows={[
               ['Name', request.adminName],
@@ -97,7 +98,7 @@ function AccountRequestDrawer({
           />
         </DrawerSection>
 
-        <DrawerSection title="Scope">
+        <DrawerSection title={tr('Scope')}>
           <DetailBox
             rows={[
               ['Operator licenses', number(request.userCount)],
@@ -110,7 +111,7 @@ function AccountRequestDrawer({
           />
         </DrawerSection>
 
-        <DrawerSection title="Submission">
+        <DrawerSection title={tr('Submission')}>
           <DetailBox
             rows={[
               ['Submitted', formatDateTime(request.createdAt)],

@@ -8,6 +8,7 @@ import { fieldClass, primaryButton, secondaryButton } from '../orders/styles'
 import FormAlert from '../ui/FormAlert'
 import FormField from '../ui/FormField'
 import Modal from '../ui/Modal'
+import { tr } from '../../utils/settings'
 
 const FORM_ID = 'delivery-zone-form'
 const invalidClass = 'aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-danger'
@@ -67,11 +68,11 @@ function DeliveryZoneDialog({ initial, branches, error, onClose, onSave }: Deliv
       open
       onClose={onClose}
       title={editing ? `Edit ${initial.name || 'zone'}` : 'New delivery zone'}
-      subtitle="The fees charged for pickups and deliveries in these neighborhoods."
+      subtitle={tr('The fees charged for pickups and deliveries in these neighborhoods.')}
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button type="submit" form={FORM_ID} disabled={isSubmitting} className={primaryButton}>
             {isSubmitting ? 'Saving…' : editing ? 'Save Zone' : 'Create Zone'}
@@ -99,11 +100,11 @@ function DeliveryZoneDialog({ initial, branches, error, onClose, onSave }: Deliv
           </div>
         )}
 
-        <FormField label="Zone name" htmlFor={fieldId('name')} error={errors.name?.message}>
+        <FormField label={tr('Zone name')} htmlFor={fieldId('name')} error={errors.name?.message}>
           <input
             id={fieldId('name')}
             autoComplete="off"
-            placeholder="e.g. Bonapriso"
+            placeholder={tr('e.g. Bonapriso')}
             {...describedBy('name')}
             {...register('name', { validate: (value) => value.trim() !== '' || 'Zone name is required.' })}
             className={`${fieldClass} ${invalidClass}`}
@@ -111,7 +112,7 @@ function DeliveryZoneDialog({ initial, branches, error, onClose, onSave }: Deliv
         </FormField>
 
         <FormField
-          label="Branch"
+          label={tr('Branch')}
           htmlFor={fieldId('branchId')}
           hint={editing ? 'A zone stays on the branch it was created for.' : undefined}
           error={errors.branchId?.message}
@@ -123,7 +124,7 @@ function DeliveryZoneDialog({ initial, branches, error, onClose, onSave }: Deliv
             {...register('branchId', { validate: (value) => value !== '' || 'Choose a branch.' })}
             className={`${fieldClass} ${invalidClass}`}
           >
-            <option value="">Choose a branch</option>
+            <option value="">{tr('Choose a branch')}</option>
             {/* Keeps the zone's branch selectable even if the dropdown doesn't list it */}
             {editing && !branches.some(({ uuid }) => uuid === initial.branchId) && (
               <option value={initial.branchId}>{initial.branchName || initial.branchId}</option>
@@ -136,7 +137,7 @@ function DeliveryZoneDialog({ initial, branches, error, onClose, onSave }: Deliv
           </select>
         </FormField>
 
-        <FormField label="Collection fee (XAF)" htmlFor={fieldId('collectionFee')} hint="Charged for a pickup" error={errors.collectionFee?.message}>
+        <FormField label={tr('Collection fee (XAF)')} htmlFor={fieldId('collectionFee')} hint={tr('Charged for a pickup')} error={errors.collectionFee?.message}>
           <input
             id={fieldId('collectionFee')}
             type="number"
@@ -148,7 +149,7 @@ function DeliveryZoneDialog({ initial, branches, error, onClose, onSave }: Deliv
           />
         </FormField>
 
-        <FormField label="Delivery fee (XAF)" htmlFor={fieldId('deliveryFee')} hint="Charged for a delivery" error={errors.deliveryFee?.message}>
+        <FormField label={tr('Delivery fee (XAF)')} htmlFor={fieldId('deliveryFee')} hint={tr('Charged for a delivery')} error={errors.deliveryFee?.message}>
           <input
             id={fieldId('deliveryFee')}
             type="number"
@@ -185,9 +186,9 @@ function DeliveryZoneDialog({ initial, branches, error, onClose, onSave }: Deliv
             return (
               <FormField
                 wide
-                label="Neighborhoods"
+                label={tr('Neighborhoods')}
                 htmlFor={fieldId('neighborhoods')}
-                hint="Press Enter or a comma after each one."
+                hint={tr('Press Enter or a comma after each one.')}
                 error={errors.neighborhoods?.message}
               >
                 <div
@@ -212,7 +213,7 @@ function DeliveryZoneDialog({ initial, branches, error, onClose, onSave }: Deliv
                     id={fieldId('neighborhoods')}
                     autoComplete="off"
                     value={draft}
-                    placeholder={value.length ? '' : 'e.g. Bonapriso, Bonanjo'}
+                    placeholder={value.length ? '' : tr('e.g. Bonapriso, Bonanjo')}
                     onChange={(event) => setDraft(event.target.value)}
                     onKeyDown={handleKeyDown}
                     onBlur={commit}

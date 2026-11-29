@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { ImagePlus, Trash2 } from 'lucide-react'
 import { LOGO_MAX_BYTES, LOGO_TYPES } from '../../constants/tenants'
 import FormField from './FormField'
+import { tr } from '../../utils/settings'
 
 type LogoPickerProps = {
   id: string
@@ -75,7 +76,7 @@ function LogoPicker({ id, label = 'Logo (optional)', preview, file, error, onCho
               className="mt-1 inline-flex h-7 items-center gap-1.5 rounded-md px-2 text-xs font-semibold text-muted transition hover:bg-field hover:text-danger focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
             >
               <Trash2 className="size-3.5" aria-hidden="true" />
-              Remove
+              {tr('Remove')}
             </button>
           )}
         </div>

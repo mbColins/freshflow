@@ -8,6 +8,7 @@ import { fieldClass, primaryButton, secondaryButton, sectionTitle } from '../ord
 import FormAlert from '../ui/FormAlert'
 import FormField from '../ui/FormField'
 import Modal from '../ui/Modal'
+import { tr } from '../../utils/settings'
 
 const FORM_ID = 'platform-plan-form'
 const MODULES = Object.keys(PLATFORM_MODULES) as PlatformModule[]
@@ -133,7 +134,7 @@ function PlatformPlanDialog({ initial, takenCodes, subscribers, error, onClose, 
           min={rules.min}
           max={rules.max}
           step={step}
-          placeholder={placeholder}
+          placeholder={placeholder ? tr(placeholder) : undefined}
           {...describedBy(name)}
           {...register(name, { validate: wholeNumber(label, rules) })}
           className={`${fieldClass} ${invalidClass}`}
@@ -155,7 +156,7 @@ function PlatformPlanDialog({ initial, takenCodes, subscribers, error, onClose, 
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button type="submit" form={FORM_ID} disabled={isSubmitting} className={primaryButton}>
             {isSubmitting ? 'Saving…' : editing ? 'Save Plan' : 'Create Plan'}
@@ -172,20 +173,20 @@ function PlatformPlanDialog({ initial, takenCodes, subscribers, error, onClose, 
         {error && <FormAlert>{error}</FormAlert>}
 
         <section>
-          <h3 className={sectionTitle}>Plan</h3>
+          <h3 className={sectionTitle}>{tr('Plan')}</h3>
           <div className="mt-2 grid gap-3 sm:grid-cols-2">
-            <FormField label="Name" htmlFor={fieldId('name')} error={errors.name?.message}>
+            <FormField label={tr('Name')} htmlFor={fieldId('name')} error={errors.name?.message}>
               <input
                 id={fieldId('name')}
                 autoFocus
-                placeholder="e.g. Business"
+                placeholder={tr('e.g. Business')}
                 {...describedBy('name')}
                 {...register('name', { validate: (value) => value.trim() !== '' || 'Name is required.' })}
                 className={`${fieldClass} ${invalidClass}`}
               />
             </FormField>
             <FormField
-              label="Code"
+              label={tr('Code')}
               htmlFor={fieldId('code')}
               hint={editing ? 'Tenants refer to this code, so it can’t change' : 'e.g. BUSINESS. Can’t be changed later'}
               error={errors.code?.message}
@@ -212,7 +213,7 @@ function PlatformPlanDialog({ initial, takenCodes, subscribers, error, onClose, 
         </section>
 
         <section>
-          <h3 className={sectionTitle}>Pricing (XAF)</h3>
+          <h3 className={sectionTitle}>{tr('Pricing (XAF)')}</h3>
           <div className="mt-2 grid gap-3 sm:grid-cols-3">
             {numberField('monthlyPrice', 'Monthly price', { min: 0, required: true }, { step: 500 })}
             {numberField('annualPrice', 'Annual price', { min: 0, required: false }, { step: 500, placeholder: 'None', hint: 'Blank = monthly billing only' })}
@@ -221,7 +222,7 @@ function PlatformPlanDialog({ initial, takenCodes, subscribers, error, onClose, 
         </section>
 
         <section>
-          <h3 className={sectionTitle}>Limits</h3>
+          <h3 className={sectionTitle}>{tr('Limits')}</h3>
           <p className="mt-1 text-[11px] text-muted">Leave a limit blank for unlimited.</p>
           <div className="mt-2 grid gap-3 sm:grid-cols-3">
             {numberField('maxShops', 'Shops', { min: 1, required: false }, { placeholder: 'Unlimited' })}
@@ -237,14 +238,14 @@ function PlatformPlanDialog({ initial, takenCodes, subscribers, error, onClose, 
         </section>
 
         <section>
-          <h3 className={sectionTitle}>Modules</h3>
+          <h3 className={sectionTitle}>{tr('Modules')}</h3>
           <Controller
             control={control}
             name="enabledFeatures"
             rules={{ validate: (value) => value.length > 0 || 'Turn on at least one module.' }}
             render={({ field: { value, onChange } }) => (
               <fieldset aria-describedby={errors.enabledFeatures ? fieldId('enabledFeatures') : undefined}>
-                <legend className="sr-only">Modules included in the plan</legend>
+                <legend className="sr-only">{tr('Modules included in the plan')}</legend>
                 <div className="mt-2 grid gap-1.5 sm:grid-cols-2">
                   {MODULES.map((module) => (
                     <label key={module} className="flex items-center gap-2 rounded-md bg-field px-3 py-2 text-xs font-medium text-ink">

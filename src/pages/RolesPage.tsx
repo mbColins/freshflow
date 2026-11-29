@@ -20,6 +20,7 @@ import {
 import type { Role, RoleListParams, RoleRequest, RoleScope } from '../services/roleApi'
 import { useGetTenantDropdownQuery } from '../services/tenantApi'
 import { NETWORK_ERROR_MESSAGE, errorMessage, serverMessage } from '../utils/apiErrors'
+import { tr } from '../utils/settings'
 
 const TOAST_MS = 4000
 // TODO: page through the list if a tenant ever has more roles than this
@@ -143,7 +144,7 @@ function RolesPage() {
     <>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-ink">Roles</h1>
+          <h1 className="text-xl font-bold text-ink">{tr('Roles')}</h1>
           <p className="text-xs text-muted">
             The roles staff can be given, for the whole business or for one branch.
           </p>
@@ -151,7 +152,7 @@ function RolesPage() {
         {editor && (
           <button type="button" onClick={() => setForm({ id: '' })} className={primaryButton}>
             <Plus className="size-4" aria-hidden="true" />
-            New Role
+            {tr('New Role')}
           </button>
         )}
       </div>
@@ -165,7 +166,7 @@ function RolesPage() {
         </div>
       ) : isError && roles.length === 0 ? (
         <div role="alert" className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
-          <h2 className="text-sm font-bold text-ink">Couldn’t load the roles</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('Couldn’t load the roles')}</h2>
           <p className="max-w-md text-xs text-muted">
             {serverMessage(loadError) ?? (errorMessage(loadError, 'The server refused the request.') ?? NETWORK_ERROR_MESSAGE)}
           </p>
@@ -177,11 +178,11 @@ function RolesPage() {
       ) : roles.length === 0 ? (
         <div className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
           <ShieldCheck className="size-6 text-muted" aria-hidden="true" />
-          <h2 className="text-sm font-bold text-ink">No roles yet</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('No roles yet')}</h2>
           <p className="max-w-sm text-xs text-muted">Create roles such as Shift Supervisor or Cashier, then give them to staff.</p>
           {editor && (
             <button type="button" onClick={() => setForm({ id: '' })} className={`${secondaryButton} mt-2`}>
-              New Role
+              {tr('New Role')}
             </button>
           )}
         </div>
@@ -194,13 +195,13 @@ function RolesPage() {
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search name, description or branch"
-                aria-label="Search roles"
+                placeholder={tr('Search name, description or branch')}
+                aria-label={tr('Search roles')}
                 className={`${fieldClass} pl-9`}
               />
             </div>
             {scopesShown.length > 1 && (
-              <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by where the role applies">
+              <div className="flex flex-wrap gap-1.5" role="group" aria-label={tr('Filter by where the role applies')}>
                 {[{ id: '' as const, label: 'All', total: roles.length }, ...scopesShown.map((scope) => ({ id: scope, label: SCOPES[scope].label, total: roles.filter((role) => role.scope === scope).length }))].map(
                   ({ id, label, total }) => (
                     <button
@@ -223,13 +224,13 @@ function RolesPage() {
             <table className="w-full min-w-[640px] text-left text-xs">
               <thead className="bg-field text-[11px] text-muted">
                 <tr>
-                  <th scope="col" className="px-3 py-2 font-bold">Role</th>
-                  <th scope="col" className="px-3 py-2 font-bold">Applies to</th>
-                  {editor === 'admin' && <th scope="col" className="px-3 py-2 font-bold">Business</th>}
-                  <th scope="col" className="px-3 py-2 font-bold">Permissions</th>
-                  <th scope="col" className="px-3 py-2 font-bold">Staff</th>
-                  <th scope="col" className="px-3 py-2 font-bold">Created by</th>
-                  <th scope="col" className="px-3 py-2"><span className="sr-only">Actions</span></th>
+                  <th scope="col" className="px-3 py-2 font-bold">{tr('Role')}</th>
+                  <th scope="col" className="px-3 py-2 font-bold">{tr('Applies to')}</th>
+                  {editor === 'admin' && <th scope="col" className="px-3 py-2 font-bold">{tr('Business')}</th>}
+                  <th scope="col" className="px-3 py-2 font-bold">{tr('Permissions')}</th>
+                  <th scope="col" className="px-3 py-2 font-bold">{tr('Staff')}</th>
+                  <th scope="col" className="px-3 py-2 font-bold">{tr('Created by')}</th>
+                  <th scope="col" className="px-3 py-2"><span className="sr-only">{tr('Actions')}</span></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">

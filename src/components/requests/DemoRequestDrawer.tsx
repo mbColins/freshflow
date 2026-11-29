@@ -6,6 +6,7 @@ import { primaryButton, secondaryButton } from '../orders/styles'
 import Badge from '../ui/Badge'
 import { DetailBox, DrawerSection } from '../ui/Details'
 import Modal from '../ui/Modal'
+import { tr } from '../../utils/settings'
 
 // Everything the visitor asked for, and the moves the request can make from here
 function DemoRequestDrawer({
@@ -53,7 +54,7 @@ function DemoRequestDrawer({
       }
     >
       <div className="space-y-5">
-        <DrawerSection title="Follow-up">
+        <DrawerSection title={tr('Follow-up')}>
           <DetailBox
             rows={[
               ['Status', status.label],
@@ -65,7 +66,7 @@ function DemoRequestDrawer({
           />
         </DrawerSection>
 
-        <DrawerSection title="Contact">
+        <DrawerSection title={tr('Contact')}>
           <DetailBox
             rows={[
               ['Name', request.name],
@@ -76,7 +77,7 @@ function DemoRequestDrawer({
           />
         </DrawerSection>
 
-        <DrawerSection title="Business">
+        <DrawerSection title={tr('Business')}>
           <DetailBox
             rows={[
               ['Company', request.company],
@@ -87,7 +88,7 @@ function DemoRequestDrawer({
           />
         </DrawerSection>
 
-        <DrawerSection title="When they would like it">
+        <DrawerSection title={tr('When they would like it')}>
           <DetailBox
             rows={[
               ['Preferred date', formatPlainDate(request.preferredDate)],
@@ -97,7 +98,7 @@ function DemoRequestDrawer({
           />
         </DrawerSection>
 
-        <DrawerSection title="Submission">
+        <DrawerSection title={tr('Submission')}>
           <DetailBox
             rows={[
               ['Submitted', formatDateTime(request.createdAt)],

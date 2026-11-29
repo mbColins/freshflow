@@ -1,3 +1,4 @@
+import { tr } from '../../utils/settings'
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -266,7 +267,7 @@ export function ScheduleFeed({
 
   return (
     <Panel
-      title="Today’s Schedule"
+      title={tr('Today’s Schedule')}
       icon={Clock}
       badge={<Badge>{upcoming} upcoming</Badge>}
     >
@@ -336,7 +337,7 @@ export function DriversPanel({
   onAssignToDriver: (driverId: string) => void;
 }) {
   return (
-    <Panel title="Drivers" icon={Truck}>
+    <Panel title={tr('Drivers')} icon={Truck}>
       {loading ? (
         <div className="animate-pulse space-y-2" aria-busy="true">
           <p className="sr-only" role="status">
@@ -388,7 +389,7 @@ export function DriversPanel({
                     onClick={() => onShowDriverJobs(driver.id)}
                     className={smallButton}
                   >
-                    View Route
+                    {tr('View Route')}
                   </button>
                   {driver.status !== "offline" && (
                     <button
@@ -406,7 +407,7 @@ export function DriversPanel({
                     className={smallButton}
                   >
                     <Phone className="size-3 text-muted" aria-hidden="true" />
-                    Contact
+                    {tr('Contact')}
                   </a>
                 </div>
               </li>
@@ -450,8 +451,8 @@ export function LogisticsPipeline({
 
   return (
     <Panel
-      title="Logistics Stage Pipeline"
-      subtitle="Click any stage to filter the dispatch register below"
+      title={tr('Logistics Stage Pipeline')}
+      subtitle={tr('Click any stage to filter the dispatch register below')}
     >
       <div className="space-y-3">
         {rows.map(([title, type, flow]) => (
@@ -572,8 +573,8 @@ export function NeedsAttention({
 
   return (
     <Panel
-      title="Needs Attention"
-      subtitle="Late jobs, failed attempts, unassigned express and orders waiting too long"
+      title={tr('Needs Attention')}
+      subtitle={tr('Late jobs, failed attempts, unassigned express and orders waiting too long')}
       icon={TriangleAlert}
       badge={
         issues.length > 0 && (
@@ -621,7 +622,7 @@ export function NeedsAttention({
                   onClick={() => onOpenJob(job.id)}
                   className={smallButton}
                 >
-                  Open
+                  {tr('Open')}
                 </button>
               </div>
             </li>
@@ -677,14 +678,14 @@ function QueueCard({
             onClick={() => onAssign([job.id])}
             className={smallButton}
           >
-            Assign Driver
+            {tr('Assign Driver')}
           </button>
           <button
             type="button"
             onClick={() => onOpenJob(job.id)}
             className={smallButton}
           >
-            View
+            {tr('View')}
           </button>
         </span>
       </div>
@@ -716,8 +717,8 @@ export function DispatchQueues({
   return (
     <div className="grid gap-4 lg:grid-cols-3">
       <Panel
-        title="Pickup Queue"
-        subtitle="Customer laundry waiting for collection"
+        title={tr('Pickup Queue')}
+        subtitle={tr('Customer laundry waiting for collection')}
         badge={<Badge>{pickups.length}</Badge>}
       >
         {pickups.length === 0 ? (
@@ -737,8 +738,8 @@ export function DispatchQueues({
       </Panel>
 
       <Panel
-        title="Ready for Delivery"
-        subtitle="Finished orders not yet on a route"
+        title={tr('Ready for Delivery')}
+        subtitle={tr('Finished orders not yet on a route')}
         badge={<Badge>{deliveries.length}</Badge>}
       >
         {deliveries.length === 0 ? (
@@ -773,8 +774,8 @@ export function DispatchQueues({
       </Panel>
 
       <Panel
-        title="Express Queue"
-        subtitle="Urgent jobs by deadline"
+        title={tr('Express Queue')}
+        subtitle={tr('Urgent jobs by deadline')}
         icon={Zap}
         badge={<Badge tone="danger">{express.length}</Badge>}
       >
@@ -830,7 +831,7 @@ export function LatestProof({
 
   return (
     <Panel
-      title="Latest Proof of Delivery"
+      title={tr('Latest Proof of Delivery')}
       icon={ShieldCheck}
       badge={latest && <Badge tone="success">Verified</Badge>}
     >
@@ -861,7 +862,7 @@ export function LatestProof({
             onClick={() => onOpenJob(latest.id)}
             className={`${secondaryButton} mt-3 w-full`}
           >
-            View Delivery
+            {tr('View Delivery')}
           </button>
         </>
       )}

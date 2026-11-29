@@ -20,6 +20,7 @@ import {
   secondaryButton,
 } from '../orders/styles'
 import Modal from '../ui/Modal'
+import { tr } from '../../utils/settings'
 
 // ---------- Import ----------
 
@@ -130,7 +131,7 @@ export function CustomerImportDialog({
       open
       onClose={onClose}
       variant="lg"
-      title="Import Customers"
+      title={tr('Import Customers')}
       subtitle={`Step ${step + 1} of ${IMPORT_STEPS.length}: ${IMPORT_STEPS[step]}`}
       footer={
         <>
@@ -140,7 +141,7 @@ export function CustomerImportDialog({
               onClick={() => setStep(step - 1)}
               className={secondaryButton}
             >
-              Back
+              {tr('Back')}
             </button>
           )}
           {step === 1 && (
@@ -150,7 +151,7 @@ export function CustomerImportDialog({
               onClick={() => setStep(2)}
               className={primaryButton}
             >
-              Preview Data
+              {tr('Preview Data')}
             </button>
           )}
           {step === 2 && (
@@ -213,7 +214,7 @@ export function CustomerImportDialog({
                   }
                   className={fieldClass}
                 >
-                  <option value={-1}>Not in file</option>
+                  <option value={-1}>{tr('Not in file')}</option>
                   {headers.map((header, index) => (
                     <option key={`${header}-${index}`} value={index}>
                       {header || `Column ${index + 1}`}
@@ -244,10 +245,10 @@ export function CustomerImportDialog({
             <table className="w-full min-w-[520px] text-left text-xs">
               <thead>
                 <tr className="bg-field text-[9px] font-bold tracking-wider text-muted uppercase">
-                  <th scope="col" className="px-3 py-2">Name</th>
-                  <th scope="col" className="px-3 py-2">Phone</th>
-                  <th scope="col" className="px-3 py-2">Email</th>
-                  <th scope="col" className="px-3 py-2">Validation</th>
+                  <th scope="col" className="px-3 py-2">{tr('Name')}</th>
+                  <th scope="col" className="px-3 py-2">{tr('Phone')}</th>
+                  <th scope="col" className="px-3 py-2">{tr('Email')}</th>
+                  <th scope="col" className="px-3 py-2">{tr('Validation')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -335,8 +336,8 @@ export function CampaignDialog({
     <Modal
       open
       onClose={onClose}
-      title="Send Campaign"
-      subtitle="Message a customer segment by SMS, WhatsApp or email."
+      title={tr('Send Campaign')}
+      subtitle={tr('Message a customer segment by SMS, WhatsApp or email.')}
       footer={
         <>
           <p className="mr-auto text-xs text-muted">
@@ -345,7 +346,7 @@ export function CampaignDialog({
             {pool.length}
           </p>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button
             type="button"
@@ -373,7 +374,7 @@ export function CampaignDialog({
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
             <label htmlFor="campaign-audience" className={labelClass}>
-              Recipients
+              {tr('Recipients')}
             </label>
             <select
               id="campaign-audience"
@@ -386,7 +387,7 @@ export function CampaignDialog({
                   Selected customers ({selected.length})
                 </option>
               )}
-              <option value="all">All customers in view</option>
+              <option value="all">{tr('All customers in view')}</option>
               {SEGMENTS.map(({ id, label }) => (
                 <option key={id} value={id}>
                   {label}
@@ -396,7 +397,7 @@ export function CampaignDialog({
           </div>
           <div>
             <label htmlFor="campaign-channel" className={labelClass}>
-              Channel
+              {tr('Channel')}
             </label>
             <select
               id="campaign-channel"
@@ -416,7 +417,7 @@ export function CampaignDialog({
         </div>
         <div>
           <label htmlFor="campaign-message" className={labelClass}>
-            Message
+            {tr('Message')}
           </label>
           <textarea
             id="campaign-message"
@@ -440,7 +441,7 @@ export function CampaignDialog({
         </div>
         <div>
           <label htmlFor="campaign-send-at" className={labelClass}>
-            Schedule for later (optional)
+            {tr('Schedule for later (optional)')}
           </label>
           <input
             id="campaign-send-at"
@@ -488,7 +489,7 @@ export function CustomerPaymentDialog({
       open
       onClose={onClose}
       variant="sm"
-      title="Record Payment"
+      title={tr('Record Payment')}
       subtitle={`${customer.name} · ${formatXaf(customer.outstanding)} outstanding`}
     >
       <form
@@ -499,7 +500,7 @@ export function CustomerPaymentDialog({
       >
         <div>
           <label htmlFor="customer-payment-amount" className={labelClass}>
-            Amount (XAF)
+            {tr('Amount (XAF)')}
           </label>
           <input
             id="customer-payment-amount"
@@ -514,7 +515,7 @@ export function CustomerPaymentDialog({
         </div>
         <div>
           <label htmlFor="customer-payment-method" className={labelClass}>
-            Method
+            {tr('Method')}
           </label>
           <select id="customer-payment-method" {...register('method')} className={fieldClass}>
             {PAYMENT_METHODS.map((option) => (
@@ -524,12 +525,12 @@ export function CustomerPaymentDialog({
         </div>
         <div>
           <label htmlFor="customer-payment-reference" className={labelClass}>
-            Reference (optional)
+            {tr('Reference (optional)')}
           </label>
           <input id="customer-payment-reference" {...register('reference')} className={fieldClass} />
         </div>
         <button type="submit" disabled={!valid} className={`${primaryButton} w-full`}>
-          Record Payment
+          {tr('Record Payment')}
         </button>
       </form>
     </Modal>
@@ -601,7 +602,7 @@ export function AddressDialog({
           disabled={!valid}
           className={`${primaryButton} sm:col-span-2`}
         >
-          Save Address
+          {tr('Save Address')}
         </button>
       </form>
     </Modal>
@@ -619,19 +620,19 @@ export function NoteDialog({
   const text = useWatch({ control, name: 'text' })
 
   return (
-    <Modal open onClose={onClose} variant="sm" title="Add Note">
+    <Modal open onClose={onClose} variant="sm" title={tr('Add Note')}>
       <form
         onSubmit={handleSubmit((values) => onSave(values.text.trim()))}
         className="space-y-3"
       >
         <label htmlFor="customer-note-text" className={labelClass}>
-          Note
+          {tr('Note')}
         </label>
         <textarea
           id="customer-note-text"
           rows={4}
           autoFocus
-          placeholder="e.g. Customer prefers clothes folded individually."
+          placeholder={tr('e.g. Customer prefers clothes folded individually.')}
           {...register('text', { validate: (value) => value.trim() !== '' })}
           className={`${fieldClass} h-auto py-2`}
         />
@@ -640,7 +641,7 @@ export function NoteDialog({
           disabled={!text.trim()}
           className={`${primaryButton} w-full`}
         >
-          Save Note
+          {tr('Save Note')}
         </button>
       </form>
     </Modal>
@@ -669,7 +670,7 @@ export function PointsDialog({
       open
       onClose={onClose}
       variant="sm"
-      title="Adjust Loyalty Points"
+      title={tr('Adjust Loyalty Points')}
       subtitle={`${customer.name} · ${customer.points.toLocaleString('en-US')} points`}
     >
       <form
@@ -680,7 +681,7 @@ export function PointsDialog({
       >
         <div>
           <label htmlFor="points-delta" className={labelClass}>
-            Points to add (negative to remove)
+            {tr('Points to add (negative to remove)')}
           </label>
           <input
             id="points-delta"
@@ -693,12 +694,12 @@ export function PointsDialog({
         </div>
         <div>
           <label htmlFor="points-reason" className={labelClass}>
-            Reason
+            {tr('Reason')}
           </label>
           <input id="points-reason" {...register('reason')} className={fieldClass} />
         </div>
         <button type="submit" disabled={!valid} className={`${primaryButton} w-full`}>
-          Save Adjustment
+          {tr('Save Adjustment')}
         </button>
       </form>
     </Modal>

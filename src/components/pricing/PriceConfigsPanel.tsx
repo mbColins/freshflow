@@ -18,6 +18,7 @@ import { fieldClass, labelClass, primaryButton, secondaryButton } from '../order
 import Badge from '../ui/Badge'
 import Modal from '../ui/Modal'
 import Panel from '../ui/Panel'
+import { tr } from '../../utils/settings'
 
 type Form = {
   id: string
@@ -90,11 +91,11 @@ function ConfigDialog({
       open
       onClose={onClose}
       title={editing ? 'Edit Price' : 'New Price'}
-      subtitle="What a kind of article costs under a service, at a branch."
+      subtitle={tr('What a kind of article costs under a service, at a branch.')}
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button type="button" disabled={!valid || creating || updating} onClick={() => void handleSave()} className={primaryButton}>
             {creating || updating ? 'Saving…' : 'Save Price'}
@@ -109,15 +110,15 @@ function ConfigDialog({
           </p>
         )}
         <div>
-          <label htmlFor="price-code" className={labelClass}>Code</label>
+          <label htmlFor="price-code" className={labelClass}>{tr('Code')}</label>
           <input id="price-code" value={form.code} onChange={(event) => set({ code: event.target.value })} className={fieldClass} />
         </div>
         <div>
-          <label htmlFor="price-name" className={labelClass}>Name</label>
+          <label htmlFor="price-name" className={labelClass}>{tr('Name')}</label>
           <input id="price-name" value={form.name} onChange={(event) => set({ name: event.target.value })} className={fieldClass} />
         </div>
         <div>
-          <label htmlFor="price-article" className={labelClass}>Article</label>
+          <label htmlFor="price-article" className={labelClass}>{tr('Article')}</label>
           <select id="price-article" value={form.articleType} onChange={(event) => set({ articleType: event.target.value })} className={fieldClass}>
             {ARTICLE_TYPES.map(({ id, label }) => (
               <option key={id} value={id}>{label}</option>
@@ -125,11 +126,11 @@ function ConfigDialog({
           </select>
         </div>
         <div>
-          <label htmlFor="price-amount" className={labelClass}>Price (XAF)</label>
+          <label htmlFor="price-amount" className={labelClass}>{tr('Price (XAF)')}</label>
           <input id="price-amount" type="number" min="0" inputMode="numeric" value={form.price} onChange={(event) => set({ price: event.target.value })} className={fieldClass} />
         </div>
         <div>
-          <label htmlFor="price-branch" className={labelClass}>Branch</label>
+          <label htmlFor="price-branch" className={labelClass}>{tr('Branch')}</label>
           <select id="price-branch" value={branchId} disabled={editing} onChange={(event) => set({ branchId: event.target.value })} className={`${fieldClass} disabled:opacity-60`}>
             {branches.map(({ uuid, name }) => (
               <option key={uuid} value={uuid}>{name}</option>
@@ -137,16 +138,16 @@ function ConfigDialog({
           </select>
         </div>
         <div>
-          <label htmlFor="price-service" className={labelClass}>Service</label>
+          <label htmlFor="price-service" className={labelClass}>{tr('Service')}</label>
           <select id="price-service" value={form.serviceId} onChange={(event) => set({ serviceId: event.target.value })} className={fieldClass}>
-            <option value="">The branch’s only service</option>
+            <option value="">{tr('The branch’s only service')}</option>
             {services.map(({ uuid, name }) => (
               <option key={uuid} value={uuid}>{name}</option>
             ))}
           </select>
         </div>
         <div className="sm:col-span-2">
-          <label htmlFor="price-description" className={labelClass}>Description</label>
+          <label htmlFor="price-description" className={labelClass}>{tr('Description')}</label>
           <input id="price-description" value={form.description} onChange={(event) => set({ description: event.target.value })} className={fieldClass} />
         </div>
         <label className="flex items-center gap-2 text-xs font-semibold text-ink sm:col-span-2">
@@ -167,14 +168,14 @@ function PriceConfigsPanel({ canManage, onToast }: { canManage: boolean; onToast
 
   return (
     <Panel
-      title="Article Price List"
-      subtitle="What each kind of article costs, by branch and service"
+      title={tr('Article Price List')}
+      subtitle={tr('What each kind of article costs, by branch and service')}
       icon={Tag}
       action={
         canManage && (
           <button type="button" onClick={() => setForm({ initial: blank(''), editing: false })} className={secondaryButton}>
             <Plus className="size-4" aria-hidden="true" />
-            New Price
+            {tr('New Price')}
           </button>
         )
       }
@@ -195,12 +196,12 @@ function PriceConfigsPanel({ canManage, onToast }: { canManage: boolean; onToast
           <table className="w-full min-w-[640px] text-left text-xs">
             <thead className="text-[9px] font-bold tracking-wider text-muted uppercase">
               <tr>
-                <th scope="col" className="py-1.5 pr-3">Code</th>
-                <th scope="col" className="py-1.5 pr-3">Article</th>
-                <th scope="col" className="py-1.5 pr-3">Service</th>
-                <th scope="col" className="py-1.5 pr-3">Branch</th>
-                <th scope="col" className="py-1.5 pr-3 text-right">Price</th>
-                <th scope="col" className="py-1.5"><span className="sr-only">Actions</span></th>
+                <th scope="col" className="py-1.5 pr-3">{tr('Code')}</th>
+                <th scope="col" className="py-1.5 pr-3">{tr('Article')}</th>
+                <th scope="col" className="py-1.5 pr-3">{tr('Service')}</th>
+                <th scope="col" className="py-1.5 pr-3">{tr('Branch')}</th>
+                <th scope="col" className="py-1.5 pr-3 text-right">{tr('Price')}</th>
+                <th scope="col" className="py-1.5"><span className="sr-only">{tr('Actions')}</span></th>
               </tr>
             </thead>
             <tbody>

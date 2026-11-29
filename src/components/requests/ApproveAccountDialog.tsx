@@ -6,6 +6,7 @@ import { fieldClass, primaryButton, secondaryButton } from '../orders/styles'
 import FormAlert from '../ui/FormAlert'
 import FormField from '../ui/FormField'
 import Modal from '../ui/Modal'
+import { tr } from '../../utils/settings'
 
 const FORM_ID = 'approve-account-request'
 
@@ -43,11 +44,11 @@ function ApproveAccountDialog({
       onClose={onClose}
       variant="md"
       title={`Approve ${request.legalName}?`}
-      subtitle="Creates the business’s workspace and its owner account."
+      subtitle={tr('Creates the business’s workspace and its owner account.')}
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton} disabled={submitting}>
-            Not yet
+            {tr('Not yet')}
           </button>
           <button type="submit" form={FORM_ID} className={primaryButton} disabled={submitting}>
             {submitting ? 'Approving…' : 'Approve & Create Tenant'}
@@ -71,7 +72,7 @@ function ApproveAccountDialog({
         </p>
 
         <FormField
-          label="Plan"
+          label={tr('Plan')}
           htmlFor="approve-plan"
           error={errors.subscriptionPlan?.message}
           hint={
@@ -97,7 +98,7 @@ function ApproveAccountDialog({
         </FormField>
 
         <FormField
-          label="Owner username"
+          label={tr('Owner username')}
           htmlFor="approve-username"
           hint={`Optional. Defaults to “${emailName}”. Set one if that name is taken.`}
         >

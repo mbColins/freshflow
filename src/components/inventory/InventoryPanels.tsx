@@ -51,6 +51,7 @@ import { formatCompactXaf } from '../../utils/services'
 import { secondaryButton } from '../orders/styles'
 import Badge from '../ui/Badge'
 import Panel, { PanelEmpty } from '../ui/Panel'
+import { tr } from '../../utils/settings'
 
 const smallButton = `${secondaryButton} h-7 px-2.5 text-[11px]`
 const thClass =
@@ -169,7 +170,7 @@ export function InventoryHealth({
 
   return (
     <Panel
-      title="Inventory Health"
+      title={tr('Inventory Health')}
       subtitle={`${Math.round(share(healthy))}% of ${items.length} items are healthy`}
       icon={Gauge}
     >
@@ -214,8 +215,8 @@ export function ServiceImpact({ items, now }: Shared) {
 
   return (
     <Panel
-      title="Service Availability Impact"
-      subtitle="Which services the current shortages put at risk"
+      title={tr('Service Availability Impact')}
+      subtitle={tr('Which services the current shortages put at risk')}
     >
       <ul className="space-y-1.5">
         {rows.map(({ service, blocking, limited }) => {
@@ -280,14 +281,14 @@ export function CategoryCards({
             <span className="block truncate text-xs font-bold text-ink">{name}</span>
             <span className="block truncate text-[10px] text-muted">{help}</span>
             <span className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted">
-              <span className="font-bold text-ink">{members.length} items</span>
+              <span className="font-bold text-ink">{members.length} {tr('items')}</span>
               {showCosts && (
                 <span>{formatXaf(members.reduce((sum, item) => sum + getValue(item), 0))}</span>
               )}
-              {low > 0 && <Badge tone="warning">{low} to reorder</Badge>}
+              {low > 0 && <Badge tone="warning">{low} {tr('to reorder')}</Badge>}
             </span>
             <span className="sr-only">
-              {members.filter((item) => getStockStatus(item, now) === 'out').length} out of stock
+              {members.filter((item) => getStockStatus(item, now) === 'out').length} {tr('out of stock')}
             </span>
           </button>
         )
@@ -317,8 +318,8 @@ export function ReplenishmentQueue({
 
   return (
     <Panel
-      title="Urgent Replenishment Queue"
-      subtitle="Items at or below their reorder level, soonest to run out first"
+      title={tr('Urgent Replenishment Queue')}
+      subtitle={tr('Items at or below their reorder level, soonest to run out first')}
       icon={TriangleAlert}
       badge={queue.length > 0 && <Badge tone="danger">{queue.length} to reorder</Badge>}
       action={
@@ -330,7 +331,7 @@ export function ReplenishmentQueue({
             className={`${smallButton} font-bold`}
           >
             <ShoppingCart className="size-3 text-muted" aria-hidden="true" />
-            Order all {queue.length}
+            {tr('Order all')} {queue.length}
           </button>
         )
       }
@@ -391,19 +392,19 @@ export function ReplenishmentQueue({
                         onClick={() => onOrder([item.id])}
                         className={`${smallButton} font-bold`}
                       >
-                        Create Purchase Order
+                        {tr('Create Purchase Order')}
                       </button>
                       <button
                         type="button"
                         onClick={() => onTransfer(item.id)}
                         className={smallButton}
                       >
-                        Transfer From Branch
+                        {tr('Transfer From Branch')}
                       </button>
                     </>
                   )}
                   <button type="button" onClick={() => onOpen(item.id)} className={smallButton}>
-                    View Item
+                    {tr('View Item')}
                   </button>
                 </div>
               </li>
@@ -423,8 +424,8 @@ export function ConsumptionPanel() {
 
   return (
     <Panel
-      title="Consumption & Dosing Variance"
-      subtitle="Expected recipe usage vs what was actually drawn (sample figures)"
+      title={tr('Consumption & Dosing Variance')}
+      subtitle={tr('Expected recipe usage vs what was actually drawn (sample figures)')}
       icon={Flame}
     >
       <ul className="space-y-3">
@@ -516,7 +517,7 @@ export function PurchaseOrdersPanel({
 }) {
   return (
     <Panel
-      title="Purchase Orders"
+      title={tr('Purchase Orders')}
       icon={ClipboardList}
       action={
         canManage && (
@@ -537,13 +538,13 @@ export function PurchaseOrdersPanel({
           <table className="w-full min-w-[620px] text-xs">
             <thead>
               <tr>
-                <th scope="col" className={thClass}>PO</th>
-                <th scope="col" className={thClass}>Supplier & items</th>
-                {showCosts && <th scope="col" className={`${thClass} text-right`}>Total</th>}
-                <th scope="col" className={thClass}>Expected</th>
-                <th scope="col" className={thClass}>Status</th>
+                <th scope="col" className={thClass}>{tr('PO')}</th>
+                <th scope="col" className={thClass}>{tr('Supplier & items')}</th>
+                {showCosts && <th scope="col" className={`${thClass} text-right`}>{tr('Total')}</th>}
+                <th scope="col" className={thClass}>{tr('Expected')}</th>
+                <th scope="col" className={thClass}>{tr('Status')}</th>
                 <th scope="col" className={thClass}>
-                  <span className="sr-only">Actions</span>
+                  <span className="sr-only">{tr('Actions')}</span>
                 </th>
               </tr>
             </thead>
@@ -583,12 +584,12 @@ export function PurchaseOrdersPanel({
                     <td className="py-2.5 text-right whitespace-nowrap">
                       {canManage && order.status === 'Draft' && (
                         <button type="button" disabled={busy} onClick={() => onSetStatus(order.id, 'APPROVED')} className={smallButton}>
-                          Approve
+                          {tr('Approve')}
                         </button>
                       )}
                       {canManage && order.status === 'Approved' && (
                         <button type="button" disabled={busy} onClick={() => onSetStatus(order.id, 'ORDERED')} className={smallButton}>
-                          Mark Ordered
+                          {tr('Mark Ordered')}
                         </button>
                       )}
                       {canManage && ['Ordered', 'Partially Received'].includes(order.status) && (
@@ -598,7 +599,7 @@ export function PurchaseOrdersPanel({
                           onClick={() => onReceive(order.id)}
                           className={`${smallButton} font-bold`}
                         >
-                          Receive
+                          {tr('Receive')}
                         </button>
                       )}
                       {canManage && open && (
@@ -608,7 +609,7 @@ export function PurchaseOrdersPanel({
                           onClick={() => onSetStatus(order.id, 'CANCELLED')}
                           className={`${smallButton} ml-1.5 text-danger`}
                         >
-                          Cancel
+                          {tr('Cancel')}
                         </button>
                       )}
                     </td>
@@ -648,7 +649,7 @@ export function TransfersPanel({
   onCancel: (id: string) => void
 }) {
   return (
-    <Panel title="Stock Transfers" icon={ArrowLeftRight}>
+    <Panel title={tr('Stock Transfers')} icon={ArrowLeftRight}>
       {loading ? (
         <PanelEmpty>Loading transfers…</PanelEmpty>
       ) : error ? (
@@ -681,10 +682,10 @@ export function TransfersPanel({
                       onClick={() => onReceive(transfer.id)}
                       className={`${smallButton} font-bold`}
                     >
-                      Mark Received
+                      {tr('Mark Received')}
                     </button>
                     <button type="button" disabled={busy} onClick={() => onCancel(transfer.id)} className={`${smallButton} text-danger`}>
-                      Cancel
+                      {tr('Cancel')}
                     </button>
                   </div>
                 )}
@@ -714,7 +715,7 @@ export function ExpiringPanel({
 
   return (
     <Panel
-      title="Expiring Soon"
+      title={tr('Expiring Soon')}
       subtitle="Batches expiring within 90 days; use the earliest first (FEFO)"
       icon={CalendarClock}
     >
@@ -768,8 +769,8 @@ export function SuppliersPanel({
 }) {
   return (
     <Panel
-      title="Suppliers"
-      subtitle="Who you buy from and how long they take"
+      title={tr('Suppliers')}
+      subtitle={tr('Who you buy from and how long they take')}
       icon={Truck}
       action={
         canManage && (
@@ -798,7 +799,7 @@ export function SuppliersPanel({
                   {items.filter((item) => item.supplier === supplier.name).length} items supplied
                   {canManage && (
                     <button type="button" onClick={() => onEdit(supplier)} className="font-semibold text-brand hover:underline">
-                      Edit
+                      {tr('Edit')}
                     </button>
                   )}
                 </span>
@@ -831,20 +832,20 @@ export function MovementsPanel({
 }) {
   return (
     <Panel
-      title="Stock Movements"
-      subtitle="Every change to stock, newest first: who, how much, before and after"
+      title={tr('Stock Movements')}
+      subtitle={tr('Every change to stock, newest first: who, how much, before and after')}
     >
       <div className="relative max-h-80 overflow-auto">
         <table className="w-full min-w-[680px] text-xs">
           <thead>
             <tr>
-              <th scope="col" className={thClass}>Time</th>
-              <th scope="col" className={thClass}>Item</th>
-              <th scope="col" className={thClass}>Movement</th>
-              <th scope="col" className={`${thClass} text-right`}>Quantity</th>
+              <th scope="col" className={thClass}>{tr('Time')}</th>
+              <th scope="col" className={thClass}>{tr('Item')}</th>
+              <th scope="col" className={thClass}>{tr('Movement')}</th>
+              <th scope="col" className={`${thClass} text-right`}>{tr('Quantity')}</th>
               <th scope="col" className={`${thClass} text-right`}>Before → after</th>
-              <th scope="col" className={thClass}>User</th>
-              <th scope="col" className={thClass}>Reference</th>
+              <th scope="col" className={thClass}>{tr('User')}</th>
+              <th scope="col" className={thClass}>{tr('Reference')}</th>
             </tr>
           </thead>
           <tbody>
@@ -914,7 +915,7 @@ export function EfficiencyPanel({
   ]
 
   return (
-    <Panel title="Inventory Efficiency" subtitle="Computed from current stock and movements">
+    <Panel title={tr('Inventory Efficiency')} subtitle={tr('Computed from current stock and movements')}>
       <dl className="grid grid-cols-2 gap-2">
         {facts.map(([label, value]) => (
           <div key={label} className="rounded-md bg-field px-3 py-2">
@@ -924,7 +925,7 @@ export function EfficiencyPanel({
         ))}
       </dl>
       <h3 className="mt-4 text-[10px] font-bold tracking-wider text-muted uppercase">
-        Slow / dead stock
+        {tr('Slow / dead stock')}
       </h3>
       {dead.length === 0 ? (
         <p className="mt-1 text-[11px] text-muted">Every stocked item has moved recently.</p>

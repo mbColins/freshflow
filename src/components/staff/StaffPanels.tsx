@@ -36,6 +36,7 @@ import { secondaryButton } from '../orders/styles'
 import Badge from '../ui/Badge'
 import Panel, { PanelEmpty } from '../ui/Panel'
 import { StaffAvatar, StaffStatusBadge } from './StaffBits'
+import { tr } from '../../utils/settings'
 
 const smallButton = `${secondaryButton} h-7 px-2.5 text-[11px]`
 const thClass =
@@ -145,7 +146,7 @@ export function WorkforceOverview({
   const share = (count: number) => (staff.length === 0 ? 0 : (count / staff.length) * 100)
 
   return (
-    <Panel title="Today’s Workforce" subtitle={`${staff.length} staff; click a status to filter`}>
+    <Panel title={tr('Today’s Workforce')} subtitle={`${staff.length} staff; click a status to filter`}>
       <div className="flex h-3 gap-0.5 overflow-hidden rounded-full" aria-hidden="true">
         {segments.map(({ id, color, count }) => (
           <span key={id} style={{ width: `${share(count)}%`, backgroundColor: color }} />
@@ -203,7 +204,7 @@ export function DepartmentCards({
           >
             <span className="block truncate text-xs font-bold text-ink">{department}</span>
             <span className="block text-[11px] text-muted">
-              {members.length} staff · {members.filter(isOnDuty).length} on duty
+              {members.length} staff · {members.filter(isOnDuty).length} {tr('on duty')}
             </span>
           </button>
         )
@@ -257,7 +258,7 @@ export function WorkforceInsights({
   }
 
   return (
-    <Panel title="Workforce Insights" icon={Lightbulb} subtitle="Computed from current status and workload">
+    <Panel title={tr('Workforce Insights')} icon={Lightbulb} subtitle={tr('Computed from current status and workload')}>
       <ul className="space-y-2">
         {insights.map(({ text, action }) => (
           <li
@@ -285,7 +286,7 @@ export function StaffAlerts({
   const alerts = getStaffAlerts(staff, now)
   return (
     <Panel
-      title="Needs Attention"
+      title={tr('Needs Attention')}
       icon={TriangleAlert}
       badge={alerts.length > 0 && <Badge tone="danger">{alerts.length}</Badge>}
     >
@@ -304,7 +305,7 @@ export function StaffAlerts({
                 <p className="mt-0.5 text-[11px] text-muted">{body}</p>
               </div>
               <button type="button" onClick={() => onOpen(member.id)} className={smallButton}>
-                View
+                {tr('View')}
               </button>
             </li>
           ))}
@@ -350,7 +351,7 @@ export function ShiftRoster({
 
   return (
     <Panel
-      title="Today’s Shift Schedule"
+      title={tr('Today’s Shift Schedule')}
       subtitle={`${scheduled.length} scheduled · ${openShifts.length} open ${openShifts.length === 1 ? 'shift' : 'shifts'}`}
       icon={CalendarClock}
       action={
@@ -414,14 +415,14 @@ export function ShiftRoster({
                           onClick={() => onFillShift(shift.id)}
                           className="rounded-sm font-bold underline focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
                         >
-                          Fill
+                          {tr('Fill')}
                         </button>
                         <button
                           type="button"
                           onClick={() => onCancelShift(shift.id)}
                           className="rounded-sm font-bold underline focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
                         >
-                          Cancel
+                          {tr('Cancel')}
                         </button>
                       </span>
                     )}
@@ -465,7 +466,7 @@ export function AttendancePanel({ staff, now }: Shared) {
   ]
 
   return (
-    <Panel title="Attendance" icon={Clock}>
+    <Panel title={tr('Attendance')} icon={Clock}>
       <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {facts.map(([label, value]) => (
           <div key={label} className="rounded-md bg-field px-3 py-2">
@@ -478,12 +479,12 @@ export function AttendancePanel({ staff, now }: Shared) {
         <table className="w-full min-w-[560px] text-xs">
           <thead>
             <tr>
-              <th scope="col" className={thClass}>Staff</th>
-              <th scope="col" className={thClass}>Scheduled</th>
-              <th scope="col" className={thClass}>Clock-in</th>
-              <th scope="col" className={thClass}>Break</th>
-              <th scope="col" className={thClass}>Hours so far</th>
-              <th scope="col" className={thClass}>Status</th>
+              <th scope="col" className={thClass}>{tr('Staff')}</th>
+              <th scope="col" className={thClass}>{tr('Scheduled')}</th>
+              <th scope="col" className={thClass}>{tr('Clock-in')}</th>
+              <th scope="col" className={thClass}>{tr('Break')}</th>
+              <th scope="col" className={thClass}>{tr('Hours so far')}</th>
+              <th scope="col" className={thClass}>{tr('Status')}</th>
             </tr>
           </thead>
           <tbody>
@@ -544,8 +545,8 @@ export function Leaderboard({
 
   return (
     <Panel
-      title="Performance Insights"
-      subtitle="Overall score from on-time work, quality and attendance"
+      title={tr('Performance Insights')}
+      subtitle={tr('Overall score from on-time work, quality and attendance')}
       icon={Trophy}
     >
       <ol className="space-y-2">
@@ -592,11 +593,11 @@ export function LeavePanel({
 }) {
   return (
     <Panel
-      title="Leave"
+      title={tr('Leave')}
       icon={CalendarOff}
       action={
         <button type="button" onClick={onRequest} className={`${smallButton} font-bold`}>
-          Request Leave
+          {tr('Request Leave')}
         </button>
       }
     >
@@ -628,19 +629,19 @@ export function LeavePanel({
                           onClick={() => onDecide(request.id, true)}
                           className={`${smallButton} font-bold`}
                         >
-                          Approve
+                          {tr('Approve')}
                         </button>
                         <button
                           type="button"
                           onClick={() => onDecide(request.id, false)}
                           className={smallButton}
                         >
-                          Reject
+                          {tr('Reject')}
                         </button>
                       </>
                     )}
                     <button type="button" onClick={() => onCancel(request.id)} className={`${smallButton} text-danger`}>
-                      Withdraw
+                      {tr('Withdraw')}
                     </button>
                   </div>
                 )}
@@ -661,16 +662,16 @@ export function BranchStaffTable({
   onSelect: (branch: string) => void
 }) {
   return (
-    <Panel title="Staff by Branch">
+    <Panel title={tr('Staff by Branch')}>
       <div className="relative overflow-x-auto">
         <table className="w-full min-w-[420px] text-xs">
           <thead>
             <tr>
-              <th scope="col" className={thClass}>Branch</th>
-              <th scope="col" className={`${thClass} text-right`}>Staff</th>
-              <th scope="col" className={`${thClass} text-right`}>On duty</th>
-              <th scope="col" className={`${thClass} text-right`}>Available</th>
-              <th scope="col" className={`${thClass} text-right`}>Absent</th>
+              <th scope="col" className={thClass}>{tr('Branch')}</th>
+              <th scope="col" className={`${thClass} text-right`}>{tr('Staff')}</th>
+              <th scope="col" className={`${thClass} text-right`}>{tr('On duty')}</th>
+              <th scope="col" className={`${thClass} text-right`}>{tr('Available')}</th>
+              <th scope="col" className={`${thClass} text-right`}>{tr('Absent')}</th>
             </tr>
           </thead>
           <tbody>

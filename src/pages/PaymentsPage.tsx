@@ -72,6 +72,7 @@ import {
   matchesPaymentFilters,
   transactionsToCsv,
 } from '../utils/payments'
+import { tr } from '../utils/settings'
 
 const TOAST_MS = 5000
 // TODO: page through the lists if a tenant ever has more than this
@@ -301,7 +302,7 @@ function PaymentsPage() {
     <div className="space-y-3">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-ink">Payments</h1>
+          <h1 className="text-xl font-bold text-ink">{tr('Payments')}</h1>
           <p className="text-xs text-muted">
             Manage transactions, collections, balances, refunds, and payment
             reconciliation.
@@ -315,7 +316,7 @@ function PaymentsPage() {
               className={secondaryButton}
             >
               <ScanLine className="size-4 text-muted" aria-hidden="true" />
-              Scan Order
+              {tr('Scan Order')}
             </button>
             <button
               type="button"
@@ -332,7 +333,7 @@ function PaymentsPage() {
                 className={`${primaryButton} max-md:hidden`}
               >
                 <Plus className="size-4" aria-hidden="true" />
-                Record Payment
+                {tr('Record Payment')}
               </button>
             )}
           </div>
@@ -347,7 +348,7 @@ function PaymentsPage() {
         {header}
         <div className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
           <Lock className="size-8 text-muted/60" aria-hidden="true" />
-          <h2 className="text-sm font-bold text-ink">No financial access</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('No financial access')}</h2>
           <p className="max-w-sm text-xs text-muted">
             Your role can’t view payments. Ask the business owner for access.
           </p>
@@ -380,7 +381,7 @@ function PaymentsPage() {
       <>
         {header}
         <div role="alert" className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
-          <h2 className="text-sm font-bold text-ink">Couldn’t load the payments</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('Couldn’t load the payments')}</h2>
           <p className="max-w-md text-xs text-muted">{describe(paymentsQuery.error, 'The server refused the request.')}</p>
           <button type="button" onClick={() => void paymentsQuery.refetch()} disabled={paymentsQuery.isFetching} className={`${secondaryButton} mt-2`}>
             {paymentsQuery.isFetching ? 'Retrying…' : 'Try Again'}
@@ -513,7 +514,7 @@ function PaymentsPage() {
           className={`${primaryButton} fixed right-4 bottom-4 z-20 h-12 rounded-full px-5 shadow-lg md:hidden`}
         >
           <Plus className="size-4" aria-hidden="true" />
-          Record Payment
+          {tr('Record Payment')}
         </button>
       )}
 

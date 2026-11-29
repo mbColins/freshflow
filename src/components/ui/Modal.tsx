@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
 import { X } from 'lucide-react'
+import { tr } from '../../utils/settings'
 
 const VARIANT_CLASSES = {
   sm: 'm-auto max-h-[90vh] max-w-sm rounded-xl',
@@ -56,7 +57,7 @@ function Modal({
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close"
+              aria-label={tr('Close')}
               className="flex size-8 shrink-0 items-center justify-center rounded-md text-muted transition hover:bg-field hover:text-ink focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
             >
               <X className="size-4" aria-hidden="true" />

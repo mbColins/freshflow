@@ -4,6 +4,7 @@ import { useGetDashboardLogisticsQuery } from '../../services/dashboardCardsApi'
 import Badge from '../ui/Badge'
 import { CardError, CardLoading } from './CardStatus'
 import DashboardCard from './DashboardCard'
+import { tr } from '../../utils/settings'
 
 function LogisticsCard({ branch }: { branch?: string }) {
   const { data, isLoading, isError, isFetching, error, refetch } = useGetDashboardLogisticsQuery(branch ? { branch } : undefined)
@@ -17,8 +18,8 @@ function LogisticsCard({ branch }: { branch?: string }) {
 
   return (
     <DashboardCard
-      title="Pickup & Delivery Logistics"
-      subtitle="Today’s runs and the drivers on route"
+      title={tr('Pickup & Delivery Logistics')}
+      subtitle={tr('Today’s runs and the drivers on route')}
       icon={Truck}
       badge={data ? <Badge tone="brand">{data.activeRuns} active {data.activeRuns === 1 ? 'run' : 'runs'}</Badge> : undefined}
       action={
@@ -26,14 +27,14 @@ function LogisticsCard({ branch }: { branch?: string }) {
           to="/pickup-delivery"
           className="rounded-md bg-field px-2.5 py-1.5 text-[10px] font-bold text-ink transition hover:bg-brand/10 focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
         >
-          Manifest & Stops
+          {tr('Manifest & Stops')}
         </Link>
       }
     >
       {isLoading ? (
         <CardLoading label="Loading logistics…" rows={2} />
       ) : isError && !data ? (
-        <CardError title="Couldn’t load the logistics" error={error} retrying={isFetching} onRetry={() => void refetch()} />
+        <CardError title={tr('Couldn’t load the logistics')} error={error} retrying={isFetching} onRetry={() => void refetch()} />
       ) : (
         <div className={`transition-opacity ${isFetching ? 'opacity-60' : ''}`}>
           <dl className="grid grid-cols-4 gap-2 rounded-md bg-field px-3 py-2.5 text-center">

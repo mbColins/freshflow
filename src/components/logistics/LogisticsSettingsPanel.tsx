@@ -7,6 +7,7 @@ import { errorMessage, serverMessage } from '../../utils/apiErrors'
 import { fieldClass, primaryButton, sectionTitle } from '../orders/styles'
 import FormAlert from '../ui/FormAlert'
 import FormField from '../ui/FormField'
+import { tr } from '../../utils/settings'
 
 type SettingsField = keyof LogisticsSettings
 // Typed as text so an empty field reads as missing, not 0
@@ -96,7 +97,7 @@ function LogisticsSettingsPanel({ branches }: { branches: BranchOption[] }) {
     <section className="space-y-3 rounded-xl bg-white p-4 ring-1 ring-line">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className={sectionTitle}>Branch delivery pricing</h2>
+          <h2 className={sectionTitle}>{tr('Branch delivery pricing')}</h2>
           <p className="mt-1 text-xs text-muted">
             A job’s fee is the zone’s fee plus these surcharges. Only the business owner can change them.
           </p>
@@ -104,7 +105,7 @@ function LogisticsSettingsPanel({ branches }: { branches: BranchOption[] }) {
         {branches.length > 1 && (
           <div className="w-full sm:w-56">
             <label htmlFor={`${id}-branch`} className="sr-only">
-              Branch
+              {tr('Branch')}
             </label>
             <select id={`${id}-branch`} value={branchId} onChange={(event) => setPicked(event.target.value)} className={fieldClass}>
               {branches.map(({ uuid, name }) => (

@@ -27,6 +27,7 @@ import {
 import { fieldClass, iconButton, primaryButton, secondaryButton, sectionTitle } from '../orders/styles'
 import Modal from '../ui/Modal'
 import FormField from '../ui/FormField'
+import { tr } from '../../utils/settings'
 
 function ChannelPicker({
   value,
@@ -39,7 +40,7 @@ function ChannelPicker({
   unavailable?: NotificationChannel[]
 }) {
   return (
-    <div role="group" aria-label="Channels" className="flex flex-wrap gap-1.5">
+    <div role="group" aria-label={tr('Channels')} className="flex flex-wrap gap-1.5">
       {CHANNELS.map((channel) => {
         const on = value.includes(channel)
         const blocked = unavailable.includes(channel)
@@ -156,19 +157,19 @@ export function ComposeDialog({
       open
       onClose={onClose}
       variant="lg"
-      title="Create Notification"
+      title={tr('Create Notification')}
       subtitle={`Step ${step + 1} of ${COMPOSE_STEPS.length}: ${COMPOSE_STEPS[step]}`}
       footer={
         <>
           {step > 0 && (
             <button type="button" onClick={() => setStep(step - 1)} className={`${secondaryButton} mr-auto`}>
               <ArrowLeft className="size-4" aria-hidden="true" />
-              Back
+              {tr('Back')}
             </button>
           )}
           {step < last ? (
             <button type="button" onClick={() => setStep(step + 1)} className={primaryButton}>
-              Continue
+              {tr('Continue')}
               <ArrowRight className="size-4" aria-hidden="true" />
             </button>
           ) : (
@@ -185,7 +186,7 @@ export function ComposeDialog({
         </>
       }
     >
-      <ol className="mb-5 flex gap-1" aria-label="Wizard steps">
+      <ol className="mb-5 flex gap-1" aria-label={tr('Wizard steps')}>
         {COMPOSE_STEPS.map((label, index) => (
           <li key={label} className="min-w-0 flex-1">
             <button type="button" aria-current={index === step ? 'step' : undefined} onClick={() => setStep(index)} className="block w-full rounded-sm text-left focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none">
@@ -198,7 +199,7 @@ export function ComposeDialog({
 
       {step === 0 && (
         <div className="space-y-3">
-          <div role="radiogroup" aria-label="Audience" className="grid gap-2 sm:grid-cols-2">
+          <div role="radiogroup" aria-label={tr('Audience')} className="grid gap-2 sm:grid-cols-2">
             {COMPOSE_AUDIENCES.map(({ value, label, kind, help }) => {
               const selected = input.audience === value
               return (
@@ -220,7 +221,7 @@ export function ComposeDialog({
               )
             })}
           </div>
-          <FormField label="Limit to a branch" htmlFor="compose-branch">
+          <FormField label={tr('Limit to a branch')} htmlFor="compose-branch">
             <select
               id="compose-branch"
               value={input.branchId}
@@ -239,7 +240,7 @@ export function ComposeDialog({
             <p role="alert" className="text-[11px] text-danger">
               The branches couldn’t be loaded.{' '}
               <button type="button" onClick={branchStatus.retry} className="rounded-sm font-semibold underline focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none">
-                Try again
+                {tr('Try again')}
               </button>
             </p>
           )}
@@ -263,7 +264,7 @@ export function ComposeDialog({
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-3">
             {templates.length > 0 && (
-              <FormField label="Use a template" htmlFor="compose-template">
+              <FormField label={tr('Use a template')} htmlFor="compose-template">
                 <select id="compose-template" value={offered.some(({ id }) => id === templateId) ? templateId : ''} onChange={(event) => applyTemplate(event.target.value)} className={fieldClass}>
                   <option value="">{offered.length === 0 ? 'No active template for the chosen channels' : 'Write it myself'}</option>
                   {offered.map((template) => (
@@ -272,10 +273,10 @@ export function ComposeDialog({
                 </select>
               </FormField>
             )}
-            <FormField label="Title" htmlFor="compose-title">
-              <input id="compose-title" autoComplete="off" placeholder="e.g. Holiday opening hours" value={input.title} onChange={(event) => patch({ title: event.target.value })} className={fieldClass} />
+            <FormField label={tr('Title')} htmlFor="compose-title">
+              <input id="compose-title" autoComplete="off" placeholder={tr('e.g. Holiday opening hours')} value={input.title} onChange={(event) => patch({ title: event.target.value })} className={fieldClass} />
             </FormField>
-            <FormField label="Message" htmlFor="compose-message">
+            <FormField label={tr('Message')} htmlFor="compose-message">
               <textarea id="compose-message" rows={5} value={input.message} onChange={(event) => patch({ message: event.target.value })} className={`${fieldClass} h-auto py-2`} />
             </FormField>
             <p className="text-[11px] text-muted">{'{{customerName}}'} and {'{{branchName}}'} are filled in for each person who receives it.</p>
@@ -296,7 +297,7 @@ export function ComposeDialog({
 
       {step === 3 && (
         <div className="space-y-3">
-          <div role="radiogroup" aria-label="Delivery" className="grid gap-2 sm:grid-cols-2">
+          <div role="radiogroup" aria-label={tr('Delivery')} className="grid gap-2 sm:grid-cols-2">
             {(
               [
                 [false, 'Send now', 'Goes out as soon as you confirm.'],
@@ -317,7 +318,7 @@ export function ComposeDialog({
             ))}
           </div>
           {later && (
-            <FormField label="Send at" htmlFor="compose-when">
+            <FormField label={tr('Send at')} htmlFor="compose-when">
               <input id="compose-when" type="datetime-local" value={input.scheduledFor} onChange={(event) => patch({ scheduledFor: event.target.value })} className={`${fieldClass} sm:w-64!`} />
             </FormField>
           )}
@@ -378,30 +379,30 @@ export function RuleDialog({ rule, onClose, onSave }: { rule: AutomationRule; on
       onClose={onClose}
       variant="lg"
       title={rule.name ? `Edit rule: ${rule.name}` : 'New Automation Rule'}
-      subtitle="Describe what should be sent, to whom, when something happens."
+      subtitle={tr('Describe what should be sent, to whom, when something happens.')}
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button type="button" disabled={!valid} onClick={() => onSave({ ...draft, name: draft.name.trim(), active: false })} className={secondaryButton}>
-            Save as Off
+            {tr('Save as Off')}
           </button>
           <button type="button" disabled={!valid} onClick={() => onSave({ ...draft, name: draft.name.trim(), active: true })} className={primaryButton}>
-            Save and Activate
+            {tr('Save and Activate')}
           </button>
         </>
       }
     >
       <div className="space-y-4">
-        <FormField label="Rule name" htmlFor="rule-name">
-          <input id="rule-name" autoComplete="off" placeholder="e.g. Order ready" value={draft.name} onChange={(event) => patch({ name: event.target.value })} className={`${fieldClass} sm:w-80!`} />
+        <FormField label={tr('Rule name')} htmlFor="rule-name">
+          <input id="rule-name" autoComplete="off" placeholder={tr('e.g. Order ready')} value={draft.name} onChange={(event) => patch({ name: event.target.value })} className={`${fieldClass} sm:w-80!`} />
         </FormField>
 
         <div className="space-y-2 rounded-lg bg-field p-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className={`${block} bg-white text-muted ring-1 ring-line`}>WHEN</span>
-            <select aria-label="Trigger" value={draft.trigger} onChange={(event) => patch({ trigger: event.target.value })} className={`${fieldClass} w-auto! bg-white`}>
+            <select aria-label={tr('Trigger')} value={draft.trigger} onChange={(event) => patch({ trigger: event.target.value })} className={`${fieldClass} w-auto! bg-white`}>
               {RULE_TRIGGERS.map((trigger) => (
                 <option key={trigger}>{trigger}</option>
               ))}
@@ -412,7 +413,7 @@ export function RuleDialog({ rule, onClose, onSave }: { rule: AutomationRule; on
               {index === 0 ? (
                 <span className={`${block} bg-white text-muted ring-1 ring-line`}>IF</span>
               ) : (
-                <select aria-label="Combine conditions with" value={draft.logic} onChange={(event) => patch({ logic: event.target.value as AutomationRule['logic'] })} className={`${fieldClass} h-7 w-auto! bg-white text-[10px] font-bold`}>
+                <select aria-label={tr('Combine conditions with')} value={draft.logic} onChange={(event) => patch({ logic: event.target.value as AutomationRule['logic'] })} className={`${fieldClass} h-7 w-auto! bg-white text-[10px] font-bold`}>
                   <option>AND</option>
                   <option>OR</option>
                 </select>
@@ -435,7 +436,7 @@ export function RuleDialog({ rule, onClose, onSave }: { rule: AutomationRule; on
           ))}
           <button type="button" onClick={() => patch({ conditions: [...draft.conditions, { field: fields[0], value: RULE_FIELDS[fields[0]][0] }] })} className={`${secondaryButton} h-8`}>
             <Plus className="size-3.5 text-muted" aria-hidden="true" />
-            Add condition
+            {tr('Add condition')}
           </button>
         </div>
 
@@ -446,7 +447,7 @@ export function RuleDialog({ rule, onClose, onSave }: { rule: AutomationRule; on
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <span className={`${block} bg-brand/10 text-brand`}>TO</span>
-            <select aria-label="Recipient" value={draft.audience} onChange={(event) => patch({ audience: event.target.value })} className={`${fieldClass} w-auto! bg-white`}>
+            <select aria-label={tr('Recipient')} value={draft.audience} onChange={(event) => patch({ audience: event.target.value })} className={`${fieldClass} w-auto! bg-white`}>
               {RULE_RECIPIENTS.map((recipient) => (
                 <option key={recipient}>{recipient}</option>
               ))}
@@ -478,34 +479,34 @@ export function TemplateDialog({ template, onClose, onSave }: { template: Messag
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button type="button" disabled={!valid} onClick={() => onSave({ ...draft, name: draft.name.trim(), updatedAt: new Date().toISOString() })} className={primaryButton}>
-            Save Template
+            {tr('Save Template')}
           </button>
         </>
       }
     >
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="grid content-start gap-3 sm:grid-cols-2">
-          <FormField label="Template name" htmlFor="template-name" wide>
+          <FormField label={tr('Template name')} htmlFor="template-name" wide>
             <input id="template-name" autoComplete="off" value={draft.name} onChange={(event) => patch({ name: event.target.value })} className={fieldClass} />
           </FormField>
-          <FormField label="Category" htmlFor="template-category">
+          <FormField label={tr('Category')} htmlFor="template-category">
             <select id="template-category" value={draft.category} onChange={(event) => patch({ category: event.target.value as NotificationCategory })} className={fieldClass}>
               {CATEGORIES.map(({ value, label }) => (
                 <option key={value} value={value}>{label}</option>
               ))}
             </select>
           </FormField>
-          <FormField label="Channel" htmlFor="template-channel">
+          <FormField label={tr('Channel')} htmlFor="template-channel">
             <select id="template-channel" value={draft.channel} onChange={(event) => patch({ channel: event.target.value as NotificationChannel })} className={fieldClass}>
               {CHANNELS.map((channel) => (
                 <option key={channel}>{channel}</option>
               ))}
             </select>
           </FormField>
-          <FormField label="Language" htmlFor="template-language">
+          <FormField label={tr('Language')} htmlFor="template-language">
             <select id="template-language" value={draft.language} onChange={(event) => patch({ language: event.target.value as MessageTemplate['language'] })} className={fieldClass}>
               <option>English</option>
               <option>French</option>
@@ -514,7 +515,7 @@ export function TemplateDialog({ template, onClose, onSave }: { template: Messag
           <FormField label={draft.channel === 'Email' ? 'Subject' : 'Title'} htmlFor="template-subject">
             <input id="template-subject" autoComplete="off" value={draft.subject} onChange={(event) => patch({ subject: event.target.value })} className={fieldClass} />
           </FormField>
-          <FormField label="Message" htmlFor="template-body" wide>
+          <FormField label={tr('Message')} htmlFor="template-body" wide>
             <textarea id="template-body" rows={5} value={draft.body} onChange={(event) => patch({ body: event.target.value })} className={`${fieldClass} h-auto py-2 font-mono text-[11px]`} />
           </FormField>
           <div className="sm:col-span-2">

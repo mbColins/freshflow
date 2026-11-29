@@ -7,6 +7,7 @@ import { formatXaf } from '../../utils/orders'
 import { fieldClass, primaryButton, secondaryButton } from '../orders/styles'
 import Modal from '../ui/Modal'
 import FormField from '../ui/FormField'
+import { tr } from '../../utils/settings'
 
 type TextKey = 'name' | 'id' | 'manufacturer' | 'model' | 'serial' | 'description' | 'area' | 'zone'
 
@@ -49,7 +50,7 @@ function MachineWizard({
         id={id}
         autoComplete="off"
         disabled={options.disabled}
-        placeholder={options.placeholder}
+        placeholder={options.placeholder ? tr(options.placeholder) : undefined}
         value={draft[key]}
         onChange={(event) => {
           if (key === 'id') setIdEdited(true)
@@ -94,12 +95,12 @@ function MachineWizard({
           {step > 0 && (
             <button type="button" onClick={() => setStep(step - 1)} className={`${secondaryButton} mr-auto`}>
               <ArrowLeft className="size-4" aria-hidden="true" />
-              Back
+              {tr('Back')}
             </button>
           )}
           {step < last ? (
             <button type="button" onClick={() => setStep(step + 1)} className={primaryButton}>
-              Continue
+              {tr('Continue')}
               <ArrowRight className="size-4" aria-hidden="true" />
             </button>
           ) : (
@@ -111,7 +112,7 @@ function MachineWizard({
         </>
       }
     >
-      <ol className="mb-5 flex gap-1 overflow-x-auto" aria-label="Wizard steps">
+      <ol className="mb-5 flex gap-1 overflow-x-auto" aria-label={tr('Wizard steps')}>
         {MACHINE_WIZARD_STEPS.map((label, index) => (
           <li key={label} className="min-w-16 flex-1">
             <button
@@ -132,7 +133,7 @@ function MachineWizard({
       {step === 0 && (
         <div className="grid gap-3 sm:grid-cols-2">
           {text('machine-name', 'Machine name', 'name', { placeholder: 'e.g. Washer #15' })}
-          <FormField label="Machine type" htmlFor="machine-type">
+          <FormField label={tr('Machine type')} htmlFor="machine-type">
             <select id="machine-type" value={draft.type} onChange={(event) => chooseType(event.target.value as MachineType)} className={fieldClass}>
               {MACHINE_TYPES.map(({ value }) => (
                 <option key={value}>{value}</option>
@@ -143,13 +144,13 @@ function MachineWizard({
           {text('machine-serial', 'Serial number', 'serial', { placeholder: 'SN-9283847' })}
           {text('machine-maker', 'Manufacturer', 'manufacturer')}
           {text('machine-model', 'Model', 'model')}
-          <FormField label="Year purchased" htmlFor="machine-year">
+          <FormField label={tr('Year purchased')} htmlFor="machine-year">
             <input id="machine-year" type="number" min={1990} max={2100} value={draft.yearPurchased} onChange={(event) => patch({ yearPurchased: Number(event.target.value) })} className={fieldClass} />
           </FormField>
-          <FormField label="Purchase cost (XAF)" htmlFor="machine-cost">
+          <FormField label={tr('Purchase cost (XAF)')} htmlFor="machine-cost">
             <input id="machine-cost" type="number" min={0} step={50_000} value={draft.purchaseCost} onChange={(event) => patch({ purchaseCost: Math.max(0, Number(event.target.value)) })} className={fieldClass} />
           </FormField>
-          <FormField label="Description" htmlFor="machine-description" wide>
+          <FormField label={tr('Description')} htmlFor="machine-description" wide>
             <textarea id="machine-description" rows={2} value={draft.description} onChange={(event) => patch({ description: event.target.value })} className={`${fieldClass} h-auto py-2`} />
           </FormField>
         </div>
@@ -157,7 +158,7 @@ function MachineWizard({
 
       {step === 1 && (
         <div className="grid gap-3 sm:grid-cols-2">
-          <FormField label="Branch" htmlFor="machine-branch" hint={mode === 'edit' ? 'Use Transfer Machine to move it to another branch, so the move is recorded.' : undefined}>
+          <FormField label={tr('Branch')} htmlFor="machine-branch" hint={mode === 'edit' ? 'Use Transfer Machine to move it to another branch, so the move is recorded.' : undefined}>
             <select id="machine-branch" disabled={mode === 'edit'} value={draft.branchId} onChange={(event) => patch({ branchId: event.target.value })} className={`${fieldClass} disabled:opacity-60`}>
               {branches.map(({ id, name }) => (
                 <option key={id} value={id}>{name}</option>
@@ -183,10 +184,10 @@ function MachineWizard({
               />
             </FormField>
           ))}
-          <FormField label="Warranty ends" htmlFor="spec-warranty">
+          <FormField label={tr('Warranty ends')} htmlFor="spec-warranty">
             <input id="spec-warranty" type="date" value={draft.specs.warrantyEnd} onChange={(event) => patch({ specs: { ...draft.specs, warrantyEnd: event.target.value } })} className={fieldClass} />
           </FormField>
-          <FormField label="Preventive maintenance every (days)" htmlFor="spec-frequency">
+          <FormField label={tr('Preventive maintenance every (days)')} htmlFor="spec-frequency">
             <input id="spec-frequency" type="number" min={1} value={draft.maintenanceEveryDays} onChange={(event) => patch({ maintenanceEveryDays: Math.max(1, Number(event.target.value)) })} className={fieldClass} />
           </FormField>
         </div>

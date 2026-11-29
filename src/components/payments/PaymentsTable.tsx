@@ -24,6 +24,7 @@ import { getRefundable, getTxnStatus } from '../../utils/payments'
 import { fieldClass, iconButton, secondaryButton } from '../orders/styles'
 import Badge from '../ui/Badge'
 import Menu, { MenuItem } from '../ui/Menu'
+import { tr } from '../../utils/settings'
 
 const cellClass = 'px-2.5 py-3 align-top'
 const headClass =
@@ -126,7 +127,7 @@ function PaymentsTable({
             className={`${secondaryButton} h-8`}
           >
             <Download className="size-3.5 text-muted" aria-hidden="true" />
-            Export CSV
+            {tr('Export CSV')}
           </button>
         </div>
         <div className="relative">
@@ -137,8 +138,8 @@ function PaymentsTable({
           <input
             ref={searchRef}
             type="search"
-            aria-label="Search transactions"
-            placeholder="Search transaction, order, customer, phone, receipt or reference…"
+            aria-label={tr('Search transactions')}
+            placeholder={tr('Search transaction, order, customer, phone, receipt or reference…')}
             value={filters.query}
             onChange={(event) => onChange({ query: event.target.value })}
             className={`${fieldClass} h-10 pr-10 pl-9`}
@@ -149,12 +150,12 @@ function PaymentsTable({
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <select
-            aria-label="Payment status"
+            aria-label={tr('Payment status')}
             value={filters.status}
             onChange={(event) => onChange({ status: event.target.value as TxnStatus | '' })}
             className={select}
           >
-            <option value="">All statuses</option>
+            <option value="">{tr('All statuses')}</option>
             {TXN_STATUSES.map(({ id, label }) => (
               <option key={id} value={id}>
                 {label}
@@ -162,46 +163,46 @@ function PaymentsTable({
             ))}
           </select>
           <select
-            aria-label="Payment method"
+            aria-label={tr('Payment method')}
             value={filters.method}
             onChange={(event) => onChange({ method: event.target.value as PayMethod | '' })}
             className={select}
           >
-            <option value="">All methods</option>
+            <option value="">{tr('All methods')}</option>
             {PAY_METHODS.map(({ id }) => (
               <option key={id}>{id}</option>
             ))}
           </select>
           <select
-            aria-label="Cashier"
+            aria-label={tr('Cashier')}
             value={filters.cashier}
             onChange={(event) => onChange({ cashier: event.target.value })}
             className={select}
           >
-            <option value="">All cashiers</option>
+            <option value="">{tr('All cashiers')}</option>
             {cashiers.map((name) => (
               <option key={name}>{name}</option>
             ))}
           </select>
           <select
-            aria-label="Quick view"
+            aria-label={tr('Quick view')}
             value={filters.view}
             onChange={(event) =>
               onChange({ view: event.target.value as PaymentFilters['view'] })
             }
             className={select}
           >
-            <option value="">All transactions</option>
-            <option value="digital">Digital only</option>
-            <option value="unreconciled">Not reconciled</option>
-            <option value="review">Requires review</option>
+            <option value="">{tr('All transactions')}</option>
+            <option value="digital">{tr('Digital only')}</option>
+            <option value="unreconciled">{tr('Not reconciled')}</option>
+            <option value="review">{tr('Requires review')}</option>
           </select>
           <input
             type="number"
             min="0"
             inputMode="numeric"
-            aria-label="Minimum amount in XAF"
-            placeholder="Min amount"
+            aria-label={tr('Minimum amount in XAF')}
+            placeholder={tr('Min amount')}
             value={filters.minAmount}
             onChange={(event) => onChange({ minAmount: event.target.value })}
             className={`${fieldClass} w-28!`}
@@ -212,7 +213,7 @@ function PaymentsTable({
               onClick={onReset}
               className="rounded-sm text-xs font-semibold text-brand hover:underline focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
             >
-              Clear
+              {tr('Clear')}
             </button>
           )}
         </div>
@@ -221,13 +222,13 @@ function PaymentsTable({
       {selected.length > 0 && (
         <div
           role="region"
-          aria-label="Bulk actions"
+          aria-label={tr('Bulk actions')}
           className="flex flex-wrap items-center gap-2 rounded-xl bg-ink px-3 py-2.5 text-white"
         >
           <p className="mr-2 text-xs font-bold">Selected: {selected.length}</p>
           <button type="button" onClick={() => onExport(selected)} className={bulkActionClass}>
             <Download className="size-3.5" aria-hidden="true" />
-            Export
+            {tr('Export')}
           </button>
           {canReconcile && (
             <button
@@ -236,7 +237,7 @@ function PaymentsTable({
               className={bulkActionClass}
             >
               <CheckCheck className="size-3.5" aria-hidden="true" />
-              Reconcile
+              {tr('Reconcile')}
             </button>
           )}
           <button
@@ -245,12 +246,12 @@ function PaymentsTable({
             className={bulkActionClass}
           >
             <Flag className="size-3.5" aria-hidden="true" />
-            Mark for Investigation
+            {tr('Mark for Investigation')}
           </button>
           <button
             type="button"
             onClick={onClearSelection}
-            aria-label="Clear selection"
+            aria-label={tr('Clear selection')}
             className={`${bulkActionClass} ml-auto w-8 justify-center px-0`}
           >
             <X className="size-4" aria-hidden="true" />
@@ -264,7 +265,7 @@ function PaymentsTable({
           <p className="mt-1 text-xs text-muted">No payments found for these filters.</p>
           {filtersActive && (
             <button type="button" onClick={onReset} className={`${secondaryButton} mt-3`}>
-              Clear Filters
+              {tr('Clear Filters')}
             </button>
           )}
         </div>
@@ -277,22 +278,22 @@ function PaymentsTable({
                   <th scope="col" className={`${headClass} w-8`}>
                     <input
                       type="checkbox"
-                      aria-label="Select all transactions"
+                      aria-label={tr('Select all transactions')}
                       checked={allSelected}
                       onChange={(event) => onToggleAll(event.target.checked)}
                       className="size-4 accent-brand"
                     />
                   </th>
-                  <th scope="col" className={headClass}>Transaction</th>
-                  <th scope="col" className={headClass}>Time</th>
-                  <th scope="col" className={headClass}>Customer & order</th>
-                  <th scope="col" className={`${headClass} text-right`}>Amount</th>
-                  <th scope="col" className={headClass}>Method</th>
-                  <th scope="col" className={headClass}>Reference</th>
-                  <th scope="col" className={headClass}>Status</th>
-                  <th scope="col" className={headClass}>Cashier</th>
+                  <th scope="col" className={headClass}>{tr('Transaction')}</th>
+                  <th scope="col" className={headClass}>{tr('Time')}</th>
+                  <th scope="col" className={headClass}>{tr('Customer & order')}</th>
+                  <th scope="col" className={`${headClass} text-right`}>{tr('Amount')}</th>
+                  <th scope="col" className={headClass}>{tr('Method')}</th>
+                  <th scope="col" className={headClass}>{tr('Reference')}</th>
+                  <th scope="col" className={headClass}>{tr('Status')}</th>
+                  <th scope="col" className={headClass}>{tr('Cashier')}</th>
                   <th scope="col" className={`${headClass} right-0 z-20`}>
-                    <span className="sr-only">Actions</span>
+                    <span className="sr-only">{tr('Actions')}</span>
                   </th>
                 </tr>
               </thead>

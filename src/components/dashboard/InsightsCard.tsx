@@ -4,6 +4,7 @@ import { useGetInsightsQuery } from '../../services/dashboardCardsApi'
 import Badge from '../ui/Badge'
 import { CardEmpty, CardError, CardLoading } from './CardStatus'
 import DashboardCard from './DashboardCard'
+import { tr } from '../../utils/settings'
 
 // Icon names the backend sends with each insight
 const ICONS: Record<string, LucideIcon> = {
@@ -21,13 +22,13 @@ function InsightsCard({ branch }: { branch?: string }) {
   const insights = data ?? []
 
   return (
-    <DashboardCard title="Plant Insights" subtitle="What stands out this month" icon={Sparkles} badge={<Badge>Updated hourly</Badge>}>
+    <DashboardCard title={tr('Plant Insights')} subtitle={tr('What stands out this month')} icon={Sparkles} badge={<Badge>Updated hourly</Badge>}>
       {isLoading ? (
         <CardLoading label="Loading insights…" />
       ) : isError && !data ? (
-        <CardError title="Couldn’t load the insights" error={error} retrying={isFetching} onRetry={() => void refetch()} />
+        <CardError title={tr('Couldn’t load the insights')} error={error} retrying={isFetching} onRetry={() => void refetch()} />
       ) : insights.length === 0 ? (
-        <CardEmpty title="Not enough data yet">Insights appear once the month has a few orders.</CardEmpty>
+        <CardEmpty title={tr('Not enough data yet')}>Insights appear once the month has a few orders.</CardEmpty>
       ) : (
         <ul className={`space-y-2 transition-opacity ${isFetching ? 'opacity-60' : ''}`}>
           {insights.map(({ id, icon, title, body }) => {

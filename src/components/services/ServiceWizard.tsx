@@ -44,6 +44,7 @@ import FormAlert from '../ui/FormAlert'
 import Modal from '../ui/Modal'
 import { ServiceIcon, WorkflowChain } from './ServiceBits'
 import FormField from '../ui/FormField'
+import { tr } from '../../utils/settings'
 
 const STEPS = [
   'Basic',
@@ -272,7 +273,7 @@ function ServiceWizard({
               className={`${secondaryButton} mr-auto`}
             >
               <ArrowLeft className="size-4" aria-hidden="true" />
-              Back
+              {tr('Back')}
             </button>
           )}
           {step < STEPS.length - 1 ? (
@@ -281,7 +282,7 @@ function ServiceWizard({
               onClick={() => setStep(step + 1)}
               className={primaryButton}
             >
-              Continue
+              {tr('Continue')}
               <ArrowRight className="size-4" aria-hidden="true" />
             </button>
           ) : editingLive ? (
@@ -311,7 +312,7 @@ function ServiceWizard({
                 className={primaryButton}
               >
                 <Check className="size-4" aria-hidden="true" />
-                Publish Service
+                {tr('Publish Service')}
               </button>
             </>
           )}
@@ -323,7 +324,7 @@ function ServiceWizard({
           <FormAlert>{error}</FormAlert>
         </div>
       )}
-      <ol className="mb-5 flex gap-1 overflow-x-auto" aria-label="Wizard steps">
+      <ol className="mb-5 flex gap-1 overflow-x-auto" aria-label={tr('Wizard steps')}>
         {STEPS.map((label, index) => (
           <li key={label} className="min-w-16 flex-1">
             <button
@@ -347,7 +348,7 @@ function ServiceWizard({
 
       {step === 0 && (
         <div className="grid gap-3 sm:grid-cols-2">
-          <FormField label="Service name" htmlFor="service-name">
+          <FormField label={tr('Service name')} htmlFor="service-name">
             <input
               id="service-name"
               autoFocus
@@ -358,12 +359,12 @@ function ServiceWizard({
               className={fieldClass}
             />
           </FormField>
-          <FormField label="Service code" htmlFor="service-code">
+          <FormField label={tr('Service code')} htmlFor="service-code">
             <div className="flex gap-1">
               <input
                 id="service-code"
                 autoComplete="off"
-                placeholder="Generated from the name"
+                placeholder={tr('Generated from the name')}
                 // The code identifies the service, so it is fixed once created
                 readOnly={Boolean(service)}
                 value={code}
@@ -380,15 +381,15 @@ function ServiceWizard({
                   patch({ id: '' })
                 }}
                 disabled={Boolean(service)}
-                aria-label="Generate code from name"
-                title="Generate code from name"
+                aria-label={tr('Generate code from name')}
+                title={tr('Generate code from name')}
                 className={`${iconButton} size-9 bg-field disabled:opacity-40`}
               >
                 <RefreshCw className="size-4" aria-hidden="true" />
               </button>
             </div>
           </FormField>
-          <FormField label="Category" htmlFor="service-category">
+          <FormField label={tr('Category')} htmlFor="service-category">
             <select
               id="service-category"
               value={draft.category}
@@ -401,7 +402,7 @@ function ServiceWizard({
             </select>
           </FormField>
           <fieldset>
-            <legend className={labelClass}>Icon</legend>
+            <legend className={labelClass}>{tr('Icon')}</legend>
             <div className="flex flex-wrap gap-1.5">
               {SERVICE_ICONS.map((icon) => (
                 <button
@@ -419,11 +420,11 @@ function ServiceWizard({
               ))}
             </div>
           </fieldset>
-          <FormField label="Description" htmlFor="service-description" wide>
+          <FormField label={tr('Description')} htmlFor="service-description" wide>
             <textarea
               id="service-description"
               rows={3}
-              placeholder="e.g. Professional washing, drying and folding of everyday clothing."
+              placeholder={tr('e.g. Professional washing, drying and folding of everyday clothing.')}
               value={draft.description}
               onChange={(event) => patch({ description: event.target.value })}
               className={`${fieldClass} h-auto py-2`}
@@ -435,7 +436,7 @@ function ServiceWizard({
       {step === 1 && (
         <div className="space-y-4">
           <div className="grid gap-3 sm:grid-cols-2">
-            <FormField label="Pricing model" htmlFor="service-model">
+            <FormField label={tr('Pricing model')} htmlFor="service-model">
               <select
                 id="service-model"
                 value={draft.pricingModel}
@@ -477,13 +478,13 @@ function ServiceWizard({
                 className={fieldClass}
               />
             </FormField>
-            <FormField label="Maximum quantity (optional)" htmlFor="service-max">
+            <FormField label={tr('Maximum quantity (optional)')} htmlFor="service-max">
               <input
                 id="service-max"
                 type="number"
                 min="1"
                 inputMode="numeric"
-                placeholder="No limit"
+                placeholder={tr('No limit')}
                 value={draft.maxQty ?? ''}
                 onChange={(event) =>
                   patch({ maxQty: event.target.value ? numeric(event.target.value) : null })
@@ -495,7 +496,7 @@ function ServiceWizard({
 
           {custom && (
             <section>
-              <h3 className={sectionTitle}>Item pricing table</h3>
+              <h3 className={sectionTitle}>{tr('Item pricing table')}</h3>
               <ul className="mt-2 space-y-2">
                 {draft.itemPrices.map((row, index) => {
                   const update = (change: Partial<typeof row>) =>
@@ -510,8 +511,8 @@ function ServiceWizard({
                       className="grid grid-cols-[1fr_2rem] gap-2 rounded-lg bg-field p-2 sm:grid-cols-[1fr_8rem_8rem_2rem]"
                     >
                       <input
-                        aria-label="Item name"
-                        placeholder="Item, e.g. Shirt"
+                        aria-label={tr('Item name')}
+                        placeholder={tr('Item, e.g. Shirt')}
                         value={row.item}
                         onChange={(event) => update({ item: event.target.value })}
                         className={`${fieldClass} bg-white`}
@@ -521,7 +522,7 @@ function ServiceWizard({
                         min="0"
                         inputMode="numeric"
                         aria-label={`Price for ${row.item || 'item'} in XAF`}
-                        placeholder="Price"
+                        placeholder={tr('Price')}
                         value={row.price || ''}
                         onChange={(event) => update({ price: numeric(event.target.value) })}
                         className={`${fieldClass} bg-white max-sm:col-start-1`}
@@ -531,7 +532,7 @@ function ServiceWizard({
                         min="0"
                         inputMode="numeric"
                         aria-label={`Express price for ${row.item || 'item'} in XAF`}
-                        placeholder="Express price"
+                        placeholder={tr('Express price')}
                         value={row.expressPrice || ''}
                         onChange={(event) =>
                           update({ expressPrice: numeric(event.target.value) })
@@ -569,7 +570,7 @@ function ServiceWizard({
                 className={`${secondaryButton} mt-2`}
               >
                 <Plus className="size-4 text-muted" aria-hidden="true" />
-                Add Item
+                {tr('Add Item')}
               </button>
             </section>
           )}
@@ -579,7 +580,7 @@ function ServiceWizard({
       {step === 2 && (
         <div className="space-y-4">
           <section>
-            <h3 className={sectionTitle}>Processing stages</h3>
+            <h3 className={sectionTitle}>{tr('Processing stages')}</h3>
             <ol className="mt-2 flex flex-wrap items-stretch gap-2">
               {draft.workflow.map((stage, index) => (
                 <li
@@ -625,7 +626,7 @@ function ServiceWizard({
             </ol>
             <div className="mt-3 flex gap-2">
               <select
-                aria-label="Stage to add"
+                aria-label={tr('Stage to add')}
                 value={stageToAdd}
                 onChange={(event) => setStageToAdd(event.target.value)}
                 className={`${fieldClass} sm:w-56`}
@@ -648,12 +649,12 @@ function ServiceWizard({
                 className={secondaryButton}
               >
                 <Plus className="size-4 text-muted" aria-hidden="true" />
-                Add Stage
+                {tr('Add Stage')}
               </button>
             </div>
           </section>
           <div className="grid gap-3 sm:grid-cols-2">
-            <FormField label="Standard processing time (hours)" htmlFor="service-hours">
+            <FormField label={tr('Standard processing time (hours)')} htmlFor="service-hours">
               <input
                 id="service-hours"
                 type="number"
@@ -673,7 +674,7 @@ function ServiceWizard({
       {step === 3 && (
         <div className="space-y-4">
           <fieldset>
-            <legend className={sectionTitle}>Required machines</legend>
+            <legend className={sectionTitle}>{tr('Required machines')}</legend>
             <div className="mt-2 grid gap-2 sm:grid-cols-2">
               {MACHINE_TYPES.map(({ name, available, capacity }) => (
                 <label key={name} className={checkRowClass}>
@@ -695,7 +696,7 @@ function ServiceWizard({
           </fieldset>
 
           <div className="grid gap-3 sm:grid-cols-3">
-            <FormField label="Staff skill" htmlFor="service-skill">
+            <FormField label={tr('Staff skill')} htmlFor="service-skill">
               <select
                 id="service-skill"
                 value={draft.staffSkill}
@@ -707,13 +708,13 @@ function ServiceWizard({
                 ))}
               </select>
             </FormField>
-            <FormField label="Daily capacity (optional)" htmlFor="service-capacity">
+            <FormField label={tr('Daily capacity (optional)')} htmlFor="service-capacity">
               <input
                 id="service-capacity"
                 type="number"
                 min="0"
                 inputMode="numeric"
-                placeholder="No limit"
+                placeholder={tr('No limit')}
                 value={draft.dailyCapacity ?? ''}
                 onChange={(event) =>
                   patch({
@@ -723,10 +724,10 @@ function ServiceWizard({
                 className={fieldClass}
               />
             </FormField>
-            <FormField label="Capacity unit" htmlFor="service-capacity-unit">
+            <FormField label={tr('Capacity unit')} htmlFor="service-capacity-unit">
               <input
                 id="service-capacity-unit"
-                placeholder="kg, pieces…"
+                placeholder={tr('kg, pieces…')}
                 value={draft.capacityUnit}
                 onChange={(event) => patch({ capacityUnit: event.target.value })}
                 className={fieldClass}
@@ -749,7 +750,7 @@ function ServiceWizard({
                 return (
                   <li key={index} className="flex items-center gap-2">
                     <select
-                      aria-label="Material"
+                      aria-label={tr('Material')}
                       value={row.material}
                       onChange={(event) =>
                         update({
@@ -805,7 +806,7 @@ function ServiceWizard({
               className={`${secondaryButton} mt-2`}
             >
               <Plus className="size-4 text-muted" aria-hidden="true" />
-              Add Material
+              {tr('Add Material')}
             </button>
           </section>
         </div>
@@ -814,7 +815,7 @@ function ServiceWizard({
       {step === 4 && (
         <div className="space-y-4">
           <section>
-            <h3 className={sectionTitle}>Branch availability & pricing</h3>
+            <h3 className={sectionTitle}>{tr('Branch availability & pricing')}</h3>
             {branchList.isLoading && (
               <div className="mt-2 space-y-2" aria-busy="true">
                 <p className="sr-only" role="status">Loading branches…</p>
@@ -891,7 +892,7 @@ function ServiceWizard({
             </p>
           </section>
           <div className="grid gap-3 sm:grid-cols-3">
-            <FormField label="Customer visibility" htmlFor="service-visibility">
+            <FormField label={tr('Customer visibility')} htmlFor="service-visibility">
               <select
                 id="service-visibility"
                 value={draft.visibility}
@@ -908,7 +909,7 @@ function ServiceWizard({
               </select>
             </FormField>
             <fieldset className="sm:col-span-2">
-              <legend className={labelClass}>Available days</legend>
+              <legend className={labelClass}>{tr('Available days')}</legend>
               <div className="flex flex-wrap gap-1">
                 {WEEK_DAYS.map(({ value, label, short }) => {
                   const on = days.includes(value)
@@ -934,11 +935,11 @@ function ServiceWizard({
               </div>
             </fieldset>
             <fieldset>
-              <legend className={labelClass}>Available hours</legend>
+              <legend className={labelClass}>{tr('Available hours')}</legend>
               <div className="flex items-center gap-1.5">
                 <input
                   type="time"
-                  aria-label="Opening time"
+                  aria-label={tr('Opening time')}
                   value={hours.open}
                   onChange={(event) =>
                     event.target.value && patch({ availableHours: formatHours(event.target.value, hours.close) })
@@ -948,7 +949,7 @@ function ServiceWizard({
                 <span className="text-xs text-muted" aria-hidden="true">–</span>
                 <input
                   type="time"
-                  aria-label="Closing time"
+                  aria-label={tr('Closing time')}
                   value={hours.close}
                   onChange={(event) =>
                     event.target.value && patch({ availableHours: formatHours(hours.open, event.target.value) })
@@ -977,7 +978,7 @@ function ServiceWizard({
             </label>
             {draft.express.enabled && (
               <div className="mt-2 grid gap-3 sm:grid-cols-4">
-                <FormField label="Express time (hours)" htmlFor="express-hours">
+                <FormField label={tr('Express time (hours)')} htmlFor="express-hours">
                   <input
                     id="express-hours"
                     type="number"
@@ -995,7 +996,7 @@ function ServiceWizard({
                     className={fieldClass}
                   />
                 </FormField>
-                <FormField label="Surcharge (%)" htmlFor="express-surcharge">
+                <FormField label={tr('Surcharge (%)')} htmlFor="express-surcharge">
                   <input
                     id="express-surcharge"
                     type="number"
@@ -1013,7 +1014,7 @@ function ServiceWizard({
                     className={fieldClass}
                   />
                 </FormField>
-                <FormField label="Cutoff time" htmlFor="express-cutoff">
+                <FormField label={tr('Cutoff time')} htmlFor="express-cutoff">
                   <input
                     id="express-cutoff"
                     type="time"
@@ -1024,7 +1025,7 @@ function ServiceWizard({
                     className={fieldClass}
                   />
                 </FormField>
-                <FormField label="Minimum quantity" htmlFor="express-min">
+                <FormField label={tr('Minimum quantity')} htmlFor="express-min">
                   <input
                     id="express-min"
                     type="number"
@@ -1047,7 +1048,7 @@ function ServiceWizard({
           </section>
 
           <fieldset>
-            <legend className={sectionTitle}>Add-ons</legend>
+            <legend className={sectionTitle}>{tr('Add-ons')}</legend>
             <div className="mt-2 grid gap-2 sm:grid-cols-2">
               {ADD_ONS.map(({ id, name, price, description }) => (
                 <label key={id} className={checkRowClass}>
@@ -1072,7 +1073,7 @@ function ServiceWizard({
           </fieldset>
 
           <fieldset>
-            <legend className={sectionTitle}>Options offered at order creation</legend>
+            <legend className={sectionTitle}>{tr('Options offered at order creation')}</legend>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {SERVICE_OPTIONS.map((option) => {
                 const selected = draft.options.includes(option)
@@ -1097,7 +1098,7 @@ function ServiceWizard({
 
       {step === 6 && (
         <div className="space-y-4">
-          <h3 className={sectionTitle}>Service summary</h3>
+          <h3 className={sectionTitle}>{tr('Service summary')}</h3>
           <dl className="grid gap-x-4 gap-y-2 rounded-lg bg-field p-3 text-xs sm:grid-cols-2">
             {review.map(([label, value]) => (
               <div key={label} className="min-w-0">

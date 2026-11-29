@@ -15,6 +15,7 @@ import { formatDate } from '../../utils/customers'
 import { fieldClass, iconButton, secondaryButton, sectionTitle } from '../orders/styles'
 import Badge from '../ui/Badge'
 import type { BadgeTone } from '../ui/Badge'
+import { tr } from '../../utils/settings'
 
 // The drawer's lists, read from the server for one person
 
@@ -76,7 +77,7 @@ export function TasksSection({ userId, canManage }: { userId: string; canManage:
 
   return (
     <section>
-      <h3 className={sectionTitle}>Tasks</h3>
+      <h3 className={sectionTitle}>{tr('Tasks')}</h3>
       <div className="mt-2">
         {tasks.isLoading ? (
           <Loading>Loading tasks…</Loading>
@@ -105,17 +106,17 @@ export function TasksSection({ userId, canManage }: { userId: string; canManage:
                     {task.status !== 'IN_PROGRESS' && (
                       <button type="button" disabled={busyId === task.id} onClick={() => void change(task, 'IN_PROGRESS')} className={smallButton}>
                         <Play className="size-3" aria-hidden="true" />
-                        Start
+                        {tr('Start')}
                       </button>
                     )}
                     <button type="button" disabled={busyId === task.id} onClick={() => void change(task, 'DONE')} className={`${smallButton} font-bold`}>
                       <Check className="size-3" aria-hidden="true" />
-                      Done
+                      {tr('Done')}
                     </button>
                     {canManage && (
                       <button type="button" disabled={busyId === task.id} onClick={() => void change(task, 'CANCELLED')} className={`${smallButton} text-danger`}>
                         <X className="size-3" aria-hidden="true" />
-                        Cancel
+                        {tr('Cancel')}
                       </button>
                     )}
                   </div>
@@ -141,7 +142,7 @@ export function AttendanceHistorySection({ userId }: { userId: string }) {
 
   return (
     <section>
-      <h3 className={sectionTitle}>Attendance, last 30 days</h3>
+      <h3 className={sectionTitle}>{tr('Attendance, last 30 days')}</h3>
       <div className="mt-2">
         {history.isLoading ? (
           <Loading>Loading attendance…</Loading>
@@ -207,7 +208,7 @@ export function TrainingSection({ userId, canManage }: { userId: string; canMana
   return (
     <section>
       <h3 className={sectionTitle}>
-        Training{list.length > 0 && <span className="font-normal text-muted"> · {done} of {list.length} done</span>}
+        {tr('Training')}{list.length > 0 && <span className="font-normal text-muted"> · {done} of {list.length} {tr('done')}</span>}
       </h3>
       <div className="mt-2 space-y-2">
         {training.isLoading ? (
@@ -235,7 +236,7 @@ export function TrainingSection({ userId, canManage }: { userId: string; canMana
                 ) : (
                   canManage && (
                     <button type="button" onClick={() => void handleComplete(record.id)} className={smallButton}>
-                      Mark done
+                      {tr('Mark done')}
                     </button>
                   )
                 )}
@@ -246,21 +247,21 @@ export function TrainingSection({ userId, canManage }: { userId: string; canMana
         {canManage && (
           <div className="grid gap-2 sm:grid-cols-[1fr_9rem_auto]">
             <input
-              aria-label="Course"
-              placeholder="Course name"
+              aria-label={tr('Course')}
+              placeholder={tr('Course name')}
               value={course}
               onChange={(event) => setCourse(event.target.value)}
               className={fieldClass}
             />
             <input
-              aria-label="Due date"
+              aria-label={tr('Due date')}
               type="date"
               value={dueAt}
               onChange={(event) => setDueAt(event.target.value)}
               className={fieldClass}
             />
             <button type="button" disabled={!course.trim() || adding.isLoading} onClick={() => void handleAdd()} className={`${iconButton} w-auto px-3 text-xs font-semibold`}>
-              Add
+              {tr('Add')}
             </button>
           </div>
         )}

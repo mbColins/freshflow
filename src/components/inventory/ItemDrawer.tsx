@@ -21,6 +21,7 @@ import SegmentedControl from '../ui/SegmentedControl'
 import { StockGauge, StockStatusBadge } from './InventoryBits'
 import type { StockAction } from './InventoryTable'
 import { DetailBox } from '../ui/Details'
+import { tr } from '../../utils/settings'
 
 const TABS = [
   { value: 'overview', label: 'Overview' },
@@ -63,7 +64,7 @@ function ItemDrawer({ item, movements, now, permissions, onClose, onStock }: Ite
       }
       footer={
         <button type="button" onClick={onClose} className={secondaryButton}>
-          Close Drawer
+          {tr('Close Drawer')}
         </button>
       }
     >
@@ -73,7 +74,7 @@ function ItemDrawer({ item, movements, now, permissions, onClose, onStock }: Ite
             {permissions.manage && (
               <button type="button" onClick={() => onStock('add', item.id)} className={primaryButton}>
                 <PackagePlus className="size-4" aria-hidden="true" />
-                Add Stock
+                {tr('Add Stock')}
               </button>
             )}
             {(permissions.manage || permissions.consume) && (
@@ -84,13 +85,13 @@ function ItemDrawer({ item, movements, now, permissions, onClose, onStock }: Ite
                 className={secondaryButton}
               >
                 <Flame className="size-4 text-muted" aria-hidden="true" />
-                Record Consumption
+                {tr('Record Consumption')}
               </button>
             )}
             {permissions.manage && (
               <button type="button" onClick={() => onStock('adjust', item.id)} className={secondaryButton}>
                 <SlidersHorizontal className="size-4 text-muted" aria-hidden="true" />
-                Count / Adjust
+                {tr('Count / Adjust')}
               </button>
             )}
           </div>
@@ -118,7 +119,7 @@ function ItemDrawer({ item, movements, now, permissions, onClose, onStock }: Ite
           {tab === 'overview' && (
             <div className="space-y-4">
               <section>
-                <h3 className={sectionTitle}>Stock level</h3>
+                <h3 className={sectionTitle}>{tr('Stock level')}</h3>
                 <div className="mt-2 rounded-lg bg-white p-3 ring-1 ring-line">
                   <StockGauge item={item} now={now} detailed />
                   <p className="mt-2 text-[10px] text-muted">
@@ -128,7 +129,7 @@ function ItemDrawer({ item, movements, now, permissions, onClose, onStock }: Ite
                 </div>
               </section>
               <section>
-                <h3 className={sectionTitle}>Details</h3>
+                <h3 className={sectionTitle}>{tr('Details')}</h3>
                 <div className="mt-2">
                   <DetailBox
                     rows={[
@@ -146,7 +147,7 @@ function ItemDrawer({ item, movements, now, permissions, onClose, onStock }: Ite
               </section>
               {item.services.length > 0 && (
                 <section>
-                  <h3 className={sectionTitle}>Services that need this item</h3>
+                  <h3 className={sectionTitle}>{tr('Services that need this item')}</h3>
                   <ul className="mt-2 flex flex-wrap gap-1.5">
                     {item.services.map((service) => (
                       <li

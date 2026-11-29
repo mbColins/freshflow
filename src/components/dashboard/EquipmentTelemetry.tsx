@@ -8,6 +8,7 @@ import { NETWORK_ERROR_MESSAGE, errorMessage, serverMessage } from '../../utils/
 import { secondaryButton } from '../orders/styles'
 import Badge from '../ui/Badge'
 import DashboardCard from './DashboardCard'
+import { tr } from '../../utils/settings'
 
 const TYPE_ICONS: Record<MachineType, LucideIcon> = {
   'Washing Machine': WashingMachine,
@@ -33,8 +34,8 @@ function EquipmentTelemetry({ branch }: { branch?: string }) {
 
   return (
     <DashboardCard
-      title="Equipment Telemetry"
-      subtitle="Live status of the machines on the floor"
+      title={tr('Equipment Telemetry')}
+      subtitle={tr('Live status of the machines on the floor')}
       icon={Gauge}
       badge={!isLoading && !isError ? <Badge tone="success">{active} / {machines.length} running</Badge> : undefined}
     >

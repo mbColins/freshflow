@@ -5,6 +5,7 @@ import type { OrderImportResult } from '../../services/orderApi'
 import { describeError } from '../../utils/apiReasons'
 import { fieldClass, labelClass, primaryButton, secondaryButton } from './styles'
 import Modal from '../ui/Modal'
+import { tr } from '../../utils/settings'
 
 const HEADER = 'customerPhone,customerName,service,quantity,unitPrice,promisedDate,notes'
 
@@ -38,12 +39,12 @@ function ImportOrdersDialog({ onClose, onDone }: { onClose: () => void; onDone: 
       open
       onClose={onClose}
       variant="sm"
-      title="Import Orders"
-      subtitle="A CSV file with one order per row, up to 1000 rows."
+      title={tr('Import Orders')}
+      subtitle={tr('A CSV file with one order per row, up to 1000 rows.')}
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button type="button" disabled={!file || !branchId || isLoading} onClick={() => void handleImport()} className={primaryButton}>
             {isLoading ? 'Importing…' : 'Import'}
@@ -63,7 +64,7 @@ function ImportOrdersDialog({ onClose, onDone }: { onClose: () => void; onDone: 
         </p>
         <div>
           <label htmlFor="import-branch" className={labelClass}>
-            Branch
+            {tr('Branch')}
           </label>
           <select id="import-branch" value={branchId} onChange={(event) => setBranch(event.target.value)} className={fieldClass}>
             {branches.map(({ uuid, name }) => (
@@ -75,7 +76,7 @@ function ImportOrdersDialog({ onClose, onDone }: { onClose: () => void; onDone: 
         </div>
         <div>
           <label htmlFor="import-file" className={labelClass}>
-            CSV file
+            {tr('CSV file')}
           </label>
           <input
             id="import-file"

@@ -7,6 +7,7 @@ import { fieldClass, primaryButton, secondaryButton } from '../orders/styles'
 import FormAlert from '../ui/FormAlert'
 import FormField from '../ui/FormField'
 import Modal from '../ui/Modal'
+import { tr } from '../../utils/settings'
 
 const FORM_ID = 'role-form'
 const invalidClass = 'aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-danger'
@@ -93,7 +94,7 @@ function RoleDialog({ initial, editor, branches, tenants, takenNames, error, onC
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button type="submit" form={FORM_ID} disabled={isSubmitting} className={primaryButton}>
             {isSubmitting ? 'Saving…' : editing ? 'Save Role' : 'Create Role'}
@@ -104,11 +105,11 @@ function RoleDialog({ initial, editor, branches, tenants, takenNames, error, onC
       <form id={FORM_ID} noValidate onSubmit={handleSubmit((values) => onSave(toRequest(values)))} className="space-y-3">
         {error && <FormAlert>{error}</FormAlert>}
 
-        <FormField label="Role name" htmlFor={fieldId('name')} error={errors.name?.message}>
+        <FormField label={tr('Role name')} htmlFor={fieldId('name')} error={errors.name?.message}>
           <input
             id={fieldId('name')}
             autoComplete="off"
-            placeholder="e.g. Shift Supervisor"
+            placeholder={tr('e.g. Shift Supervisor')}
             {...describedBy('name')}
             {...register('name', {
               validate: (value) => {
@@ -121,7 +122,7 @@ function RoleDialog({ initial, editor, branches, tenants, takenNames, error, onC
           />
         </FormField>
 
-        <FormField label="Description" htmlFor={fieldId('description')} hint="Optional. What this role is for.">
+        <FormField label={tr('Description')} htmlFor={fieldId('description')} hint={tr('Optional. What this role is for.')}>
           <textarea
             id={fieldId('description')}
             rows={3}
@@ -138,7 +139,7 @@ function RoleDialog({ initial, editor, branches, tenants, takenNames, error, onC
 
         {!editing && scopes.length > 1 && (
           <fieldset>
-            <legend className="mb-1 text-[11px] font-semibold text-ink">Applies to</legend>
+            <legend className="mb-1 text-[11px] font-semibold text-ink">{tr('Applies to')}</legend>
             <div className="flex flex-wrap gap-4">
               {scopes.map((option) => (
                 <label key={option} className="flex items-center gap-2 text-xs font-semibold text-ink">
@@ -154,7 +155,7 @@ function RoleDialog({ initial, editor, branches, tenants, takenNames, error, onC
         )}
 
         {!editing && editor === 'admin' && scope !== 'PLATFORM' && (
-          <FormField label="Business" htmlFor={fieldId('tenantUuid')} error={errors.tenantUuid?.message}>
+          <FormField label={tr('Business')} htmlFor={fieldId('tenantUuid')} error={errors.tenantUuid?.message}>
             <select
               id={fieldId('tenantUuid')}
               {...describedBy('tenantUuid')}
@@ -163,7 +164,7 @@ function RoleDialog({ initial, editor, branches, tenants, takenNames, error, onC
               })}
               className={`${fieldClass} ${invalidClass}`}
             >
-              <option value="">Choose a business</option>
+              <option value="">{tr('Choose a business')}</option>
               {tenants.map(({ uuid, name }) => (
                 <option key={uuid} value={uuid}>
                   {name}
@@ -174,7 +175,7 @@ function RoleDialog({ initial, editor, branches, tenants, takenNames, error, onC
         )}
 
         {!editing && editor !== 'manager' && scope === 'BRANCH' && (
-          <FormField label="Branch" htmlFor={fieldId('branch')} error={errors.branch?.message}>
+          <FormField label={tr('Branch')} htmlFor={fieldId('branch')} error={errors.branch?.message}>
             <select
               id={fieldId('branch')}
               {...describedBy('branch')}
@@ -183,7 +184,7 @@ function RoleDialog({ initial, editor, branches, tenants, takenNames, error, onC
               })}
               className={`${fieldClass} ${invalidClass}`}
             >
-              <option value="">Choose a branch</option>
+              <option value="">{tr('Choose a branch')}</option>
               {branches.map(({ uuid, name }) => (
                 <option key={uuid} value={uuid}>
                   {name}

@@ -1,5 +1,6 @@
 import { CircleCheck, ShieldCheck } from 'lucide-react'
 import AuthPanel from './AuthPanel'
+import { tr } from '../../utils/settings'
 
 const POLICY_RULES = [
   '8 to 128 characters, with at least one letter and one number',
@@ -11,8 +12,8 @@ function PasswordPolicyPanel() {
     <AuthPanel
       badgeIcon={ShieldCheck}
       badge="Password security"
-      title="Choose a new password."
-      description="Pick a password you don't use anywhere else. You will use it the next time you sign in."
+      title={tr('Choose a new password.')}
+      description={tr('Pick a password you don\'t use anywhere else. You will use it the next time you sign in.')}
       footer={
         <p className="flex items-center gap-2.5 text-[11px] font-semibold text-white/85">
           <ShieldCheck className="size-4 shrink-0" aria-hidden="true" />

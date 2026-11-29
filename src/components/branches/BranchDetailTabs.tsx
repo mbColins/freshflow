@@ -40,6 +40,7 @@ import SegmentedControl from '../ui/SegmentedControl'
 import StatTile from '../ui/StatTile'
 import { HealthMeter, Meter } from './BranchBits'
 import { OrderStageChart, RevenueChart } from './BranchCharts'
+import { tr } from '../../utils/settings'
 
 export type BranchTabProps = {
   branch: Branch
@@ -111,7 +112,7 @@ export function OverviewTab({ branch, now, permissions }: BranchTabProps) {
     <div className="space-y-4">
       <div className="grid gap-4 lg:grid-cols-2">
         {permissions.financials && (
-          <Panel title="Revenue">
+          <Panel title={tr('Revenue')}>
             <TileGrid>
               <StatTile label="Today" value={formatRevenue(today.revenue)} />
               <StatTile label="This week" value={formatRevenue(week.revenue)} />
@@ -120,7 +121,7 @@ export function OverviewTab({ branch, now, permissions }: BranchTabProps) {
             </TileGrid>
           </Panel>
         )}
-        <Panel title="Orders" subtitle="This month, with the live queue">
+        <Panel title={tr('Orders')} subtitle={tr('This month, with the live queue')}>
           <TileGrid>
             <StatTile label="Total orders" value={number(month.orders)} />
             <StatTile label="Active now" value={stats.activeOrders} />
@@ -128,7 +129,7 @@ export function OverviewTab({ branch, now, permissions }: BranchTabProps) {
             <StatTile label="Cancelled / overdue" value={`${Math.round(month.orders * stats.cancelRate)} / ${stats.overdue}`} note="Overdue is live" />
           </TileGrid>
         </Panel>
-        <Panel title="Customers">
+        <Panel title={tr('Customers')}>
           <TileGrid>
             <StatTile label="Total customers" value={number(stats.customers)} />
             <StatTile label="New this month" value={stats.newCustomers} />
@@ -136,7 +137,7 @@ export function OverviewTab({ branch, now, permissions }: BranchTabProps) {
             <StatTile label="Satisfaction" value={`${stats.satisfaction.toFixed(1)} / 5`} />
           </TileGrid>
         </Panel>
-        <Panel title="Operations" subtitle="Right now">
+        <Panel title={tr('Operations')} subtitle={tr('Right now')}>
           <TileGrid>
             <StatTile label="Processing" value={stats.processing} />
             <StatTile label="Ready for pickup" value={stats.ready} />
@@ -148,7 +149,7 @@ export function OverviewTab({ branch, now, permissions }: BranchTabProps) {
 
       {permissions.financials && (
         <Panel
-          title="Revenue Overview"
+          title={tr('Revenue Overview')}
           action={
             <SegmentedControl label="Revenue interval" options={GRANULARITIES} value={granularity} onChange={setGranularity} />
           }
@@ -176,11 +177,11 @@ export function OverviewTab({ branch, now, permissions }: BranchTabProps) {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel
-          title="Order Analytics"
+          title={tr('Order Analytics')}
           subtitle="Processing and Ready are the live queue; the rest are totals for the period"
           action={
             <select
-              aria-label="Order analytics period"
+              aria-label={tr('Order analytics period')}
               value={period}
               onChange={(event) => setPeriod(event.target.value as BranchPeriod)}
               className={`${fieldClass} h-8 w-auto!`}
@@ -193,7 +194,7 @@ export function OverviewTab({ branch, now, permissions }: BranchTabProps) {
         >
           <OrderStageChart stages={getOrderBreakdown(branch, period)} />
         </Panel>
-        <Panel title="Branch Performance">
+        <Panel title={tr('Branch Performance')}>
           <PerformanceMeters branch={branch} />
         </Panel>
       </div>
@@ -206,7 +207,7 @@ export function OverviewTab({ branch, now, permissions }: BranchTabProps) {
 export function OrdersTab({ branch }: BranchTabProps) {
   const { stats } = branch
   return (
-    <Panel title="Orders">
+    <Panel title={tr('Orders')}>
       <div className="space-y-3">
         <TileGrid>
           {BRANCH_PERIODS.map(({ value, label }) => (
@@ -228,7 +229,7 @@ export function OrdersTab({ branch }: BranchTabProps) {
 export function CustomersTab({ branch }: BranchTabProps) {
   const { stats } = branch
   return (
-    <Panel title="Customers">
+    <Panel title={tr('Customers')}>
       <div className="space-y-3">
         <TileGrid>
           <StatTile label="Total customers" value={number(stats.customers)} />
@@ -246,7 +247,7 @@ export function CustomersTab({ branch }: BranchTabProps) {
 
 export function PaymentsTab({ branch, now }: BranchTabProps) {
   return (
-    <Panel title="Payments">
+    <Panel title={tr('Payments')}>
       <div className="space-y-3">
         <TileGrid>
           {BRANCH_PERIODS.map(({ value, label }) => (
@@ -274,7 +275,7 @@ export function PaymentsTab({ branch, now }: BranchTabProps) {
 export function DeliveriesTab({ branch }: BranchTabProps) {
   const { stats, capacity } = branch
   return (
-    <Panel title="Deliveries">
+    <Panel title={tr('Deliveries')}>
       <div className="space-y-3">
         <TileGrid>
           <StatTile label="Pending delivery" value={stats.pendingDelivery} />
@@ -303,13 +304,13 @@ const STAFF_TONES: Record<Branch['staff'][number]['status'], BadgeTone> = {
 export function StaffTab({ branch, permissions, onChange, onConfirm, onAdd }: BranchTabProps) {
   return (
     <Panel
-      title="Branch Staff"
+      title={tr('Branch Staff')}
       subtitle={`${branch.staff.filter(({ status }) => status !== 'Off shift').length} on shift of ${branch.staff.length}`}
       action={
         permissions.manage && (
           <button type="button" onClick={() => onAdd('staff')} className={primaryButton}>
             <Plus className="size-4" aria-hidden="true" />
-            Assign Staff
+            {tr('Assign Staff')}
           </button>
         )
       }
@@ -321,13 +322,13 @@ export function StaffTab({ branch, permissions, onChange, onConfirm, onAdd }: Br
           <table className={tableClass}>
             <thead className={headClass}>
               <tr>
-                <th scope="col" className="py-2 pr-3">Staff member</th>
-                <th scope="col" className="py-2 pr-3">Role</th>
-                <th scope="col" className="py-2 pr-3 text-right">Orders processed</th>
-                <th scope="col" className="py-2 pr-3">Current workload</th>
-                <th scope="col" className="py-2 pr-3 text-right">Performance</th>
-                <th scope="col" className="py-2 pr-3">Status</th>
-                <th scope="col" className="py-2 text-right"><span className="sr-only">Actions</span></th>
+                <th scope="col" className="py-2 pr-3">{tr('Staff member')}</th>
+                <th scope="col" className="py-2 pr-3">{tr('Role')}</th>
+                <th scope="col" className="py-2 pr-3 text-right">{tr('Orders processed')}</th>
+                <th scope="col" className="py-2 pr-3">{tr('Current workload')}</th>
+                <th scope="col" className="py-2 pr-3 text-right">{tr('Performance')}</th>
+                <th scope="col" className="py-2 pr-3">{tr('Status')}</th>
+                <th scope="col" className="py-2 text-right"><span className="sr-only">{tr('Actions')}</span></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
@@ -359,7 +360,7 @@ export function StaffTab({ branch, permissions, onChange, onConfirm, onAdd }: Br
                               to="/staff"
                               className="flex w-full items-center rounded-md px-2.5 py-1.5 text-xs font-semibold text-ink hover:bg-field"
                             >
-                              Open Staff module
+                              {tr('Open Staff module')}
                             </Link>
                             {permissions.manage && (
                               <MenuItem
@@ -412,13 +413,13 @@ export function MachinesTab({ branch, permissions, onChange, onAdd }: BranchTabP
   const counts = getMachineCounts(branch)
   return (
     <Panel
-      title="Branch Machines"
+      title={tr('Branch Machines')}
       subtitle={counts.total ? `${counts.up} of ${counts.total} working` : undefined}
       action={
         permissions.manage && (
           <button type="button" onClick={() => onAdd('machine')} className={primaryButton}>
             <Plus className="size-4" aria-hidden="true" />
-            Add Machine
+            {tr('Add Machine')}
           </button>
         )
       }
@@ -430,13 +431,13 @@ export function MachinesTab({ branch, permissions, onChange, onAdd }: BranchTabP
           <table className={tableClass}>
             <thead className={headClass}>
               <tr>
-                <th scope="col" className="py-2 pr-3">Machine</th>
-                <th scope="col" className="py-2 pr-3">Type</th>
-                <th scope="col" className="py-2 pr-3">Status</th>
-                <th scope="col" className="py-2 pr-3">Current job</th>
-                <th scope="col" className="py-2 pr-3 text-right">Utilization</th>
-                <th scope="col" className="py-2 pr-3">Next maintenance</th>
-                {permissions.manage && <th scope="col" className="py-2 text-right"><span className="sr-only">Actions</span></th>}
+                <th scope="col" className="py-2 pr-3">{tr('Machine')}</th>
+                <th scope="col" className="py-2 pr-3">{tr('Type')}</th>
+                <th scope="col" className="py-2 pr-3">{tr('Status')}</th>
+                <th scope="col" className="py-2 pr-3">{tr('Current job')}</th>
+                <th scope="col" className="py-2 pr-3 text-right">{tr('Utilization')}</th>
+                <th scope="col" className="py-2 pr-3">{tr('Next maintenance')}</th>
+                {permissions.manage && <th scope="col" className="py-2 text-right"><span className="sr-only">{tr('Actions')}</span></th>}
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
@@ -493,7 +494,7 @@ export function MachinesTab({ branch, permissions, onChange, onAdd }: BranchTabP
 
 export function InventoryTab({ branch }: BranchTabProps) {
   return (
-    <Panel title="Branch Inventory" subtitle={`Inventory health ${branch.stats.inventoryHealth}%`}>
+    <Panel title={tr('Branch Inventory')} subtitle={`Inventory health ${branch.stats.inventoryHealth}%`}>
       <div className="space-y-3">
         {branch.stock.length === 0 ? (
           <PanelEmpty>No stock recorded for this branch yet.</PanelEmpty>
@@ -502,10 +503,10 @@ export function InventoryTab({ branch }: BranchTabProps) {
             <table className="w-full min-w-[420px] text-left text-xs">
               <thead className={headClass}>
                 <tr>
-                  <th scope="col" className="py-2 pr-3">Item</th>
-                  <th scope="col" className="py-2 pr-3 text-right">On hand</th>
-                  <th scope="col" className="py-2 pr-3 text-right">Reorder at</th>
-                  <th scope="col" className="py-2">Level</th>
+                  <th scope="col" className="py-2 pr-3">{tr('Item')}</th>
+                  <th scope="col" className="py-2 pr-3 text-right">{tr('On hand')}</th>
+                  <th scope="col" className="py-2 pr-3 text-right">{tr('Reorder at')}</th>
+                  <th scope="col" className="py-2">{tr('Level')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
@@ -542,13 +543,13 @@ export function InventoryTab({ branch }: BranchTabProps) {
 export function ServicesTab({ branch, permissions, onChange, onEditStep }: BranchTabProps) {
   return (
     <Panel
-      title="Services at this branch"
+      title={tr('Services at this branch')}
       subtitle={`${branch.services.filter(({ enabled }) => enabled).length} of ${branch.services.length} offered`}
       action={
         permissions.manage && (
           <button type="button" onClick={() => onEditStep(4)} className={secondaryButton}>
             <Pencil className="size-3.5 text-muted" aria-hidden="true" />
-            Edit prices
+            {tr('Edit prices')}
           </button>
         )
       }
@@ -606,12 +607,12 @@ export function ReportsTab({ branch, onExport }: BranchTabProps) {
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <Panel
-        title="Branch Health"
-        subtitle="Weighted score of the factors below"
+        title={tr('Branch Health')}
+        subtitle={tr('Weighted score of the factors below')}
         action={
           <button type="button" onClick={onExport} className={secondaryButton}>
             <Download className="size-3.5 text-muted" aria-hidden="true" />
-            Export report
+            {tr('Export report')}
           </button>
         }
       >
@@ -622,7 +623,7 @@ export function ReportsTab({ branch, onExport }: BranchTabProps) {
           ))}
         </div>
       </Panel>
-      <Panel title="Branch Performance">
+      <Panel title={tr('Branch Performance')}>
         <PerformanceMeters branch={branch} />
       </Panel>
     </div>
@@ -639,7 +640,7 @@ export function SettingsTab({ branch, permissions, onChange, onEditStep }: Branc
     permissions.manage && (
       <button type="button" onClick={() => onEditStep(step)} className={`${secondaryButton} h-8`}>
         <Pencil className="size-3.5 text-muted" aria-hidden="true" />
-        Edit
+        {tr('Edit')}
       </button>
     )
   const rows = (items: [string, string][]) => (
@@ -655,11 +656,11 @@ export function SettingsTab({ branch, permissions, onChange, onEditStep }: Branc
 
   return (
     <div className="grid gap-4 lg:grid-cols-2">
-      <Panel title="Branch Status">
+      <Panel title={tr('Branch Status')}>
         {permissions.manage ? (
           <div className="space-y-3">
             <div>
-              <label htmlFor="settings-status" className={labelClass}>Status</label>
+              <label htmlFor="settings-status" className={labelClass}>{tr('Status')}</label>
               <select
                 id="settings-status"
                 value={status}
@@ -672,7 +673,7 @@ export function SettingsTab({ branch, permissions, onChange, onEditStep }: Branc
               </select>
             </div>
             <div>
-              <label htmlFor="settings-note" className={labelClass}>Note shown on the branch card (optional)</label>
+              <label htmlFor="settings-note" className={labelClass}>{tr('Note shown on the branch card (optional)')}</label>
               <textarea
                 id="settings-note"
                 rows={2}
@@ -692,7 +693,7 @@ export function SettingsTab({ branch, permissions, onChange, onEditStep }: Branc
               }
               className={primaryButton}
             >
-              Save status
+              {tr('Save status')}
             </button>
           </div>
         ) : (
@@ -700,7 +701,7 @@ export function SettingsTab({ branch, permissions, onChange, onEditStep }: Branc
         )}
       </Panel>
 
-      <Panel title="Pending Setup" badge={branch.pendingSetup.length > 0 && <Badge tone="warning">{branch.pendingSetup.length}</Badge>}>
+      <Panel title={tr('Pending Setup')} badge={branch.pendingSetup.length > 0 && <Badge tone="warning">{branch.pendingSetup.length}</Badge>}>
         {branch.pendingSetup.length === 0 ? (
           <PanelEmpty>Setup is complete.</PanelEmpty>
         ) : (
@@ -719,7 +720,7 @@ export function SettingsTab({ branch, permissions, onChange, onEditStep }: Branc
                     }
                     className={`${secondaryButton} h-7`}
                   >
-                    Mark done
+                    {tr('Mark done')}
                   </button>
                 )}
               </li>
@@ -728,7 +729,7 @@ export function SettingsTab({ branch, permissions, onChange, onEditStep }: Branc
         )}
       </Panel>
 
-      <Panel title="Location & Contact" action={edit(1)}>
+      <Panel title={tr('Location & Contact')} action={edit(1)}>
         {rows([
           ['Address', [branch.address, branch.district, branch.city, branch.region, branch.country].filter(Boolean).join(', ')],
           ['GPS', branch.lat !== null && branch.lng !== null ? `${branch.lat}, ${branch.lng}` : ''],
@@ -741,7 +742,7 @@ export function SettingsTab({ branch, permissions, onChange, onEditStep }: Branc
         ])}
       </Panel>
 
-      <Panel title="Opening Hours" action={edit(3)}>
+      <Panel title={tr('Opening Hours')} action={edit(3)}>
         <dl className="space-y-1 text-xs">
           {branch.hours.map((day, index) => (
             <div key={DAYS[index]} className="flex justify-between gap-3">
@@ -767,7 +768,7 @@ export function SettingsTab({ branch, permissions, onChange, onEditStep }: Branc
         )}
       </Panel>
 
-      <Panel title="Capacity" action={edit(5)} className="lg:col-span-2">
+      <Panel title={tr('Capacity')} action={edit(5)} className="lg:col-span-2">
         <TileGrid>
           <StatTile label="Daily orders" value={branch.capacity.dailyOrders} />
           <StatTile label="Max items / day" value={number(branch.capacity.maxItems)} />

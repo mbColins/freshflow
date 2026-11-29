@@ -43,6 +43,7 @@ import { MachineStatusBadge } from './MachineBits'
 import MachineWizard from './MachineWizard'
 import type { MachineDialogName } from './MachinesListParts'
 import FormField from '../ui/FormField'
+import { tr } from '../../utils/settings'
 
 // The signed-in person's name, for "reported by" lines
 function CurrentUserName() {
@@ -71,15 +72,15 @@ function FaultDialog({ machine, onClose, onSubmit }: { machine: Machine; onClose
     <Modal
       open
       onClose={onClose}
-      title="Report Machine Fault"
+      title={tr('Report Machine Fault')}
       subtitle={`${machine.name} · ${machine.id}`}
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button type="submit" form="fault-form" disabled={!description.trim()} className={dangerButton}>
-            Report Fault
+            {tr('Report Fault')}
           </button>
         </>
       }
@@ -89,26 +90,26 @@ function FaultDialog({ machine, onClose, onSubmit }: { machine: Machine; onClose
         className="grid gap-3 sm:grid-cols-2"
         onSubmit={handleSubmit((input) => onSubmit({ ...input, description: input.description.trim() }))}
       >
-        <FormField label="Fault type" htmlFor="fault-type">
+        <FormField label={tr('Fault type')} htmlFor="fault-type">
           <select id="fault-type" {...register('type')} className={fieldClass}>
             <Options items={FAULT_TYPES} />
           </select>
         </FormField>
-        <FormField label="Severity" htmlFor="fault-severity">
+        <FormField label={tr('Severity')} htmlFor="fault-severity">
           <select id="fault-severity" {...register('severity')} className={fieldClass}>
             <Options items={SEVERITIES.map(({ value }) => value)} />
           </select>
         </FormField>
-        <FormField label="What is the machine doing?" htmlFor="fault-description" wide>
-          <textarea id="fault-description" rows={3} placeholder="Symptoms, error code, noise, leak..." {...register('description', { validate: (value) => value.trim() !== '' })} className={`${fieldClass} h-auto py-2`} />
+        <FormField label={tr('What is the machine doing?')} htmlFor="fault-description" wide>
+          <textarea id="fault-description" rows={3} placeholder={tr('Symptoms, error code, noise, leak...')} {...register('description', { validate: (value) => value.trim() !== '' })} className={`${fieldClass} h-auto py-2`} />
         </FormField>
-        <FormField label="Assign technician" htmlFor="fault-technician">
+        <FormField label={tr('Assign technician')} htmlFor="fault-technician">
           <select id="fault-technician" {...register('technician')} className={fieldClass}>
-            <option value="">Not assigned yet</option>
+            <option value="">{tr('Not assigned yet')}</option>
             <Options items={TECHNICIANS} />
           </select>
         </FormField>
-        <FormField label="Estimated downtime (minutes)" htmlFor="fault-downtime">
+        <FormField label={tr('Estimated downtime (minutes)')} htmlFor="fault-downtime">
           <input id="fault-downtime" type="number" min={0} step={15} {...register('downtimeMin', { setValueAs: (value) => Math.max(0, Number(value)) })} className={fieldClass} />
         </FormField>
         <p className="text-[11px] text-muted sm:col-span-2">Reported by <CurrentUserName />, now.</p>
@@ -142,15 +143,15 @@ function MaintenanceDialog({ machine, now, onClose, onSubmit }: { machine: Machi
     <Modal
       open
       onClose={onClose}
-      title="Schedule Maintenance"
+      title={tr('Schedule Maintenance')}
       subtitle={`${machine.name} · ${machine.id} · serviced every ${machine.maintenanceEveryDays} days`}
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button type="submit" form="maintenance-form" disabled={!date || date < today} className={primaryButton}>
-            Schedule Maintenance
+            {tr('Schedule Maintenance')}
           </button>
         </>
       }
@@ -160,29 +161,29 @@ function MaintenanceDialog({ machine, now, onClose, onSubmit }: { machine: Machi
         className="grid gap-3 sm:grid-cols-2"
         onSubmit={handleSubmit((input) => onSubmit({ ...input, description: input.description.trim() || input.type }))}
       >
-        <FormField label="Maintenance type" htmlFor="maintenance-type">
+        <FormField label={tr('Maintenance type')} htmlFor="maintenance-type">
           <select id="maintenance-type" {...register('type')} className={fieldClass}>
             <Options items={MAINTENANCE_TYPES} />
           </select>
         </FormField>
-        <FormField label="Technician" htmlFor="maintenance-technician">
+        <FormField label={tr('Technician')} htmlFor="maintenance-technician">
           <select id="maintenance-technician" {...register('technician')} className={fieldClass}>
             <Options items={TECHNICIANS} />
           </select>
         </FormField>
-        <FormField label="Date" htmlFor="maintenance-date">
+        <FormField label={tr('Date')} htmlFor="maintenance-date">
           <input id="maintenance-date" type="date" min={today} {...register('date', { validate: (value) => value !== '' && value >= today })} className={fieldClass} />
         </FormField>
-        <FormField label="Start time" htmlFor="maintenance-time">
+        <FormField label={tr('Start time')} htmlFor="maintenance-time">
           <input id="maintenance-time" type="time" {...register('time')} className={fieldClass} />
         </FormField>
-        <FormField label="Expected duration (minutes)" htmlFor="maintenance-duration">
+        <FormField label={tr('Expected duration (minutes)')} htmlFor="maintenance-duration">
           <input id="maintenance-duration" type="number" min={15} step={15} {...register('durationMin', { setValueAs: (value) => Math.max(15, Number(value)) })} className={fieldClass} />
         </FormField>
-        <FormField label="Estimated cost (XAF)" htmlFor="maintenance-cost">
+        <FormField label={tr('Estimated cost (XAF)')} htmlFor="maintenance-cost">
           <input id="maintenance-cost" type="number" min={0} step={500} {...register('cost', { setValueAs: (value) => Math.max(0, Number(value)) })} className={fieldClass} />
         </FormField>
-        <FormField label="Notes" htmlFor="maintenance-notes" wide>
+        <FormField label={tr('Notes')} htmlFor="maintenance-notes" wide>
           <textarea id="maintenance-notes" rows={2} {...register('description')} className={`${fieldClass} h-auto py-2`} />
         </FormField>
         {machine.queue.length > 0 && (
@@ -225,12 +226,12 @@ function AssignJobDialog({
       open
       onClose={onClose}
       variant="lg"
-      title="Assign Machine"
+      title={tr('Assign Machine')}
       subtitle={`Compatible ${type.toLowerCase()}s at ${branchName(preferred.branchId)}, soonest start first.`}
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button type="button" disabled={!orderId || !chosen} onClick={() => onSubmit(machineId, { ...input, orderId, customer: input.customer.trim() || 'Walk-in customer' })} className={primaryButton}>
             {chosen?.machine.job ? 'Add to Queue' : 'Assign and Start'}
@@ -240,18 +241,18 @@ function AssignJobDialog({
     >
       <div className="space-y-4">
         <div className="grid gap-3 sm:grid-cols-4">
-          <FormField label="Order" htmlFor="assign-order">
+          <FormField label={tr('Order')} htmlFor="assign-order">
             <input id="assign-order" autoComplete="off" placeholder="ORD-10542" value={input.orderId} onChange={(event) => patch({ orderId: event.target.value })} className={`${fieldClass} font-mono`} />
           </FormField>
-          <FormField label="Customer" htmlFor="assign-customer">
+          <FormField label={tr('Customer')} htmlFor="assign-customer">
             <input id="assign-customer" autoComplete="off" value={input.customer} onChange={(event) => patch({ customer: event.target.value })} className={fieldClass} />
           </FormField>
-          <FormField label="Service" htmlFor="assign-service">
+          <FormField label={tr('Service')} htmlFor="assign-service">
             <select id="assign-service" value={input.service} onChange={(event) => patch({ service: event.target.value })} className={fieldClass}>
               <Options items={services} />
             </select>
           </FormField>
-          <FormField label="Load (kg)" htmlFor="assign-load">
+          <FormField label={tr('Load (kg)')} htmlFor="assign-load">
             <input id="assign-load" type="number" min={0.5} step={0.5} value={input.loadKg} onChange={(event) => patch({ loadKg: Math.max(0.5, Number(event.target.value)) })} className={fieldClass} />
           </FormField>
         </div>
@@ -266,7 +267,7 @@ function AssignJobDialog({
               No {type.toLowerCase()} in service at this branch can take {input.loadKg} kg.
             </p>
           ) : (
-            <ul role="radiogroup" aria-label="Machine" className="mt-2 space-y-1.5">
+            <ul role="radiogroup" aria-label={tr('Machine')} className="mt-2 space-y-1.5">
               {options.map(({ machine, waitMin }, index) => {
                 const selected = machine.id === machineId
                 return (
@@ -285,7 +286,7 @@ function AssignJobDialog({
                         <span className="ml-1.5 font-mono text-[10px] text-muted">{machine.id}</span>
                         {index === 0 && <span className="ml-2 rounded bg-success/10 px-1.5 py-0.5 text-[10px] font-bold text-success">Best match</span>}
                         <span className="block text-[11px] text-muted">
-                          {machine.specs.capacityKg} kg capacity · {machine.utilization}% utilization · {machine.queue.length} queued
+                          {machine.specs.capacityKg} kg capacity · {machine.utilization}% utilization · {machine.queue.length} {tr('queued')}
                         </span>
                       </span>
                       <MachineStatusBadge status={machine.status} />
@@ -328,32 +329,32 @@ function TransferDialog({
     <Modal
       open
       onClose={onClose}
-      title="Transfer Machine"
+      title={tr('Transfer Machine')}
       subtitle={`${machine.name} · ${machine.id}`}
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button type="button" disabled={busy || !branchId || !reason.trim() || !confirmed} onClick={() => onSubmit(branchId, reason.trim())} className={primaryButton}>
-            Transfer Machine
+            {tr('Transfer Machine')}
           </button>
         </>
       }
     >
       <div className="grid gap-3 sm:grid-cols-2">
-        <FormField label="Current branch" htmlFor="transfer-from">
+        <FormField label={tr('Current branch')} htmlFor="transfer-from">
           <input id="transfer-from" disabled value={branches.find(({ id }) => id === machine.branchId)?.name ?? machine.branchId} className={`${fieldClass} disabled:opacity-60`} />
         </FormField>
-        <FormField label="Destination branch" htmlFor="transfer-to">
+        <FormField label={tr('Destination branch')} htmlFor="transfer-to">
           <select id="transfer-to" value={branchId} onChange={(event) => setBranchId(event.target.value)} className={fieldClass}>
             {others.map(({ id, name }) => (
               <option key={id} value={id}>{name}</option>
             ))}
           </select>
         </FormField>
-        <FormField label="Reason" htmlFor="transfer-reason" wide>
-          <input id="transfer-reason" placeholder="e.g. Rebalancing dryer capacity" value={reason} onChange={(event) => setReason(event.target.value)} className={fieldClass} />
+        <FormField label={tr('Reason')} htmlFor="transfer-reason" wide>
+          <input id="transfer-reason" placeholder={tr('e.g. Rebalancing dryer capacity')} value={reason} onChange={(event) => setReason(event.target.value)} className={fieldClass} />
         </FormField>
         <p className="text-[11px] text-muted sm:col-span-2">
           Transfer date {formatDay(toDateKey(now), true)} · responsible: <CurrentUserName />. The move is kept in the machine’s transfer history.
@@ -384,24 +385,24 @@ function RetireDialog({ machine, onClose, onSubmit }: { machine: Machine; onClos
     <Modal
       open
       onClose={onClose}
-      title="Retire Machine"
+      title={tr('Retire Machine')}
       subtitle={`${machine.name} · ${machine.id} · ${machine.totalCycles.toLocaleString('en-US')} cycles on record`}
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Keep in service
+            {tr('Keep in service')}
           </button>
           <button type="button" disabled={busy || !reason.trim()} onClick={() => onSubmit(reason.trim(), condition)} className={dangerButton}>
-            Retire Machine
+            {tr('Retire Machine')}
           </button>
         </>
       }
     >
       <div className="grid gap-3 sm:grid-cols-2">
-        <FormField label="Retirement reason" htmlFor="retire-reason" wide>
-          <input id="retire-reason" placeholder="e.g. Beyond economical repair" value={reason} onChange={(event) => setReason(event.target.value)} className={fieldClass} />
+        <FormField label={tr('Retirement reason')} htmlFor="retire-reason" wide>
+          <input id="retire-reason" placeholder={tr('e.g. Beyond economical repair')} value={reason} onChange={(event) => setReason(event.target.value)} className={fieldClass} />
         </FormField>
-        <FormField label="Final condition" htmlFor="retire-condition">
+        <FormField label={tr('Final condition')} htmlFor="retire-condition">
           <select id="retire-condition" value={condition} onChange={(event) => setCondition(event.target.value)} className={fieldClass}>
             <Options items={['Working', 'Needs repair', 'Not working', 'Scrapped']} />
           </select>
@@ -436,16 +437,16 @@ function CompareDialog({ machines, showCosts, onClose }: { machines: Machine[]; 
       open
       onClose={onClose}
       variant="lg"
-      title="Compare Machines"
+      title={tr('Compare Machines')}
       subtitle={`Select ${MIN_COMPARE_MACHINES}–${MAX_COMPARE_MACHINES} machines of the same type. ${selected.length} selected.`}
       footer={
         <button type="button" onClick={onClose} className={secondaryButton}>
-          Done
+          {tr('Done')}
         </button>
       }
     >
       <div className="max-w-xs">
-        <label htmlFor="compare-type" className={labelClass}>Machine type</label>
+        <label htmlFor="compare-type" className={labelClass}>{tr('Machine type')}</label>
         <select
           id="compare-type"
           value={type}
@@ -487,7 +488,7 @@ function CompareDialog({ machines, showCosts, onClose }: { machines: Machine[]; 
             <table className="w-full min-w-[480px] text-left text-xs">
               <thead className="bg-field text-[11px] text-muted">
                 <tr>
-                  <th scope="col" className="px-3 py-2 font-bold">Metric</th>
+                  <th scope="col" className="px-3 py-2 font-bold">{tr('Metric')}</th>
                   {selected.map((machine) => (
                     <th key={machine.id} scope="col" className="px-3 py-2 text-right font-bold text-ink">
                       {machine.name}
@@ -510,8 +511,8 @@ function CompareDialog({ machines, showCosts, onClose }: { machines: Machine[]; 
                         return (
                           <td key={selected[index].id} className={`px-3 py-2 text-right whitespace-nowrap tabular-nums ${isBest ? 'bg-success/10 font-bold text-success' : isWorst ? 'bg-danger/10 font-bold text-danger' : 'text-ink'}`}>
                             <span className="inline-flex items-center gap-1">
-                              {isBest && <ArrowUp className="size-3" aria-label="Strongest" />}
-                              {isWorst && <ArrowDown className="size-3" aria-label="Weakest" />}
+                              {isBest && <ArrowUp className="size-3" aria-label={tr('Strongest')} />}
+                              {isWorst && <ArrowDown className="size-3" aria-label={tr('Weakest')} />}
                               {format(value)}
                             </span>
                           </td>

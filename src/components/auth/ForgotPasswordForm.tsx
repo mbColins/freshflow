@@ -14,6 +14,7 @@ import { errorMessage } from '../../utils/apiErrors'
 import FormAlert from '../ui/FormAlert'
 import AuthFooter from './AuthFooter'
 import AuthHeader from './AuthHeader'
+import { tr } from '../../utils/settings'
 
 type ForgotPasswordValues = {
   email: string
@@ -50,8 +51,8 @@ function ForgotPasswordForm() {
   return (
     <>
       <AuthHeader
-        title="Reset Your Password"
-        subtitle="Commercial laundry OS account recovery"
+        title={tr('Reset Your Password')}
+        subtitle={tr('Commercial laundry OS account recovery')}
       />
 
       <p className="mt-5 text-xs leading-relaxed text-muted">
@@ -70,7 +71,7 @@ function ForgotPasswordForm() {
             htmlFor={`${id}-email`}
             className="text-xs font-semibold text-ink"
           >
-            Email
+            {tr('Email')}
           </label>
           <div className="relative mt-2">
             <Mail
@@ -81,7 +82,7 @@ function ForgotPasswordForm() {
               id={`${id}-email`}
               type="email"
               autoComplete="email"
-              placeholder="e.g. operator.name@freshflow.io"
+              placeholder={tr('e.g. operator.name@freshflow.io')}
               aria-invalid={errors.email ? true : undefined}
               aria-describedby={
                 errors.email
@@ -134,7 +135,7 @@ function ForgotPasswordForm() {
             className="inline-flex items-center gap-1.5 rounded-sm font-semibold text-brand hover:underline focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
           >
             <ArrowLeft className="size-3.5" aria-hidden="true" />
-            Back to Sign In
+            {tr('Back to Sign In')}
           </Link>
           <span className="text-muted">Step 1 of 3</span>
         </div>
@@ -151,7 +152,7 @@ function ForgotPasswordForm() {
           className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md bg-white px-3 text-[11px] font-semibold text-ink shadow-sm ring-1 ring-ink/5 transition hover:bg-brand/5 focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
         >
           <Phone className="size-3.5" aria-hidden="true" />
-          Call Ext
+          {tr('Call Ext')}
         </button>
       </div>
 

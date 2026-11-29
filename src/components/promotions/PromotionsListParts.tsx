@@ -67,6 +67,7 @@ import {
 import Menu, { MenuItem } from '../ui/Menu'
 import Panel, { PanelEmpty } from '../ui/Panel'
 import { PromotionCode, PromotionStatusBadge, UsageBar } from './PromotionBits'
+import { tr } from '../../utils/settings'
 
 const number = (value: number) => value.toLocaleString('en-US')
 
@@ -186,7 +187,7 @@ export function PromotionStatusSummary({
     count: promotions.filter((promotion) => getPromotionStatus(promotion, now) === status.value).length,
   }))
   return (
-    <Panel title="Campaign Status" subtitle="Click a status to filter the list">
+    <Panel title={tr('Campaign Status')} subtitle={tr('Click a status to filter the list')}>
       <div className="flex h-2.5 gap-0.5 overflow-hidden rounded-full" aria-hidden="true">
         {groups
           .filter(({ count }) => count > 0)
@@ -267,7 +268,7 @@ export function StackingBanner({
       )}
       {canManage && (
         <button type="button" onClick={onConfigure} className={secondaryButton}>
-          Configure Stacking Rules
+          {tr('Configure Stacking Rules')}
         </button>
       )}
     </section>
@@ -300,61 +301,61 @@ export function PromotionToolbar({
         <input
           ref={searchRef}
           type="search"
-          aria-label="Search promotions"
-          placeholder="Search promotions, codes, campaigns..."
+          aria-label={tr('Search promotions')}
+          placeholder={tr('Search promotions, codes, campaigns...')}
           value={filters.query}
           onChange={(event) => onChange({ query: event.target.value })}
           className={`${fieldClass} h-10 pl-9`}
         />
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <select aria-label="Status" value={filters.status} onChange={(event) => onChange({ status: event.target.value as PromotionFilters['status'] })} className={select}>
-          <option value="">All statuses</option>
+        <select aria-label={tr('Status')} value={filters.status} onChange={(event) => onChange({ status: event.target.value as PromotionFilters['status'] })} className={select}>
+          <option value="">{tr('All statuses')}</option>
           {PROMOTION_STATUSES.map(({ value, label }) => (
             <option key={value} value={value}>{label}</option>
           ))}
         </select>
-        <select aria-label="Promotion type" value={filters.type} onChange={(event) => onChange({ type: event.target.value as PromotionFilters['type'] })} className={select}>
-          <option value="">All types</option>
+        <select aria-label={tr('Promotion type')} value={filters.type} onChange={(event) => onChange({ type: event.target.value as PromotionFilters['type'] })} className={select}>
+          <option value="">{tr('All types')}</option>
           {PROMOTION_TYPES.map(({ value, label }) => (
             <option key={value} value={value}>{label}</option>
           ))}
         </select>
-        <select aria-label="Branch" value={filters.branch} onChange={(event) => onChange({ branch: event.target.value })} className={select}>
-          <option value="">All branches</option>
+        <select aria-label={tr('Branch')} value={filters.branch} onChange={(event) => onChange({ branch: event.target.value })} className={select}>
+          <option value="">{tr('All branches')}</option>
           {branches.map(({ id, name }) => (
             <option key={id} value={id}>{name}</option>
           ))}
         </select>
-        <select aria-label="Service" value={filters.service} onChange={(event) => onChange({ service: event.target.value })} className={select}>
-          <option value="">All services</option>
+        <select aria-label={tr('Service')} value={filters.service} onChange={(event) => onChange({ service: event.target.value })} className={select}>
+          <option value="">{tr('All services')}</option>
           {serviceNames.map((name) => (
             <option key={name}>{name}</option>
           ))}
         </select>
-        <select aria-label="Customer group" value={filters.audience} onChange={(event) => onChange({ audience: event.target.value as PromotionFilters['audience'] })} className={select}>
-          <option value="">Any customer group</option>
+        <select aria-label={tr('Customer group')} value={filters.audience} onChange={(event) => onChange({ audience: event.target.value as PromotionFilters['audience'] })} className={select}>
+          <option value="">{tr('Any customer group')}</option>
           {AUDIENCES.map(({ value, label }) => (
             <option key={value} value={value}>{label}</option>
           ))}
         </select>
-        <select aria-label="Running during" value={filters.date} onChange={(event) => onChange({ date: event.target.value as PromotionFilters['date'] })} className={select}>
-          <option value="">Any date</option>
-          <option value="today">Running today</option>
-          <option value="week">Running this week</option>
-          <option value="month">Running this month</option>
-          <option value="custom">Custom range</option>
+        <select aria-label={tr('Running during')} value={filters.date} onChange={(event) => onChange({ date: event.target.value as PromotionFilters['date'] })} className={select}>
+          <option value="">{tr('Any date')}</option>
+          <option value="today">{tr('Running today')}</option>
+          <option value="week">{tr('Running this week')}</option>
+          <option value="month">{tr('Running this month')}</option>
+          <option value="custom">{tr('Custom range')}</option>
         </select>
         {filters.date === 'custom' && (
           <>
-            <input type="date" aria-label="From" value={filters.from} onChange={(event) => onChange({ from: event.target.value })} className={`${fieldClass} w-36!`} />
-            <input type="date" aria-label="To" value={filters.to} min={filters.from} onChange={(event) => onChange({ to: event.target.value })} className={`${fieldClass} w-36!`} />
+            <input type="date" aria-label={tr('From')} value={filters.from} onChange={(event) => onChange({ from: event.target.value })} className={`${fieldClass} w-36!`} />
+            <input type="date" aria-label={tr('To')} value={filters.to} min={filters.from} onChange={(event) => onChange({ to: event.target.value })} className={`${fieldClass} w-36!`} />
           </>
         )}
         {filtersActive && (
           <button type="button" onClick={onReset} className={secondaryButton}>
             <RotateCcw className="size-3.5 text-muted" aria-hidden="true" />
-            Reset Filters
+            {tr('Reset Filters')}
           </button>
         )}
       </div>
@@ -454,14 +455,14 @@ function PromotionCard({ promotion, ...actions }: { promotion: Promotion } & Pro
         <p className="line-clamp-2 text-[11px] text-muted">{promotion.description}</p>
         <dl className="space-y-0.5 text-[11px]">
           <div className="flex justify-between gap-2">
-            <dt className="text-muted">Valid</dt>
+            <dt className="text-muted">{tr('Valid')}</dt>
             <dd className="text-right font-medium text-ink">
               {formatValidity(promotion)}
               {promotion.days.length > 0 && <span className="text-muted"> · {formatDays(promotion.days)}</span>}
             </dd>
           </div>
           <div className="flex justify-between gap-2">
-            <dt className="text-muted">Branches</dt>
+            <dt className="text-muted">{tr('Branches')}</dt>
             <dd className="font-medium text-ink">{formatBranches(promotion, branches)}</dd>
           </div>
         </dl>
@@ -488,14 +489,14 @@ function PromotionCard({ promotion, ...actions }: { promotion: Promotion } & Pro
 
         <div className="mt-auto flex items-center gap-2">
           <button type="button" onClick={() => onView(promotion.id)} className={`${primaryButton} flex-1`}>
-            View Campaign
+            {tr('View Campaign')}
           </button>
           {permissions.manage && (
             <>
               <button
                 type="button"
                 aria-label={`Edit ${promotion.name}`}
-                title="Edit"
+                title={tr('Edit')}
                 onClick={() => onEdit(promotion.id)}
                 className={`${iconButton} ring-1 ring-line`}
               >
@@ -583,7 +584,7 @@ export function PromotionTable({
                 )}
               </th>
             ))}
-            <th scope="col" className="sticky right-0 bg-field px-3 py-2.5 text-right">Actions</th>
+            <th scope="col" className="sticky right-0 bg-field px-3 py-2.5 text-right">{tr('Actions')}</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-line">
@@ -624,14 +625,14 @@ export function PromotionTable({
                 <td className="sticky right-0 bg-white px-3 py-2.5 group-hover:bg-field" onClick={(event) => event.stopPropagation()}>
                   <div className="flex items-center justify-end gap-1.5">
                     <button type="button" onClick={() => onView(promotion.id)} className={`${secondaryButton} h-8`}>
-                      View
+                      {tr('View')}
                     </button>
                     {permissions.manage && (
                       <>
                         <button
                           type="button"
                           aria-label={`Edit ${promotion.name}`}
-                          title="Edit"
+                          title={tr('Edit')}
                           onClick={() => onEdit(promotion.id)}
                           className={`${iconButton} ring-1 ring-line`}
                         >
@@ -674,18 +675,18 @@ export function PromotionCalendar({ promotions, now, onView }: { promotions: Pro
 
   return (
     <Panel
-      title="Campaign Calendar"
+      title={tr('Campaign Calendar')}
       subtitle={`${visible.length} ${visible.length === 1 ? 'campaign runs' : 'campaigns run'} in ${first.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}`}
       icon={CalendarClock}
       action={
         <div className="flex items-center gap-1">
-          <button type="button" aria-label="Previous month" onClick={() => setOffset(offset - 1)} className={`${iconButton} ring-1 ring-line`}>
+          <button type="button" aria-label={tr('Previous month')} onClick={() => setOffset(offset - 1)} className={`${iconButton} ring-1 ring-line`}>
             <ChevronLeft className="size-4" aria-hidden="true" />
           </button>
           <button type="button" disabled={offset === 0} onClick={() => setOffset(0)} className={`${secondaryButton} h-8`}>
-            This month
+            {tr('This month')}
           </button>
-          <button type="button" aria-label="Next month" onClick={() => setOffset(offset + 1)} className={`${iconButton} ring-1 ring-line`}>
+          <button type="button" aria-label={tr('Next month')} onClick={() => setOffset(offset + 1)} className={`${iconButton} ring-1 ring-line`}>
             <ChevronRight className="size-4" aria-hidden="true" />
           </button>
         </div>
@@ -760,7 +761,7 @@ export function PerformanceRegister({ promotions, permissions, onView }: { promo
     .slice(0, 8)
   return (
     <Panel
-      title="Campaign Performance"
+      title={tr('Campaign Performance')}
       subtitle={`Top ${ranked.length} campaigns in the current filters, by ${permissions.financials ? 'revenue' : 'orders'}`}
       icon={CircleCheck}
     >
@@ -771,15 +772,15 @@ export function PerformanceRegister({ promotions, permissions, onView }: { promo
           <table className="w-full min-w-[560px] text-left text-xs">
             <thead className="text-[10px] font-bold tracking-wider text-muted uppercase">
               <tr>
-                <th scope="col" className="py-2 pr-3">Campaign</th>
-                <th scope="col" className="py-2 pr-3">Top channel</th>
-                <th scope="col" className="py-2 pr-3 text-right">Redemptions</th>
-                <th scope="col" className="py-2 pr-3 text-right">Conversion</th>
+                <th scope="col" className="py-2 pr-3">{tr('Campaign')}</th>
+                <th scope="col" className="py-2 pr-3">{tr('Top channel')}</th>
+                <th scope="col" className="py-2 pr-3 text-right">{tr('Redemptions')}</th>
+                <th scope="col" className="py-2 pr-3 text-right">{tr('Conversion')}</th>
                 {permissions.financials && (
                   <>
-                    <th scope="col" className="py-2 pr-3 text-right">Revenue</th>
-                    <th scope="col" className="py-2 pr-3 text-right">Discount share</th>
-                    <th scope="col" className="py-2 text-right">Revenue per XAF 1 discount</th>
+                    <th scope="col" className="py-2 pr-3 text-right">{tr('Revenue')}</th>
+                    <th scope="col" className="py-2 pr-3 text-right">{tr('Discount share')}</th>
+                    <th scope="col" className="py-2 text-right">{tr('Revenue per XAF 1 discount')}</th>
                   </>
                 )}
               </tr>

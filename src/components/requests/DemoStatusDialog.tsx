@@ -7,6 +7,7 @@ import { dangerButton, fieldClass, labelClass, primaryButton, secondaryButton } 
 import FormAlert from '../ui/FormAlert'
 import FormField from '../ui/FormField'
 import Modal from '../ui/Modal'
+import { tr } from '../../utils/settings'
 
 const FORM_ID = 'demo-status'
 const MAX_NOTE = 1000
@@ -74,7 +75,7 @@ function DemoStatusDialog({
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton} disabled={submitting}>
-            Back
+            {tr('Back')}
           </button>
           <button type="submit" form={FORM_ID} className={destructive ? dangerButton : primaryButton} disabled={submitting}>
             {submitting ? 'Saving…' : DEMO_ACTION_LABELS[target]}
@@ -103,7 +104,7 @@ function DemoStatusDialog({
         {error && <FormAlert>{error}</FormAlert>}
 
         {scheduling && (
-          <FormField label="Date and time" htmlFor="demo-when" error={errors.scheduledFor?.message}>
+          <FormField label={tr('Date and time')} htmlFor="demo-when" error={errors.scheduledFor?.message}>
             <input
               id="demo-when"
               type="datetime-local"
@@ -125,7 +126,7 @@ function DemoStatusDialog({
             id="demo-note"
             rows={3}
             maxLength={MAX_NOTE}
-            placeholder="e.g. Called twice, will try again Monday."
+            placeholder={tr('e.g. Called twice, will try again Monday.')}
             {...register('note')}
             className={`${fieldClass} h-auto py-2`}
           />

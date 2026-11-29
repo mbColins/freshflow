@@ -8,6 +8,7 @@ import { errorMessage, safeRedirectPath } from '../../utils/apiErrors'
 import FormAlert from '../ui/FormAlert'
 import AuthFooter from './AuthFooter'
 import AuthHeader from './AuthHeader'
+import { tr } from '../../utils/settings'
 
 type LoginFormValues = {
   username: string
@@ -59,8 +60,8 @@ function LoginForm() {
   return (
     <>
       <AuthHeader
-        title="Sign in to FreshFlow"
-        subtitle="Enterprise laundry & store management console"
+        title={tr('Sign in to FreshFlow')}
+        subtitle={tr('Enterprise laundry & store management console')}
       />
 
       <form
@@ -79,7 +80,7 @@ function LoginForm() {
         <div>
           <div className="flex items-center justify-between">
             <label htmlFor={`${id}-username`} className={labelClass}>
-              Username
+              {tr('Username')}
             </label>
           </div>
           <div className="relative mt-2">
@@ -90,7 +91,7 @@ function LoginForm() {
               autoComplete="username"
               autoCapitalize="none"
               spellCheck={false}
-              placeholder="Enter your username"
+              placeholder={tr('Enter your username')}
               aria-invalid={errors.username ? true : undefined}
               aria-describedby={
                 errors.username ? `${id}-username-error` : undefined
@@ -112,13 +113,13 @@ function LoginForm() {
         <div>
           <div className="flex items-center justify-between">
             <label htmlFor={`${id}-password`} className={labelClass}>
-              Password
+              {tr('Password')}
             </label>
             <Link
               to="/forgot-password"
               className="text-[11px] font-semibold text-brand hover:underline"
             >
-              Forgot password?
+              {tr('Forgot password?')}
             </Link>
           </div>
           <div className="relative mt-2">

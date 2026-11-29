@@ -5,6 +5,7 @@ import { useGetOrderDistributionQuery } from '../../services/dashboardApi'
 import { NETWORK_ERROR_MESSAGE, errorMessage, serverMessage } from '../../utils/apiErrors'
 import { secondaryButton } from '../orders/styles'
 import DashboardCard from './DashboardCard'
+import { tr } from '../../utils/settings'
 
 const RADIUS = 48
 // Segment lengths use pathLength=100, so shares map straight to percentages
@@ -26,7 +27,7 @@ function OrderDistribution({ branch }: { branch: string }) {
   const totalActive = data?.totalActive ?? 0
 
   return (
-    <DashboardCard title="Order Distribution" subtitle="Real-time status split of the active batch">
+    <DashboardCard title={tr('Order Distribution')} subtitle={tr('Real-time status split of the active batch')}>
       {isLoading ? (
         <div className="flex animate-pulse flex-col items-center gap-4" aria-busy="true">
           <p className="sr-only" role="status">Loading order distribution…</p>
@@ -55,7 +56,7 @@ function OrderDistribution({ branch }: { branch: string }) {
               viewBox="0 0 120 120"
               className="size-full -rotate-90"
               role="img"
-              aria-label="Donut chart of active orders by pipeline stage. Values are listed in the legend."
+              aria-label={tr('Donut chart of active orders by pipeline stage. Values are listed in the legend.')}
             >
               {totalActive === 0 && <circle cx="60" cy="60" r={RADIUS} fill="none" stroke="currentColor" strokeWidth="14" className="text-field" />}
               {segments.map(({ id, percent, offset, color }, index) =>

@@ -19,6 +19,7 @@ import { useChangeDemoRequestStatusMutation, useListDemoRequestsQuery } from '..
 import type { DemoRequest, DemoRequestStatus } from '../types/demoRequest'
 import { NETWORK_ERROR_MESSAGE, errorMessage, serverMessage } from '../utils/apiErrors'
 import { formatDateTime, formatPlainDate, requestFailure } from '../utils/requests'
+import { tr } from '../utils/settings'
 
 const NO_REQUESTS: DemoRequest[] = []
 
@@ -89,7 +90,7 @@ function DemoRequestsPage() {
   return (
     <>
       <div>
-        <h1 className="text-xl font-bold text-ink">Demo Requests</h1>
+        <h1 className="text-xl font-bold text-ink">{tr('Demo Requests')}</h1>
         <p className="text-xs text-muted">Visitors who asked for a guided demo from the website. Contact them, then schedule it.</p>
       </div>
 
@@ -105,8 +106,8 @@ function DemoRequestsPage() {
           <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" aria-hidden="true" />
           <input
             type="search"
-            aria-label="Search demo requests"
-            placeholder="Search by name, email, company or reference…"
+            aria-label={tr('Search demo requests')}
+            placeholder={tr('Search by name, email, company or reference…')}
             value={searchInput}
             onChange={(event) => {
               setSearchInput(event.target.value)
@@ -116,7 +117,7 @@ function DemoRequestsPage() {
           />
         </div>
         <select
-          aria-label="Status"
+          aria-label={tr('Status')}
           value={status}
           onChange={(event) => {
             setStatus(event.target.value as DemoRequestStatus | '')
@@ -124,7 +125,7 @@ function DemoRequestsPage() {
           }}
           className={`${fieldClass} w-auto!`}
         >
-          <option value="">All statuses</option>
+          <option value="">{tr('All statuses')}</option>
           {(Object.keys(DEMO_REQUEST_STATUSES) as DemoRequestStatus[]).map((key) => (
             <option key={key} value={key}>{DEMO_REQUEST_STATUSES[key].label}</option>
           ))}
@@ -135,7 +136,7 @@ function DemoRequestsPage() {
             onClick={resetFilters}
             className="rounded-sm text-xs font-semibold text-brand hover:underline focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
           >
-            Reset Filters
+            {tr('Reset Filters')}
           </button>
         )}
       </section>
@@ -144,29 +145,29 @@ function DemoRequestsPage() {
         <ListLoading label="Loading demo requests…" />
       ) : isError && requests.length === 0 ? (
         <ListError
-          title="Couldn’t load the demo requests"
+          title={tr('Couldn’t load the demo requests')}
           message={serverMessage(loadError) ?? (errorMessage(loadError as Parameters<typeof errorMessage>[0], 'The server refused the request.') ?? NETWORK_ERROR_MESSAGE)}
           retrying={isFetching}
           onRetry={() => void refetch()}
         />
       ) : requests.length === 0 ? (
         filtersActive ? (
-          <ListEmpty title="No requests match these filters" text="Try a different search or status." action={{ label: 'Reset Filters', onClick: resetFilters }} />
+          <ListEmpty title={tr('No requests match these filters')} text="Try a different search or status." action={{ label: 'Reset Filters', onClick: resetFilters }} />
         ) : (
-          <ListEmpty title="No demo requests yet" text="Requests from the website’s “Book a demo” form appear here." />
+          <ListEmpty title={tr('No demo requests yet')} text="Requests from the website’s “Book a demo” form appear here." />
         )
       ) : (
         <div className="overflow-x-auto rounded-xl bg-white ring-1 ring-line">
           <table className="w-full min-w-[860px] text-left text-xs">
             <thead className="bg-field text-[11px] text-muted">
               <tr>
-                <th scope="col" className="px-3 py-2 font-bold">Company</th>
-                <th scope="col" className="px-3 py-2 font-bold">Contact</th>
-                <th scope="col" className="px-3 py-2 font-bold">Interested in</th>
-                <th scope="col" className="px-3 py-2 font-bold">Preferred time</th>
-                <th scope="col" className="px-3 py-2 font-bold">Status</th>
-                <th scope="col" className="px-3 py-2 font-bold">Submitted</th>
-                <th scope="col" className="px-3 py-2"><span className="sr-only">Actions</span></th>
+                <th scope="col" className="px-3 py-2 font-bold">{tr('Company')}</th>
+                <th scope="col" className="px-3 py-2 font-bold">{tr('Contact')}</th>
+                <th scope="col" className="px-3 py-2 font-bold">{tr('Interested in')}</th>
+                <th scope="col" className="px-3 py-2 font-bold">{tr('Preferred time')}</th>
+                <th scope="col" className="px-3 py-2 font-bold">{tr('Status')}</th>
+                <th scope="col" className="px-3 py-2 font-bold">{tr('Submitted')}</th>
+                <th scope="col" className="px-3 py-2"><span className="sr-only">{tr('Actions')}</span></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">

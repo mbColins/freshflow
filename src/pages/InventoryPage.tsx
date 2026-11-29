@@ -78,6 +78,7 @@ import {
   matchesInventoryFilters,
 } from '../utils/inventory'
 import { downloadFile } from '../utils/orders'
+import { tr } from '../utils/settings'
 
 const TOAST_MS = 4000
 // TODO: page through the list if a tenant ever stocks more than this
@@ -350,7 +351,7 @@ function InventoryPage() {
       <div className="space-y-3">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h1 className="text-xl font-bold text-ink">Inventory</h1>
+            <h1 className="text-xl font-bold text-ink">{tr('Inventory')}</h1>
             <p className="text-xs text-muted">
               Monitor stock, consumption, suppliers, purchasing, and inventory movements.
             </p>
@@ -369,12 +370,12 @@ function InventoryPage() {
               className={secondaryButton}
             >
               <Download className="size-4 text-muted" aria-hidden="true" />
-              Export
+              {tr('Export')}
             </button>
             {(permissions.consume || permissions.manage) && (
               <button type="button" onClick={() => openStock('consume')} className={secondaryButton}>
                 <Flame className="size-4 text-muted" aria-hidden="true" />
-                Record Consumption
+                {tr('Record Consumption')}
               </button>
             )}
             {permissions.manage && (
@@ -385,11 +386,11 @@ function InventoryPage() {
                   className={secondaryButton}
                 >
                   <ArrowLeftRight className="size-4 text-muted" aria-hidden="true" />
-                  Stock Transfer
+                  {tr('Stock Transfer')}
                 </button>
                 <button type="button" onClick={() => openStock('adjust')} className={secondaryButton}>
                   <SlidersHorizontal className="size-4 text-muted" aria-hidden="true" />
-                  Stock Count
+                  {tr('Stock Count')}
                 </button>
                 <button
                   type="button"
@@ -397,7 +398,7 @@ function InventoryPage() {
                   className={secondaryButton}
                 >
                   <ClipboardList className="size-4 text-muted" aria-hidden="true" />
-                  Purchase Order
+                  {tr('Purchase Order')}
                 </button>
                 <button
                   type="button"
@@ -405,7 +406,7 @@ function InventoryPage() {
                   className={secondaryButton}
                 >
                   <Plus className="size-4 text-muted" aria-hidden="true" />
-                  Add Item
+                  {tr('Add Item')}
                 </button>
                 <button
                   type="button"
@@ -413,7 +414,7 @@ function InventoryPage() {
                   className={`${primaryButton} max-md:hidden`}
                 >
                   <PackagePlus className="size-4" aria-hidden="true" />
-                  Add Stock
+                  {tr('Add Stock')}
                 </button>
               </>
             )}
@@ -427,7 +428,7 @@ function InventoryPage() {
               onChange={(event) => setBranch(event.target.value)}
               className={`${fieldClass} h-8 w-auto!`}
             >
-              <option value="">All branches</option>
+              <option value="">{tr('All branches')}</option>
               {branches.map(({ uuid, name }) => (
                 <option key={uuid} value={uuid}>
                   {name}
@@ -451,7 +452,7 @@ function InventoryPage() {
         </div>
       ) : itemsQuery.isError && items.length === 0 ? (
         <div role="alert" className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
-          <h2 className="text-sm font-bold text-ink">Couldn’t load the inventory</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('Couldn’t load the inventory')}</h2>
           <p className="max-w-md text-xs text-muted">{failure(itemsQuery.error, 'The server refused the request.')}</p>
           <button type="button" onClick={() => void itemsQuery.refetch()} disabled={itemsQuery.isFetching} className={`${secondaryButton} mt-2`}>
             {itemsQuery.isFetching ? 'Retrying…' : 'Try Again'}
@@ -574,7 +575,7 @@ function InventoryPage() {
           className={`${primaryButton} fixed right-4 bottom-4 z-20 h-12 rounded-full px-5 shadow-lg md:hidden`}
         >
           <PackagePlus className="size-4" aria-hidden="true" />
-          Add Stock
+          {tr('Add Stock')}
         </button>
       )}
 

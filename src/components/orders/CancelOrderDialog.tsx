@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { dangerButton, fieldClass, labelClass, secondaryButton } from './styles'
 import Modal from '../ui/Modal'
+import { tr } from '../../utils/settings'
 
 type CancelOrderDialogProps = {
   orders: string[]
@@ -21,7 +22,7 @@ function CancelOrderDialog({ orders, onConfirm, onClose }: CancelOrderDialogProp
       onClose={onClose}
       variant="sm"
       title={orders.length === 1 ? `Cancel order #${orders[0]}?` : `Cancel ${orders.length} orders?`}
-      subtitle="Cancelled orders leave the pipeline. Money already paid stays recorded and has to be refunded from Payments."
+      subtitle={tr('Cancelled orders leave the pipeline. Money already paid stays recorded and has to be refunded from Payments.')}
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
@@ -56,13 +57,13 @@ function CancelOrderDialog({ orders, onConfirm, onClose }: CancelOrderDialogProp
         )}
         <div>
           <label htmlFor="cancel-reason" className={labelClass}>
-            Reason (required)
+            {tr('Reason (required)')}
           </label>
           <textarea
             id="cancel-reason"
             rows={3}
             autoFocus
-            placeholder="e.g. Customer changed their mind"
+            placeholder={tr('e.g. Customer changed their mind')}
             value={reason}
             onChange={(event) => setReason(event.target.value)}
             className={`${fieldClass} h-auto py-2`}

@@ -33,6 +33,7 @@ import {
 import Modal from '../ui/Modal'
 import { JobPriorityBadge, JobTypeIcon } from './LogisticsBits'
 import { toLocalInput } from '../../utils/dates'
+import { tr } from '../../utils/settings'
 
 const assignable = (driver: Driver) => driver.status !== 'offline'
 
@@ -63,12 +64,12 @@ export function AssignDialog({
     <Modal
       open
       onClose={onClose}
-      title="Assign Driver"
-      subtitle="Choose a driver and the jobs to put on their manifest."
+      title={tr('Assign Driver')}
+      subtitle={tr('Choose a driver and the jobs to put on their manifest.')}
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button
             type="button"
@@ -84,7 +85,7 @@ export function AssignDialog({
       <div className="space-y-4">
         <div>
           <label htmlFor="assign-driver" className={labelClass}>
-            Driver
+            {tr('Driver')}
           </label>
           <select
             id="assign-driver"
@@ -106,7 +107,7 @@ export function AssignDialog({
           </select>
         </div>
         <fieldset>
-          <legend className={sectionTitle}>Jobs</legend>
+          <legend className={sectionTitle}>{tr('Jobs')}</legend>
           {candidates.length === 0 ? (
             <p className="mt-2 rounded-lg bg-field px-3 py-6 text-center text-xs text-muted">
               No open jobs to assign.
@@ -304,7 +305,7 @@ export function ScheduleDialog({
         id={id}
         type={options.type ?? 'text'}
         autoComplete="off"
-        placeholder={options.placeholder}
+        placeholder={options.placeholder ? tr(options.placeholder) : undefined}
         {...register(name)}
         className={fieldClass}
       />
@@ -316,7 +317,7 @@ export function ScheduleDialog({
       open
       onClose={onClose}
       variant="lg"
-      title="Schedule Pickup / Delivery"
+      title={tr('Schedule Pickup / Delivery')}
       footer={
         <>
           <p className="mr-auto text-xs text-muted">
@@ -326,7 +327,7 @@ export function ScheduleDialog({
             </span>
           </p>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button
             type="submit"
@@ -342,16 +343,16 @@ export function ScheduleDialog({
       <form id="schedule-job" onSubmit={handleSubmit(onSubmit)} className="grid gap-3 sm:grid-cols-2">
         <div>
           <label htmlFor="job-type" className={labelClass}>
-            Type
+            {tr('Type')}
           </label>
           <select id="job-type" {...register('type')} className={fieldClass}>
-            <option value="pickup">Pickup (collect from customer)</option>
-            <option value="delivery">Delivery (return to customer)</option>
+            <option value="pickup">{tr('Pickup (collect from customer)')}</option>
+            <option value="delivery">{tr('Delivery (return to customer)')}</option>
           </select>
         </div>
         <div>
           <label htmlFor="job-customer" className={labelClass}>
-            Customer
+            {tr('Customer')}
           </label>
           {selected ? (
             <div className="flex h-9 items-center justify-between gap-2 rounded-md bg-field px-3 text-xs">
@@ -364,7 +365,7 @@ export function ScheduleDialog({
                 onClick={clearCustomer}
                 className="shrink-0 rounded-sm font-semibold text-brand hover:underline focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
               >
-                Change
+                {tr('Change')}
               </button>
             </div>
           ) : (
@@ -373,7 +374,7 @@ export function ScheduleDialog({
                 id="job-customer"
                 type="search"
                 autoComplete="off"
-                placeholder="Search by name or phone"
+                placeholder={tr('Search by name or phone')}
                 value={customerQuery}
                 onChange={(event) => setCustomerQuery(event.target.value)}
                 className={fieldClass}
@@ -429,7 +430,7 @@ export function ScheduleDialog({
         </div>
         <div>
           <label htmlFor="job-order" className={labelClass}>
-            Order (optional)
+            {tr('Order (optional)')}
           </label>
           <select
             id="job-order"
@@ -464,7 +465,7 @@ export function ScheduleDialog({
         {text('job-address', 'Address', 'address', { wide: true })}
         <div>
           <label htmlFor="job-zone" className={labelClass}>
-            Delivery zone
+            {tr('Delivery zone')}
           </label>
           <select id="job-zone" {...register('zone')} className={fieldClass}>
             {zoneList.zones.length === 0 && (
@@ -495,7 +496,7 @@ export function ScheduleDialog({
             <p className="mt-1 text-[11px] text-muted">
               Add a zone first on the{' '}
               <Link to="/pickup-delivery/zones" className="font-semibold text-brand hover:underline">
-                delivery zones page
+                {tr('delivery zones page')}
               </Link>
               .
             </p>
@@ -503,7 +504,7 @@ export function ScheduleDialog({
         </div>
         <div>
           <label htmlFor="job-when" className={labelClass}>
-            Date and time
+            {tr('Date and time')}
           </label>
           <input
             id="job-when"
@@ -514,7 +515,7 @@ export function ScheduleDialog({
         </div>
         <div>
           <label htmlFor="job-priority" className={labelClass}>
-            Priority
+            {tr('Priority')}
           </label>
           <select id="job-priority" {...register('priority')} className={fieldClass}>
             {PRIORITIES.map(({ id, label }) => (
@@ -526,7 +527,7 @@ export function ScheduleDialog({
         </div>
         <div>
           <label htmlFor="job-driver" className={labelClass}>
-            Driver (optional)
+            {tr('Driver (optional)')}
           </label>
           <select id="job-driver" {...register('driverId')} className={fieldClass}>
             <option value="">{driversLoading ? 'Loading drivers…' : 'Assign later'}</option>
@@ -547,7 +548,7 @@ export function ScheduleDialog({
                 }}
                 className="rounded-sm text-brand hover:underline focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
               >
-                Retry
+                {tr('Retry')}
               </button>
             </p>
           )}
@@ -604,7 +605,7 @@ export function RoutePlannerDialog({
       open
       onClose={onClose}
       variant="lg"
-      title="Route Planning"
+      title={tr('Route Planning')}
       subtitle={`${DEPOT.name} → stops → ${DEPOT.name}`}
       footer={
         <>
@@ -621,7 +622,7 @@ export function RoutePlannerDialog({
             className={secondaryButton}
           >
             <Sparkles className="size-4 text-brand" aria-hidden="true" />
-            Optimize Route
+            {tr('Optimize Route')}
           </button>
           <button
             type="button"
@@ -629,7 +630,7 @@ export function RoutePlannerDialog({
             onClick={() => onStart(stops.map(({ id }) => id), driverId)}
             className={primaryButton}
           >
-            Assign Driver & Start
+            {tr('Assign Driver & Start')}
           </button>
         </>
       }
@@ -638,7 +639,7 @@ export function RoutePlannerDialog({
         <div className="grid gap-3 sm:grid-cols-3">
           <div>
             <label htmlFor="route-driver" className={labelClass}>
-              Driver
+              {tr('Driver')}
             </label>
             <select
               id="route-driver"
@@ -656,7 +657,7 @@ export function RoutePlannerDialog({
           </div>
           <div>
             <label htmlFor="route-zone" className={labelClass}>
-              Delivery zone
+              {tr('Delivery zone')}
             </label>
             <select
               id="route-zone"
@@ -664,7 +665,7 @@ export function RoutePlannerDialog({
               onChange={(event) => setZone(event.target.value)}
               className={fieldClass}
             >
-              <option value="">All zones</option>
+              <option value="">{tr('All zones')}</option>
               {zoneNames.map((name) => (
                 <option key={name}>{name}</option>
               ))}
@@ -672,7 +673,7 @@ export function RoutePlannerDialog({
           </div>
           <div>
             <label htmlFor="route-max" className={labelClass}>
-              Maximum stops
+              {tr('Maximum stops')}
             </label>
             <input
               id="route-max"

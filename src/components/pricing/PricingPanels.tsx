@@ -44,6 +44,7 @@ import { formatCompactXaf } from '../../utils/services'
 import { fieldClass, iconButton, labelClass, secondaryButton } from '../orders/styles'
 import Badge from '../ui/Badge'
 import Panel, { PanelEmpty } from '../ui/Panel'
+import { tr } from '../../utils/settings'
 
 // Validated chart colour for single-series bars
 const BAR_COLOR = '#2a78d6'
@@ -77,7 +78,7 @@ export function BranchMatrix({
 
   return (
     <Panel
-      title="Branch Pricing Matrix"
+      title={tr('Branch Pricing Matrix')}
       subtitle={canManage ? 'Click a price to give that branch its own rate' : 'Global price and each branch’s rate'}
       icon={Table2}
       badge={<Badge tone={overrides > 0 ? 'brand' : 'neutral'}>{overrides} branch {overrides === 1 ? 'override' : 'overrides'}</Badge>}
@@ -89,8 +90,8 @@ export function BranchMatrix({
           <table className="w-full min-w-[560px] text-left text-xs">
             <thead className={headClass}>
               <tr>
-                <th scope="col" className="py-2 pr-3">Service</th>
-                <th scope="col" className="py-2 pr-3 text-right">Global</th>
+                <th scope="col" className="py-2 pr-3">{tr('Service')}</th>
+                <th scope="col" className="py-2 pr-3 text-right">{tr('Global')}</th>
                 {branches.map((branch) => (
                   <th key={branch} scope="col" className="py-2 pr-3 text-right">{branch}</th>
                 ))}
@@ -136,7 +137,7 @@ export function BranchMatrix({
                                 }}
                                 className={`${fieldClass} h-7 w-24! text-right`}
                               />
-                              <button type="button" aria-label="Save branch price" onClick={commit} className={`${iconButton} size-7 text-success`}>
+                              <button type="button" aria-label={tr('Save branch price')} onClick={commit} className={`${iconButton} size-7 text-success`}>
                                 <Check className="size-3.5" aria-hidden="true" />
                               </button>
                             </span>
@@ -145,7 +146,7 @@ export function BranchMatrix({
                               {canManage ? (
                                 <button
                                   type="button"
-                                  title="Override branch price"
+                                  title={tr('Override branch price')}
                                   onClick={() => setEditing({ serviceId: service.id, branch, value: String(priceOverride ?? global) })}
                                   className={`rounded px-1.5 py-0.5 hover:bg-field focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none ${
                                     priceOverride !== null ? 'bg-brand/10 font-bold text-brand' : 'text-muted'
@@ -167,7 +168,7 @@ export function BranchMatrix({
                                     <button
                                       type="button"
                                       aria-label={`Reset ${service.name} at ${branch} to the global price`}
-                                      title="Reset to global price"
+                                      title={tr('Reset to global price')}
                                       onClick={() => onOverride(service.id, branch, null)}
                                       className={`${iconButton} size-6`}
                                     >
@@ -214,7 +215,7 @@ export function PriceCalculator({ services, config }: { services: LaundryService
 
   if (!service) {
     return (
-      <Panel title="Price Calculator" icon={Calculator}>
+      <Panel title={tr('Price Calculator')} icon={Calculator}>
         <PanelEmpty>Activate a service to preview its price.</PanelEmpty>
       </Panel>
     )
@@ -226,11 +227,11 @@ export function PriceCalculator({ services, config }: { services: LaundryService
   const tones = { base: 'text-ink', discount: 'text-success', surcharge: 'text-warning', delivery: 'text-ink', tax: 'text-ink' }
 
   return (
-    <Panel title="Price Calculator" subtitle="Preview what a customer would pay" icon={Calculator}>
+    <Panel title={tr('Price Calculator')} subtitle={tr('Preview what a customer would pay')} icon={Calculator}>
       <div className="space-y-3">
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="sm:col-span-2">
-            <label htmlFor="calc-service" className={labelClass}>Service</label>
+            <label htmlFor="calc-service" className={labelClass}>{tr('Service')}</label>
             <select id="calc-service" value={service.id} onChange={(event) => patch({ serviceId: event.target.value, itemIndex: 0 })} className={fieldClass}>
               {orderable.map(({ id, name }) => (
                 <option key={id} value={id}>{name} ({id})</option>
@@ -239,7 +240,7 @@ export function PriceCalculator({ services, config }: { services: LaundryService
           </div>
           {service.pricingModel === 'custom' && (
             <div>
-              <label htmlFor="calc-item" className={labelClass}>Item</label>
+              <label htmlFor="calc-item" className={labelClass}>{tr('Item')}</label>
               <select id="calc-item" value={input.itemIndex} onChange={(event) => patch({ itemIndex: Number(event.target.value) })} className={fieldClass}>
                 {service.itemPrices.map(({ item }, index) => (
                   <option key={item} value={index}>{item}</option>
@@ -252,7 +253,7 @@ export function PriceCalculator({ services, config }: { services: LaundryService
             <input id="calc-quantity" type="number" min={0} step={unit === 'kg' ? 0.5 : 1} value={input.quantity} onChange={(event) => patch({ quantity: Math.max(0, Number(event.target.value)) })} className={fieldClass} />
           </div>
           <div>
-            <label htmlFor="calc-group" className={labelClass}>Customer</label>
+            <label htmlFor="calc-group" className={labelClass}>{tr('Customer')}</label>
             <select id="calc-group" value={input.groupId} onChange={(event) => patch({ groupId: event.target.value })} className={fieldClass}>
               {config.groups.map(({ id, name, discountPct }) => (
                 <option key={id} value={id}>{name}{discountPct > 0 ? ` (−${discountPct}%)` : ''}</option>
@@ -260,7 +261,7 @@ export function PriceCalculator({ services, config }: { services: LaundryService
             </select>
           </div>
           <div>
-            <label htmlFor="calc-speed" className={labelClass}>Speed</label>
+            <label htmlFor="calc-speed" className={labelClass}>{tr('Speed')}</label>
             <select id="calc-speed" value={input.speed} onChange={(event) => patch({ speed: event.target.value as Speed })} className={fieldClass}>
               {SPEEDS.map(({ value, label }) => (
                 <option key={value} value={value}>{label}</option>
@@ -268,7 +269,7 @@ export function PriceCalculator({ services, config }: { services: LaundryService
             </select>
           </div>
           <div>
-            <label htmlFor="calc-branch" className={labelClass}>Branch</label>
+            <label htmlFor="calc-branch" className={labelClass}>{tr('Branch')}</label>
             <select id="calc-branch" value={input.branch} onChange={(event) => patch({ branch: event.target.value })} className={fieldClass}>
               {service.branches.map(({ branch }) => (
                 <option key={branch}>{branch}</option>
@@ -278,7 +279,7 @@ export function PriceCalculator({ services, config }: { services: LaundryService
           <div>
             <label htmlFor="calc-zone" className={labelClass}>Pickup &amp; delivery</label>
             <select id="calc-zone" value={input.zoneId} onChange={(event) => patch({ zoneId: event.target.value })} className={fieldClass}>
-              <option value="">Counter drop-off (none)</option>
+              <option value="">{tr('Counter drop-off (none)')}</option>
               {config.zones.map(({ id, name, distance }) => (
                 <option key={id} value={id}>{name} ({distance})</option>
               ))}
@@ -322,12 +323,12 @@ export function PriceCalculator({ services, config }: { services: LaundryService
             ))}
             {quote.tax === 0 && (
               <div className="flex justify-between gap-3">
-                <dt className="text-muted">Tax</dt>
+                <dt className="text-muted">{tr('Tax')}</dt>
                 <dd className="font-semibold text-ink tabular-nums">{formatXaf(0)}</dd>
               </div>
             )}
             <div className="flex items-baseline justify-between gap-3 border-t border-line pt-2">
-              <dt className="text-sm font-bold text-ink">Final price</dt>
+              <dt className="text-sm font-bold text-ink">{tr('Final price')}</dt>
               <dd className="text-xl font-extrabold text-brand tabular-nums">{formatXaf(quote.total)}</dd>
             </div>
           </dl>
@@ -354,8 +355,8 @@ export function RulesPanel({ rules }: { rules: { when: string; then: string; sou
   const visible = showAll ? rules : rules.slice(0, 8)
   return (
     <Panel
-      title="Pricing Rules"
-      subtitle="Every rule the price engine applies, built from the settings on this page"
+      title={tr('Pricing Rules')}
+      subtitle={tr('Every rule the price engine applies, built from the settings on this page')}
       icon={Workflow}
       badge={<Badge tone="brand">{rules.length}</Badge>}
     >
@@ -427,7 +428,7 @@ function EditableRows<T extends { id: string; name: string }>({
               {columns.map(({ key, label, type }) => (
                 <th key={key} scope="col" className={`py-2 pr-2 ${type === 'number' ? 'text-right' : ''}`}>{label}</th>
               ))}
-              {canEdit && <th scope="col" className="py-2"><span className="sr-only">Remove</span></th>}
+              {canEdit && <th scope="col" className="py-2"><span className="sr-only">{tr('Remove')}</span></th>}
             </tr>
           </thead>
           <tbody className="divide-y divide-line">
@@ -445,7 +446,7 @@ function EditableRows<T extends { id: string; name: string }>({
                       ) : type === 'kind' ? (
                         <select aria-label={name} value={String(row[key])} onChange={(event) => update(row.id, key, event.target.value)} className={`${fieldClass} h-8 w-24!`}>
                           <option value="percent">%</option>
-                          <option value="fixed">Fixed</option>
+                          <option value="fixed">{tr('Fixed')}</option>
                         </select>
                       ) : type === 'number' ? (
                         <input type="number" min={0} aria-label={name} value={Number(row[key])} onChange={(event) => update(row.id, key, Math.max(0, Number(event.target.value)))} className={`${fieldClass} h-8 w-24! text-right`} />
@@ -491,7 +492,7 @@ export function ConfigPanels({
 }) {
   return (
     <div className="grid gap-4 lg:grid-cols-2">
-      <Panel title="Customer Group Pricing" subtitle="Discount each group gets off the service subtotal">
+      <Panel title={tr('Customer Group Pricing')} subtitle={tr('Discount each group gets off the service subtotal')}>
         <EditableRows
           rows={config.groups}
           canEdit={canManage}
@@ -506,7 +507,7 @@ export function ConfigPanels({
         />
       </Panel>
 
-      <Panel title="Surcharges" subtitle="Express surcharges are set per service; these apply across services">
+      <Panel title={tr('Surcharges')} subtitle="Express surcharges are set per service; these apply across services">
         <EditableRows
           rows={config.surcharges}
           canEdit={canManage}
@@ -523,7 +524,7 @@ export function ConfigPanels({
         />
       </Panel>
 
-      <Panel title="Pickup & Delivery Zones" icon={Truck} subtitle="Fees by distance from the branch">
+      <Panel title={tr('Pickup & Delivery Zones')} icon={Truck} subtitle={tr('Fees by distance from the branch')}>
         <EditableRows
           rows={config.zones}
           canEdit={canManage}
@@ -539,7 +540,7 @@ export function ConfigPanels({
           ]}
         />
         <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3 text-xs text-ink">
-          <label htmlFor="free-delivery">Free delivery for orders from</label>
+          <label htmlFor="free-delivery">{tr('Free delivery for orders from')}</label>
           {canManage ? (
             <input
               id="free-delivery"
@@ -557,7 +558,7 @@ export function ConfigPanels({
         </div>
       </Panel>
 
-      <Panel title="Taxes" subtitle="Set the taxes your jurisdiction requires; none are assumed">
+      <Panel title={tr('Taxes')} subtitle="Set the taxes your jurisdiction requires; none are assumed">
         <EditableRows
           rows={config.taxes}
           canEdit={canManage}
@@ -596,7 +597,7 @@ export function ScheduledChangesPanel({
   const today = dayNumber(toDateKey(now))
   const rows = [...scheduled].sort((a, b) => a.effectiveAt.localeCompare(b.effectiveAt))
   return (
-    <Panel title="Scheduled Price Changes" icon={CalendarClock} badge={rows.length > 0 && <Badge tone="brand">{rows.length}</Badge>}>
+    <Panel title={tr('Scheduled Price Changes')} icon={CalendarClock} badge={rows.length > 0 && <Badge tone="brand">{rows.length}</Badge>}>
       {rows.length === 0 ? (
         <PanelEmpty>No scheduled price changes.</PanelEmpty>
       ) : (
@@ -613,7 +614,7 @@ export function ScheduledChangesPanel({
                     <p className="text-xs font-bold text-ink">{service.name}</p>
                     <p className="mt-0.5 text-xs tabular-nums">
                       <span className="text-muted line-through">{formatXaf(service.basePrice)}</span>
-                      <ArrowRight className="mx-1 inline size-3 text-muted" aria-label="changes to" />
+                      <ArrowRight className="mx-1 inline size-3 text-muted" aria-label={tr('changes to')} />
                       <span className="font-bold text-ink">{formatXaf(change.newPrice)}</span>
                       <span className="ml-1.5 text-[11px] text-muted">({pct >= 0 ? '+' : '−'}{Math.abs(pct).toFixed(1)}%) / {getUnit(service)}</span>
                     </p>
@@ -628,10 +629,10 @@ export function ScheduledChangesPanel({
                 {canManage && (
                   <div className="mt-2 flex gap-2">
                     <button type="button" onClick={() => onApply(change.id)} className={`${secondaryButton} h-8`}>
-                      Apply now
+                      {tr('Apply now')}
                     </button>
                     <button type="button" onClick={() => onCancel(change.id)} className={`${secondaryButton} h-8 text-danger`}>
-                      Cancel change
+                      {tr('Cancel change')}
                     </button>
                   </div>
                 )}
@@ -648,7 +649,7 @@ export function PriceHistoryPanel({ changes }: { changes: PriceChange[] }) {
   const [showAll, setShowAll] = useState(false)
   const visible = showAll ? changes : changes.slice(0, 5)
   return (
-    <Panel title="Price History" subtitle="A record of every price change; entries cannot be edited" icon={History}>
+    <Panel title={tr('Price History')} subtitle="A record of every price change; entries cannot be edited" icon={History}>
       {changes.length === 0 ? (
         <PanelEmpty>No pricing history yet.</PanelEmpty>
       ) : (
@@ -663,7 +664,7 @@ export function PriceHistoryPanel({ changes }: { changes: PriceChange[] }) {
                   </span>
                   <span className="tabular-nums">
                     <span className="text-muted">{formatXaf(change.from)}</span>
-                    <ArrowRight className="mx-1 inline size-3 text-muted" aria-label="changed to" />
+                    <ArrowRight className="mx-1 inline size-3 text-muted" aria-label={tr('changed to')} />
                     <span className="font-bold text-ink">{formatXaf(change.to)}</span>
                   </span>
                 </p>
@@ -696,7 +697,7 @@ export function HealthPanel({
   const { issues, problems, score } = health
   const tone = problems === 0 ? 'text-success' : score >= 90 ? 'text-warning' : 'text-danger'
   return (
-    <Panel title="Pricing Health" icon={HeartPulse} subtitle="Checks for missing, inconsistent or conflicting prices">
+    <Panel title={tr('Pricing Health')} icon={HeartPulse} subtitle={tr('Checks for missing, inconsistent or conflicting prices')}>
       <p className="flex items-baseline gap-2">
         <span className={`text-3xl font-extrabold tabular-nums ${tone}`}>{score}%</span>
         <span className="text-xs text-muted">
@@ -722,7 +723,7 @@ export function HealthPanel({
               </span>
               {serviceId && (
                 <button type="button" onClick={() => onReview(serviceId)} className="shrink-0 rounded-sm font-semibold text-brand hover:underline focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none">
-                  Review
+                  {tr('Review')}
                 </button>
               )}
             </li>
@@ -749,7 +750,7 @@ export function PricingAnalytics({ services, changes }: { services: LaundryServi
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <Panel
-        title="Revenue by Service"
+        title={tr('Revenue by Service')}
         subtitle={`${formatCompactXaf(revenue)} from ${orders.toLocaleString('en-US')} orders · average order ${formatXaf(orders ? Math.round(revenue / orders) : 0)}`}
         icon={BarChart3}
       >
@@ -770,7 +771,7 @@ export function PricingAnalytics({ services, changes }: { services: LaundryServi
         )}
       </Panel>
 
-      <Panel title="Price vs Volume" subtitle="Latest global price change next to the order trend since">
+      <Panel title={tr('Price vs Volume')} subtitle={tr('Latest global price change next to the order trend since')}>
         {moves.length === 0 ? (
           <PanelEmpty>No global price changes to compare yet.</PanelEmpty>
         ) : (
@@ -778,10 +779,10 @@ export function PricingAnalytics({ services, changes }: { services: LaundryServi
             <table className="w-full min-w-[380px] text-left text-xs">
               <thead className={headClass}>
                 <tr>
-                  <th scope="col" className="py-2 pr-3">Service</th>
-                  <th scope="col" className="py-2 pr-3 text-right">Price change</th>
-                  <th scope="col" className="py-2 pr-3 text-right">Order volume</th>
-                  <th scope="col" className="py-2">Reading</th>
+                  <th scope="col" className="py-2 pr-3">{tr('Service')}</th>
+                  <th scope="col" className="py-2 pr-3 text-right">{tr('Price change')}</th>
+                  <th scope="col" className="py-2 pr-3 text-right">{tr('Order volume')}</th>
+                  <th scope="col" className="py-2">{tr('Reading')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
@@ -819,12 +820,12 @@ export function CampaignsPanel({ promotions, now }: { promotions: Promotion[]; n
   const orders = active.reduce((sum, { stats }) => sum + stats.uses, 0)
   return (
     <Panel
-      title="Active Promotions"
+      title={tr('Active Promotions')}
       subtitle={`${orders.toLocaleString('en-US')} discounted orders · ${formatCompactXaf(discount)} discount given`}
       icon={Megaphone}
       action={
         <Link to="/promotions" className={secondaryButton}>
-          Manage Promotions
+          {tr('Manage Promotions')}
         </Link>
       }
     >

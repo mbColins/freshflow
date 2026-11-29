@@ -17,6 +17,7 @@ import type { ZoneListParams } from '../services/deliveryZoneApi'
 import type { DeliveryZone, DeliveryZoneRequest } from '../types/deliveryZone'
 import { NETWORK_ERROR_MESSAGE, errorMessage, serverMessage } from '../utils/apiErrors'
 import { formatXaf } from '../utils/orders'
+import { tr } from '../utils/settings'
 
 const TOAST_MS = 4000
 // TODO: page through the list if a tenant ever has more zones than this
@@ -109,12 +110,12 @@ function DeliveryZonesPage() {
     <>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-ink">Delivery Zones</h1>
+          <h1 className="text-xl font-bold text-ink">{tr('Delivery Zones')}</h1>
           <p className="text-xs text-muted">The neighborhoods each branch serves, and what a pickup or delivery there costs.</p>
         </div>
         <button type="button" onClick={() => setForm({ id: '' })} className={primaryButton}>
           <Plus className="size-4" aria-hidden="true" />
-          New Zone
+          {tr('New Zone')}
         </button>
       </div>
 
@@ -127,7 +128,7 @@ function DeliveryZonesPage() {
         </div>
       ) : isError && zones.length === 0 ? (
         <div role="alert" className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
-          <h2 className="text-sm font-bold text-ink">Couldn’t load the delivery zones</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('Couldn’t load the delivery zones')}</h2>
           <p className="max-w-md text-xs text-muted">
             {serverMessage(loadError) ?? (errorMessage(loadError, 'The server refused the request.') ?? NETWORK_ERROR_MESSAGE)}
           </p>
@@ -139,10 +140,10 @@ function DeliveryZonesPage() {
       ) : zones.length === 0 ? (
         <div className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
           <MapPinned className="size-6 text-muted" aria-hidden="true" />
-          <h2 className="text-sm font-bold text-ink">No delivery zones yet</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('No delivery zones yet')}</h2>
           <p className="max-w-sm text-xs text-muted">Add a zone to set the pickup and delivery fees for the neighborhoods a branch serves.</p>
           <button type="button" onClick={() => setForm({ id: '' })} className={`${secondaryButton} mt-2`}>
-            New Zone
+            {tr('New Zone')}
           </button>
         </div>
       ) : (
@@ -154,8 +155,8 @@ function DeliveryZonesPage() {
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search zone, branch or neighborhood"
-                aria-label="Search delivery zones"
+                placeholder={tr('Search zone, branch or neighborhood')}
+                aria-label={tr('Search delivery zones')}
                 className={`${fieldClass} pl-9`}
               />
             </div>
@@ -167,13 +168,13 @@ function DeliveryZonesPage() {
             <table className="w-full min-w-[760px] text-left text-xs">
               <thead className="bg-field text-[11px] text-muted">
                 <tr>
-                  <th scope="col" className="px-3 py-2 font-bold">Zone</th>
-                  <th scope="col" className="px-3 py-2 font-bold">Branch</th>
-                  <th scope="col" className="px-3 py-2 font-bold">Neighborhoods</th>
-                  <th scope="col" className="px-3 py-2 text-right font-bold">Collection fee</th>
-                  <th scope="col" className="px-3 py-2 text-right font-bold">Delivery fee</th>
-                  <th scope="col" className="px-3 py-2 font-bold">Created by</th>
-                  <th scope="col" className="px-3 py-2"><span className="sr-only">Actions</span></th>
+                  <th scope="col" className="px-3 py-2 font-bold">{tr('Zone')}</th>
+                  <th scope="col" className="px-3 py-2 font-bold">{tr('Branch')}</th>
+                  <th scope="col" className="px-3 py-2 font-bold">{tr('Neighborhoods')}</th>
+                  <th scope="col" className="px-3 py-2 text-right font-bold">{tr('Collection fee')}</th>
+                  <th scope="col" className="px-3 py-2 text-right font-bold">{tr('Delivery fee')}</th>
+                  <th scope="col" className="px-3 py-2 font-bold">{tr('Created by')}</th>
+                  <th scope="col" className="px-3 py-2"><span className="sr-only">{tr('Actions')}</span></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">

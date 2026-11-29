@@ -25,6 +25,7 @@ import {
 import Modal from '../ui/Modal'
 import { ActionButton, DueLabel, JobFlags, StageState } from './OpsQueue'
 import type { OpsActions } from './OpsQueue'
+import { tr } from '../../utils/settings'
 
 function Instructions({ job }: { job: OpsJob }) {
   if (job.instructions.length === 0) return null
@@ -79,7 +80,7 @@ export function JobDrawer({
       }
       footer={
         <button type="button" onClick={onClose} className={secondaryButton}>
-          Close Drawer
+          {tr('Close Drawer')}
         </button>
       }
     >
@@ -175,7 +176,7 @@ export function MachineDialog({
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button type="button" disabled={!chosen} onClick={() => onStart(chosen!.uuid)} className={primaryButton}>
             Start {stage.verb}
@@ -191,7 +192,7 @@ export function MachineDialog({
             No {stage.machineType?.toLowerCase()} is free and big enough right now. The load stays in the queue until one finishes.
           </p>
         )}
-        <ul role="radiogroup" aria-label="Machine" className="space-y-1.5">
+        <ul role="radiogroup" aria-label={tr('Machine')} className="space-y-1.5">
           {options.map((machine) => {
             const usable = free.includes(machine)
             const selected = machine.id === machineId
@@ -243,13 +244,13 @@ export function QcDialog({ job, onClose, onSubmit }: { job: OpsJob; onClose: () 
       footer={
         <>
           <button type="button" onClick={onClose} className={`${secondaryButton} mr-auto`}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button type="button" disabled={allPassed || !reason.trim()} onClick={() => onSubmit({ passed: false, reason: reason.trim(), sendTo })} className={dangerButton}>
-            Fail and Send Back
+            {tr('Fail and Send Back')}
           </button>
           <button type="button" disabled={!allPassed || mismatch} onClick={() => onSubmit({ passed: true })} className={primaryButton}>
-            Pass to Packaging
+            {tr('Pass to Packaging')}
           </button>
         </>
       }
@@ -263,7 +264,7 @@ export function QcDialog({ job, onClose, onSubmit }: { job: OpsJob; onClose: () 
           </p>
         )}
         <fieldset>
-          <legend className={sectionTitle}>Checklist</legend>
+          <legend className={sectionTitle}>{tr('Checklist')}</legend>
           <ul className="mt-2 grid gap-1.5 sm:grid-cols-2">
             {QC_CHECKLIST.map((item) => (
               <li key={item}>
@@ -283,14 +284,14 @@ export function QcDialog({ job, onClose, onSubmit }: { job: OpsJob; onClose: () 
         {!allPassed && (
           <div className="grid gap-3 rounded-lg bg-field p-3 sm:grid-cols-[1fr_auto]">
             <div>
-              <label htmlFor="qc-reason" className={labelClass}>If it fails: what is wrong?</label>
-              <input id="qc-reason" placeholder="e.g. Stain still visible on shirt" value={reason} onChange={(event) => setReason(event.target.value)} className={`${fieldClass} bg-white`} />
+              <label htmlFor="qc-reason" className={labelClass}>{tr('If it fails: what is wrong?')}</label>
+              <input id="qc-reason" placeholder={tr('e.g. Stain still visible on shirt')} value={reason} onChange={(event) => setReason(event.target.value)} className={`${fieldClass} bg-white`} />
             </div>
             <div>
-              <label htmlFor="qc-send" className={labelClass}>Send back to</label>
+              <label htmlFor="qc-send" className={labelClass}>{tr('Send back to')}</label>
               <select id="qc-send" value={sendTo} onChange={(event) => setSendTo(event.target.value as 'washing' | 'ironing')} className={`${fieldClass} bg-white`}>
-                <option value="washing">Washing</option>
-                <option value="ironing">Ironing / Folding</option>
+                <option value="washing">{tr('Washing')}</option>
+                <option value="ironing">{tr('Ironing / Folding')}</option>
               </select>
             </div>
           </div>
@@ -320,16 +321,16 @@ export function AssignDialog({ job, jobs, onClose, onAssign }: { job: OpsJob; jo
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button type="button" disabled={staff === job.staff} onClick={() => onAssign(staff)} className={primaryButton}>
-            Assign
+            {tr('Assign')}
           </button>
         </>
       }
     >
       <p className="mb-2 text-xs text-muted">{best ? `${best.name} has the lowest current workload.` : 'No staff to assign.'}</p>
-      <ul role="radiogroup" aria-label="Staff" className="space-y-1.5">
+      <ul role="radiogroup" aria-label={tr('Staff')} className="space-y-1.5">
         {loads.map(({ name, activeJobs, load, stage }) => {
           const selected = staff === name
           return (
@@ -368,11 +369,11 @@ export function ScanDialog({ jobs, onClose, ...actions }: { jobs: OpsJob[]; onCl
     <Modal
       open
       onClose={onClose}
-      title="Scan Order"
-      subtitle="Scan the tag with a barcode reader, or type the order number."
+      title={tr('Scan Order')}
+      subtitle={tr('Scan the tag with a barcode reader, or type the order number.')}
       footer={
         <button type="button" onClick={onClose} className={secondaryButton}>
-          Done
+          {tr('Done')}
         </button>
       }
     >
@@ -381,7 +382,7 @@ export function ScanDialog({ jobs, onClose, ...actions }: { jobs: OpsJob[]; onCl
           <ScanLine className="pointer-events-none absolute top-1/2 left-3 size-5 -translate-y-1/2 text-muted" aria-hidden="true" />
           <input
             autoFocus
-            aria-label="Order number"
+            aria-label={tr('Order number')}
             placeholder="ORD-10452"
             value={code}
             onChange={(event) => setCode(event.target.value)}
@@ -414,7 +415,7 @@ export function ScanDialog({ jobs, onClose, ...actions }: { jobs: OpsJob[]; onCl
             <div className="flex flex-wrap gap-2">
               <ActionButton job={job} {...actions} className="h-11! flex-1 text-sm" />
               <button type="button" onClick={() => onOpen(job.id)} className={`${secondaryButton} h-11`}>
-                Details
+                {tr('Details')}
               </button>
             </div>
           </div>

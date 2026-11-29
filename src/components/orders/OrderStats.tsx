@@ -1,6 +1,7 @@
 import { ChevronDown } from 'lucide-react'
 import type { Order } from '../../types/order'
 import { formatDuration, formatXaf, getTotal } from '../../utils/orders'
+import { tr } from '../../utils/settings'
 
 type OrderStatsProps = {
   orders: Order[]
@@ -85,7 +86,7 @@ function OrderStats({ orders, now, showFinancials }: OrderStatsProps) {
   return (
     <details className="group rounded-xl bg-white ring-1 ring-line">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-2 rounded-xl px-4 py-2.5 text-xs font-bold text-ink focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none">
-        Order statistics
+        {tr('Order statistics')}
         <ChevronDown
           className="size-4 text-muted transition group-open:rotate-180"
           aria-hidden="true"

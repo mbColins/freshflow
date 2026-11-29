@@ -55,6 +55,7 @@ import {
   jobsToCsv,
   matchesLogisticsFilters,
 } from '../utils/logistics'
+import { tr } from '../utils/settings'
 
 const TOAST_MS = 4000
 // TODO: page through the jobs once a branch has more than this open at once
@@ -309,7 +310,7 @@ function LogisticsPage() {
     <>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-ink">Pickup & Delivery</h1>
+          <h1 className="text-xl font-bold text-ink">{tr('Pickup & Delivery')}</h1>
           <p className="text-xs text-muted">
             Manage pickups, deliveries, drivers, routes, and scheduled logistics.
           </p>
@@ -330,7 +331,7 @@ function LogisticsPage() {
               type="button"
               onClick={() => void jobsQuery.refetch()}
               disabled={jobsQuery.isFetching}
-              aria-label="Refresh"
+              aria-label={tr('Refresh')}
               className="flex size-6 items-center justify-center rounded-md text-muted hover:bg-field hover:text-ink focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none disabled:opacity-50"
             >
               <RefreshCw className={`size-3.5 ${jobsQuery.isFetching ? 'animate-spin' : ''}`} aria-hidden="true" />
@@ -340,15 +341,15 @@ function LogisticsPage() {
         <div className="flex flex-wrap items-center gap-2">
           <button type="button" onClick={() => requestAssign([])} className={secondaryButton}>
             <UserCog className="size-4 text-muted" aria-hidden="true" />
-            Assign Driver
+            {tr('Assign Driver')}
           </button>
           {/* <button type="button" onClick={() => setDialog('route')} className={secondaryButton}>
             <Route className="size-4 text-muted" aria-hidden="true" />
-            Create Route
+            {tr('Create Route')}
           </button> */}
           {/* <button type="button" onClick={() => setDialog('scan')} className={secondaryButton}>
             <ScanLine className="size-4 text-muted" aria-hidden="true" />
-            Scan Order
+            {tr('Scan Order')}
           </button> */}
           <button
             type="button"
@@ -356,7 +357,7 @@ function LogisticsPage() {
             className={`${primaryButton} max-md:hidden`}
           >
             <Plus className="size-4" aria-hidden="true" />
-            Schedule Pickup / Delivery
+            {tr('Schedule Pickup / Delivery')}
           </button>
         </div>
       </div>
@@ -449,7 +450,7 @@ function LogisticsPage() {
         className={`${primaryButton} fixed right-4 bottom-4 z-20 h-12 rounded-full px-5 shadow-lg md:hidden`}
       >
         <Plus className="size-4" aria-hidden="true" />
-        Schedule
+        {tr('Schedule')}
       </button>
 
       {toast && (

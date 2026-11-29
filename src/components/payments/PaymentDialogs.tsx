@@ -27,6 +27,7 @@ import {
 } from '../orders/styles'
 import Modal from '../ui/Modal'
 import { printReceipt } from '../../utils/printReceipt'
+import { tr } from '../../utils/settings'
 
 const pickClass =
   'flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-xs transition focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none'
@@ -139,7 +140,7 @@ export function RecordPaymentDialog({
     <Modal
       open
       onClose={onClose}
-      title="Record Payment"
+      title={tr('Record Payment')}
       subtitle={`Step ${step + 1} of ${RECORD_STEPS.length}: ${RECORD_STEPS[step]}`}
       footer={
         step === 3 ? (
@@ -150,10 +151,10 @@ export function RecordPaymentDialog({
               className={secondaryButton}
             >
               <Printer className="size-4 text-muted" aria-hidden="true" />
-              Print Receipt
+              {tr('Print Receipt')}
             </button>
             <button type="button" onClick={onClose} className={primaryButton}>
-              Done
+              {tr('Done')}
             </button>
           </>
         ) : (
@@ -165,7 +166,7 @@ export function RecordPaymentDialog({
                 className={`${secondaryButton} mr-auto`}
               >
                 <ArrowLeft className="size-4" aria-hidden="true" />
-                Back
+                {tr('Back')}
               </button>
             )}
             {step === 0 && (
@@ -175,7 +176,7 @@ export function RecordPaymentDialog({
                 onClick={() => setStep(1)}
                 className={primaryButton}
               >
-                Continue
+                {tr('Continue')}
                 <ArrowRight className="size-4" aria-hidden="true" />
               </button>
             )}
@@ -186,7 +187,7 @@ export function RecordPaymentDialog({
                 onClick={() => setStep(2)}
                 className={primaryButton}
               >
-                Continue
+                {tr('Continue')}
                 <ArrowRight className="size-4" aria-hidden="true" />
               </button>
             )}
@@ -204,7 +205,7 @@ export function RecordPaymentDialog({
         <div className="space-y-3">
           <div>
             <label htmlFor="pay-order" className={labelClass}>
-              Order with a balance
+              {tr('Order with a balance')}
             </label>
             <select
               id="pay-order"
@@ -246,7 +247,7 @@ export function RecordPaymentDialog({
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
               <label htmlFor="pay-amount" className={labelClass}>
-                Amount (XAF)
+                {tr('Amount (XAF)')}
               </label>
               <input
                 id="pay-amount"
@@ -272,7 +273,7 @@ export function RecordPaymentDialog({
             </div>
             <div>
               <label htmlFor="pay-method" className={labelClass}>
-                Payment method
+                {tr('Payment method')}
               </label>
               <select
                 id="pay-method"
@@ -292,7 +293,7 @@ export function RecordPaymentDialog({
               <>
                 <div>
                   <label htmlFor="pay-received" className={labelClass}>
-                    Amount received (optional)
+                    {tr('Amount received (optional)')}
                   </label>
                   <input
                     id="pay-received"
@@ -318,7 +319,7 @@ export function RecordPaymentDialog({
               <>
                 <div>
                   <label htmlFor="pay-provider" className={labelClass}>
-                    Provider
+                    {tr('Provider')}
                   </label>
                   <select
                     id="pay-provider"
@@ -342,7 +343,7 @@ export function RecordPaymentDialog({
                 </div>
                 <div>
                   <label htmlFor="pay-reference" className={labelClass}>
-                    Transaction / reference number
+                    {tr('Transaction / reference number')}
                   </label>
                   <input
                     id="pay-reference"
@@ -453,7 +454,7 @@ export function RefundDialog({
               className={`${secondaryButton} mr-auto`}
             >
               <ArrowLeft className="size-4" aria-hidden="true" />
-              Back
+              {tr('Back')}
             </button>
           )}
           {step === 1 && (
@@ -463,7 +464,7 @@ export function RefundDialog({
               onClick={() => setStep(2)}
               className={primaryButton}
             >
-              Continue
+              {tr('Continue')}
               <ArrowRight className="size-4" aria-hidden="true" />
             </button>
           )}
@@ -483,13 +484,13 @@ export function RefundDialog({
         <div className="space-y-3">
           <div>
             <label htmlFor="refund-search" className={labelClass}>
-              Find the payment to refund
+              {tr('Find the payment to refund')}
             </label>
             <input
               id="refund-search"
               type="search"
               autoFocus
-              placeholder="Transaction / customer / order"
+              placeholder={tr('Transaction / customer / order')}
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               className={fieldClass}
@@ -541,7 +542,7 @@ export function RefundDialog({
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
               <label htmlFor="refund-amount" className={labelClass}>
-                Refund amount (XAF)
+                {tr('Refund amount (XAF)')}
               </label>
               <input
                 id="refund-amount"
@@ -562,7 +563,7 @@ export function RefundDialog({
             </div>
             <div>
               <label htmlFor="refund-reason" className={labelClass}>
-                Reason
+                {tr('Reason')}
               </label>
               <select
                 id="refund-reason"
@@ -621,12 +622,12 @@ export function ReminderDialog({
     <Modal
       open
       onClose={onClose}
-      title="Send Payment Reminder"
+      title={tr('Send Payment Reminder')}
       subtitle={`${receivable.customer} · ${receivable.phone}`}
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button
             type="button"
@@ -658,7 +659,7 @@ export function ReminderDialog({
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
             <label htmlFor="reminder-channel" className={labelClass}>
-              Channel
+              {tr('Channel')}
             </label>
             <select
               id="reminder-channel"
@@ -673,7 +674,7 @@ export function ReminderDialog({
           </div>
           <div>
             <label htmlFor="reminder-when" className={labelClass}>
-              Schedule for later (optional)
+              {tr('Schedule for later (optional)')}
             </label>
             <input
               id="reminder-when"
@@ -686,7 +687,7 @@ export function ReminderDialog({
         </div>
         <div>
           <label htmlFor="reminder-message" className={labelClass}>
-            Message preview
+            {tr('Message preview')}
           </label>
           <textarea
             id="reminder-message"
@@ -722,8 +723,8 @@ export function CashAdjustDialog({
       open
       onClose={onClose}
       variant="sm"
-      title="Cash Adjustment"
-      subtitle="Add float or record a payout. Recorded in the audit trail."
+      title={tr('Cash Adjustment')}
+      subtitle={tr('Add float or record a payout. Recorded in the audit trail.')}
     >
       <form
         onSubmit={handleSubmit((values) => {
@@ -733,7 +734,7 @@ export function CashAdjustDialog({
       >
         <div>
           <label htmlFor="adjust-amount" className={labelClass}>
-            Amount in XAF (negative for a payout)
+            {tr('Amount in XAF (negative for a payout)')}
           </label>
           <input
             id="adjust-amount"
@@ -746,12 +747,12 @@ export function CashAdjustDialog({
         </div>
         <div>
           <label htmlFor="adjust-reason" className={labelClass}>
-            Reason
+            {tr('Reason')}
           </label>
           <input id="adjust-reason" {...register('reason')} className={fieldClass} />
         </div>
         <button type="submit" disabled={!valid} className={`${primaryButton} w-full`}>
-          Save Adjustment
+          {tr('Save Adjustment')}
         </button>
       </form>
     </Modal>
@@ -778,11 +779,11 @@ export function CloseSessionDialog({
       open
       onClose={onClose}
       variant="sm"
-      title="Count & Close Session"
+      title={tr('Count & Close Session')}
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button
             type="button"
@@ -790,7 +791,7 @@ export function CloseSessionDialog({
             onClick={() => value !== null && onConfirm(value, reason)}
             className={difference === 0 ? primaryButton : dangerButton}
           >
-            Close Session
+            {tr('Close Session')}
           </button>
         </>
       }
@@ -810,7 +811,7 @@ export function CloseSessionDialog({
         />
         <div>
           <label htmlFor="close-counted" className={labelClass}>
-            Cash counted in the drawer (XAF)
+            {tr('Cash counted in the drawer (XAF)')}
           </label>
           <input
             id="close-counted"
@@ -826,7 +827,7 @@ export function CloseSessionDialog({
         {value !== null && difference !== 0 && (
           <div>
             <label htmlFor="close-reason" className={labelClass}>
-              Variance detected: reason (required)
+              {tr('Variance detected: reason (required)')}
             </label>
             <select
               id="close-reason"
@@ -876,12 +877,12 @@ export function OpenSessionDialog({
       open
       onClose={onClose}
       variant="sm"
-      title="Open Cash Register"
-      subtitle="Cash payments can only be recorded while a register is open."
+      title={tr('Open Cash Register')}
+      subtitle={tr('Cash payments can only be recorded while a register is open.')}
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button
             type="button"
@@ -913,13 +914,13 @@ export function OpenSessionDialog({
         )}
         <div>
           <label htmlFor="open-register" className={labelClass}>
-            Register
+            {tr('Register')}
           </label>
           <input id="open-register" autoFocus value={register} onChange={(event) => setRegister(event.target.value)} className={fieldClass} />
         </div>
         <div>
           <label htmlFor="open-float" className={labelClass}>
-            Opening float in the drawer (XAF)
+            {tr('Opening float in the drawer (XAF)')}
           </label>
           <input
             id="open-float"
@@ -956,12 +957,12 @@ export function ResolveExceptionDialog({
       open
       onClose={onClose}
       variant="sm"
-      title="Resolve Exception"
+      title={tr('Resolve Exception')}
       subtitle={reason}
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button
             type="button"
@@ -992,7 +993,7 @@ export function ResolveExceptionDialog({
         )}
         <div>
           <label htmlFor="resolve-note" className={labelClass}>
-            What was done
+            {tr('What was done')}
           </label>
           <textarea
             id="resolve-note"
@@ -1026,15 +1027,15 @@ export function TxnReceiptDialog({
       open
       onClose={onClose}
       variant="sm"
-      title="Receipt"
+      title={tr('Receipt')}
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Close
+            {tr('Close')}
           </button>
           <button type="button" onClick={() => void printReceipt()} disabled={!receipt} className={primaryButton}>
             <Printer className="size-4" aria-hidden="true" />
-            Print Receipt
+            {tr('Print Receipt')}
           </button>
         </>
       }
@@ -1050,7 +1051,7 @@ export function TxnReceiptDialog({
         <div role="alert" className="space-y-2 text-center text-xs">
           <p className="font-semibold text-danger">Couldn’t load the receipt.</p>
           <button type="button" onClick={() => void refetch()} className={secondaryButton}>
-            Try Again
+            {tr('Try Again')}
           </button>
         </div>
       ) : (

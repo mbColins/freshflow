@@ -16,6 +16,7 @@ import type { AttentionSeverity } from '../../services/dashboardCardsApi'
 import Badge from '../ui/Badge'
 import { CardEmpty, CardError, CardLoading } from './CardStatus'
 import DashboardCard from './DashboardCard'
+import { tr } from '../../utils/settings'
 
 // Item ids look like ORDER_OVERDUE:ORD-10428; the part before the colon is the kind
 const KIND_ICONS: Record<string, LucideIcon> = {
@@ -42,7 +43,7 @@ function NeedsAttention({ branch }: { branch?: string }) {
 
   return (
     <DashboardCard
-      title="Needs Attention & Escalations"
+      title={tr('Needs Attention & Escalations')}
       icon={TriangleAlert}
       badge={
         data && data.total > 0 ? (
@@ -55,9 +56,9 @@ function NeedsAttention({ branch }: { branch?: string }) {
       {isLoading ? (
         <CardLoading label="Loading alerts…" />
       ) : isError && !data ? (
-        <CardError title="Couldn’t load the alerts" error={error} retrying={isFetching} onRetry={() => void refetch()} />
+        <CardError title={tr('Couldn’t load the alerts')} error={error} retrying={isFetching} onRetry={() => void refetch()} />
       ) : items.length === 0 ? (
-        <CardEmpty title="All clear">Nothing needs your attention right now.</CardEmpty>
+        <CardEmpty title={tr('All clear')}>Nothing needs your attention right now.</CardEmpty>
       ) : (
         <ul className={`space-y-2 transition-opacity ${isFetching ? 'opacity-60' : ''}`}>
           {items.map(({ id, severity, kind, title, body, action, branch: branchName }) => {
@@ -87,8 +88,8 @@ function NeedsAttention({ branch }: { branch?: string }) {
                   type="button"
                   onClick={() => void dismiss({ id, branch })}
                   disabled={dismissing && originalArgs?.id === id}
-                  aria-label="Hide for 24 hours"
-                  title="Hide for 24 hours"
+                  aria-label={tr('Hide for 24 hours')}
+                  title={tr('Hide for 24 hours')}
                   className="shrink-0 rounded-md p-1 text-muted transition hover:bg-white hover:text-ink focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none disabled:opacity-50"
                 >
                   <X className="size-3.5" aria-hidden="true" />

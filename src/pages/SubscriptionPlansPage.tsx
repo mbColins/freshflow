@@ -33,6 +33,7 @@ import type { OrderRole } from '../types/order'
 import type { BillingCycle, PlanFilters, PlanStatus, SubscriptionPlan } from '../types/subscription'
 import { formatXaf } from '../utils/orders'
 import { allowanceLabel, matchesPlanFilters, monthlyPrice, planMrr } from '../utils/subscriptions'
+import { tr } from '../utils/settings'
 
 const TOAST_MS = 4000
 
@@ -253,7 +254,7 @@ function SubscriptionPlansPage() {
       <div className="space-y-3">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h1 className="text-xl font-bold text-ink">Subscription Plans</h1>
+            <h1 className="text-xl font-bold text-ink">{tr('Subscription Plans')}</h1>
             <p className="text-xs text-muted">
               Recurring laundry packages customers pay for each week, month, quarter or year.
             </p>
@@ -261,7 +262,7 @@ function SubscriptionPlansPage() {
           {permissions.manage && (
             <button type="button" onClick={() => setForm({ planId: '' })} className={primaryButton}>
               <Plus className="size-4" aria-hidden="true" />
-              New Plan
+              {tr('New Plan')}
             </button>
           )}
         </div>
@@ -296,8 +297,8 @@ function SubscriptionPlansPage() {
           <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" aria-hidden="true" />
           <input
             type="search"
-            aria-label="Search plans"
-            placeholder="Search by name, code or description…"
+            aria-label={tr('Search plans')}
+            placeholder={tr('Search by name, code or description…')}
             value={filters.query}
             onChange={(event) => patchFilters({ query: event.target.value })}
             className={`${fieldClass} h-10 pl-9`}
@@ -305,12 +306,12 @@ function SubscriptionPlansPage() {
         </div>
         {permissions.manage && (
           <select
-            aria-label="Status"
+            aria-label={tr('Status')}
             value={filters.status}
             onChange={(event) => patchFilters({ status: event.target.value as PlanStatus | '' })}
             className={`${fieldClass} w-auto!`}
           >
-            <option value="">All statuses</option>
+            <option value="">{tr('All statuses')}</option>
             {(Object.keys(PLAN_STATUSES) as PlanStatus[]).map((status) => (
               <option key={status} value={status}>{PLAN_STATUSES[status].label}</option>
             ))}
@@ -328,27 +329,27 @@ function SubscriptionPlansPage() {
             onClick={() => setFilters(EMPTY_PLAN_FILTERS)}
             className="rounded-sm text-xs font-semibold text-brand hover:underline focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
           >
-            Reset Filters
+            {tr('Reset Filters')}
           </button>
         )}
       </section>
 
       {visible.length === 0 ? (
         <div className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
-          <h2 className="text-sm font-bold text-ink">No subscription plans yet</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('No subscription plans yet')}</h2>
           <p className="text-xs text-muted">Bundle services into a recurring package customers can subscribe to.</p>
           {permissions.manage && (
             <button type="button" onClick={() => setForm({ planId: '' })} className={`${primaryButton} mt-2`}>
               <Plus className="size-4" aria-hidden="true" />
-              New Plan
+              {tr('New Plan')}
             </button>
           )}
         </div>
       ) : filtered.length === 0 ? (
         <div className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
-          <h2 className="text-sm font-bold text-ink">No plans match these filters</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('No plans match these filters')}</h2>
           <button type="button" onClick={() => setFilters(EMPTY_PLAN_FILTERS)} className={`${secondaryButton} mt-2`}>
-            Reset Filters
+            {tr('Reset Filters')}
           </button>
         </div>
       ) : (

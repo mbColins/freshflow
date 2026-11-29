@@ -2,6 +2,7 @@ import { useForm } from 'react-hook-form'
 import { dangerButton, fieldClass, labelClass, secondaryButton } from '../orders/styles'
 import FormAlert from '../ui/FormAlert'
 import Modal from '../ui/Modal'
+import { tr } from '../../utils/settings'
 
 const FORM_ID = 'reject-account-request'
 const MAX_REASON = 1000
@@ -32,11 +33,11 @@ function RejectRequestDialog({
       onClose={onClose}
       variant="sm"
       title={`Reject ${businessName}?`}
-      subtitle="The applicant sees the reason when they track their application."
+      subtitle={tr('The applicant sees the reason when they track their application.')}
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton} disabled={submitting}>
-            Keep pending
+            {tr('Keep pending')}
           </button>
           <button type="submit" form={FORM_ID} className={dangerButton} disabled={submitting}>
             {submitting ? 'Rejecting…' : 'Reject Request'}
@@ -48,14 +49,14 @@ function RejectRequestDialog({
         {error && <FormAlert>{error}</FormAlert>}
         <div>
           <label htmlFor="reject-reason" className={labelClass}>
-            Reason
+            {tr('Reason')}
           </label>
           <textarea
             id="reject-reason"
             rows={4}
             autoFocus
             maxLength={MAX_REASON}
-            placeholder="e.g. We couldn’t verify the registration number."
+            placeholder={tr('e.g. We couldn’t verify the registration number.')}
             aria-invalid={errors.reason ? true : undefined}
             aria-describedby={errors.reason ? 'reject-reason-error' : undefined}
             {...register('reason', { validate: (value) => value.trim() !== '' || 'Give a reason for the rejection.' })}

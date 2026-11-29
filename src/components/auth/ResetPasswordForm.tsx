@@ -18,6 +18,7 @@ import FormAlert from '../ui/FormAlert'
 import AuthFooter from './AuthFooter'
 import AuthHeader from './AuthHeader'
 import PasswordInput from './PasswordInput'
+import { tr } from '../../utils/settings'
 
 type ResetPasswordValues = {
   password: string
@@ -153,8 +154,8 @@ function ResetPasswordForm() {
   return (
     <>
       <AuthHeader
-        title="Create New Password"
-        subtitle="Commercial laundry OS credential reset"
+        title={tr('Create New Password')}
+        subtitle={tr('Commercial laundry OS credential reset')}
       />
 
       <p className="mt-5 text-xs leading-relaxed text-muted">
@@ -171,13 +172,13 @@ function ResetPasswordForm() {
         <div>
           <div className="flex items-center justify-between">
             <label htmlFor={`${id}-password`} className={labelClass}>
-              New  Password
+              {tr('New  Password')}
             </label>
             <a
               href="#"
               className="text-[11px] font-semibold text-brand hover:underline"
             >
-              Policy guidelines
+              {tr('Policy guidelines')}
             </a>
           </div>
           <Controller
@@ -246,7 +247,7 @@ function ResetPasswordForm() {
 
         <div>
           <label htmlFor={`${id}-confirm`} className={labelClass}>
-            Confirm New Password
+            {tr('Confirm New Password')}
           </label>
           <Controller
             control={control}

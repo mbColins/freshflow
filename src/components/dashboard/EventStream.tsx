@@ -6,6 +6,7 @@ import { useGetDashboardEventsQuery } from '../../services/dashboardCardsApi'
 import Badge from '../ui/Badge'
 import { CardEmpty, CardError, CardLoading } from './CardStatus'
 import DashboardCard from './DashboardCard'
+import { tr } from '../../utils/settings'
 
 const LIMIT = 20
 // A narrowed card cannot use the stream (it covers the whole scope), so it polls
@@ -40,16 +41,16 @@ function EventStream({ branch }: { branch?: string }) {
 
   return (
     <DashboardCard
-      title="Live Operational Event Stream"
+      title={tr('Live Operational Event Stream')}
       icon={Activity}
       badge={<Badge tone="success">{branch ? 'Auto-refresh' : 'Live stream'}</Badge>}
     >
       {isLoading ? (
         <CardLoading label="Loading events…" />
       ) : isError && !data ? (
-        <CardError title="Couldn’t load the events" error={error} retrying={isFetching} onRetry={() => void refetch()} />
+        <CardError title={tr('Couldn’t load the events')} error={error} retrying={isFetching} onRetry={() => void refetch()} />
       ) : events.length === 0 ? (
-        <CardEmpty title="Quiet so far">Floor, payment and delivery events from the last 24 hours show here.</CardEmpty>
+        <CardEmpty title={tr('Quiet so far')}>Floor, payment and delivery events from the last 24 hours show here.</CardEmpty>
       ) : (
         <ol className="space-y-3">
           {events.map(({ at, type, title, body, alert, related }, index) => {
@@ -75,7 +76,7 @@ function EventStream({ branch }: { branch?: string }) {
                 </div>
                 {route && (
                   <Link to={route} className="shrink-0 text-[10px] font-semibold text-brand hover:underline">
-                    Open
+                    {tr('Open')}
                   </Link>
                 )}
               </li>
@@ -87,7 +88,7 @@ function EventStream({ branch }: { branch?: string }) {
         to="/audit"
         className="mt-4 flex h-9 w-full items-center justify-center rounded-md bg-field text-[11px] font-bold text-ink transition hover:bg-brand/10 focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
       >
-        View Complete System Audit Log
+        {tr('View Complete System Audit Log')}
       </Link>
     </DashboardCard>
   )

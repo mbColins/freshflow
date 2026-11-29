@@ -32,7 +32,7 @@ import useSettings, { getSettings, settingsStore } from '../hooks/useSettings'
 import type { AppSettings, DateFormat, Language, TextScale, ThemeMode, TimeFormat } from '../types/settings'
 import { formatDate } from '../utils/customers'
 import { formatTime } from '../utils/orders'
-import { applySettings } from '../utils/settings'
+import { applySettings, tr } from '../utils/settings'
 
 const TOAST_MS = 4000
 
@@ -165,7 +165,7 @@ function SettingsPage() {
             <SlidersHorizontal className="size-5" aria-hidden="true" />
           </span>
           <div>
-            <h1 className="text-xl font-bold text-ink">Application Settings</h1>
+            <h1 className="text-xl font-bold text-ink">{tr('Application Settings')}</h1>
             <p className="text-xs text-muted">
               Language, appearance, formats and default behaviors for this browser.
             </p>
@@ -174,20 +174,20 @@ function SettingsPage() {
         <div className="flex flex-wrap items-center gap-2">
           <button type="button" disabled={isDefault} onClick={() => setDraft(DEFAULT_SETTINGS)} className={secondaryButton}>
             <RotateCcw className="size-4 text-muted" aria-hidden="true" />
-            Reset to Defaults
+            {tr('Reset to Defaults')}
           </button>
           <button type="button" disabled={changed.length === 0} onClick={save} className={primaryButton}>
             <Check className="size-4" aria-hidden="true" />
-            Save Changes
+            {tr('Save Changes')}
           </button>
         </div>
       </div>
 
-      <Panel title="Appearance & Theme" subtitle="Changes preview immediately and are kept once you save" icon={Palette}>
+      <Panel title={tr('Appearance & Theme')} subtitle={tr('Changes preview immediately and are kept once you save')} icon={Palette}>
         <div className="space-y-5">
           <div>
             <p className={labelClass}>Theme</p>
-            <div role="radiogroup" aria-label="Theme" className="grid gap-3 sm:grid-cols-3">
+            <div role="radiogroup" aria-label={tr('Theme')} className="grid gap-3 sm:grid-cols-3">
               {THEMES.map(({ value, label, help }) => {
                 const Icon = THEME_ICONS[value]
                 const selected = draft.theme === value
@@ -221,7 +221,7 @@ function SettingsPage() {
             <div>
               <p className={labelClass}>Accent color</p>
               <p className="mb-2 text-[11px] text-muted">Used for buttons, links, the active menu item and highlights.</p>
-              <div role="radiogroup" aria-label="Accent color" className="flex flex-wrap gap-2">
+              <div role="radiogroup" aria-label={tr('Accent color')} className="flex flex-wrap gap-2">
                 {ACCENTS.map(({ id, label, color }) => {
                   const selected = draft.accent === id
                   return (
@@ -257,19 +257,19 @@ function SettingsPage() {
           </div>
 
           <Toggle
-            label="Reduce motion"
-            help="Turns off transitions and smooth scrolling."
+            label={tr('Reduce motion')}
+            help={tr('Turns off transitions and smooth scrolling.')}
             checked={draft.reduceMotion}
             onChange={(reduceMotion) => patch({ reduceMotion })}
           />
         </div>
       </Panel>
 
-      <Panel title="Language & Region" subtitle="How the menu, dates and times are shown" icon={Globe}>
+      <Panel title={tr('Language & Region')} subtitle={tr('How the menu, dates and times are shown')} icon={Globe}>
         <div className="grid gap-4 sm:grid-cols-3">
           <Select
             id="settings-language"
-            label="Language"
+            label={tr('Language')}
             value={draft.language}
             options={LANGUAGES}
             onChange={(language: Language) => patch({ language })}
@@ -277,7 +277,7 @@ function SettingsPage() {
           />
           <Select
             id="settings-date"
-            label="Date format"
+            label={tr('Date format')}
             value={draft.dateFormat}
             options={DATE_FORMATS}
             onChange={(dateFormat: DateFormat) => patch({ dateFormat })}
@@ -285,7 +285,7 @@ function SettingsPage() {
           />
           <Select
             id="settings-time"
-            label="Time format"
+            label={tr('Time format')}
             value={draft.timeFormat}
             options={TIME_FORMATS}
             onChange={(timeFormat: TimeFormat) => patch({ timeFormat })}
@@ -297,28 +297,28 @@ function SettingsPage() {
         </p>
       </Panel>
 
-      <Panel title="Layout" subtitle="How the navigation menu behaves" icon={LayoutPanelLeft}>
+      <Panel title={tr('Layout')} subtitle={tr('How the navigation menu behaves')} icon={LayoutPanelLeft}>
         <div className="grid gap-2 md:grid-cols-2">
           <Toggle
-            label="Show count badges in the menu"
-            help="The numbers beside Orders and Inventory."
+            label={tr('Show count badges in the menu')}
+            help={tr('The numbers beside Orders and Inventory.')}
             checked={draft.showNavBadges}
             onChange={(showNavBadges) => patch({ showNavBadges })}
           />
           <Toggle
-            label="Start with the menu collapsed"
-            help="Shows icons only on wide screens, leaving more room for content."
+            label={tr('Start with the menu collapsed')}
+            help={tr('Shows icons only on wide screens, leaving more room for content.')}
             checked={draft.sidebarCollapsed}
             onChange={(sidebarCollapsed) => patch({ sidebarCollapsed })}
           />
         </div>
       </Panel>
 
-      <Panel title="Session" subtitle="What happens when you sign in and when you step away" icon={LockKeyhole}>
+      <Panel title={tr('Session')} subtitle={tr('What happens when you sign in and when you step away')} icon={LockKeyhole}>
         <div className="grid gap-4 sm:grid-cols-2">
           <Select
             id="settings-start"
-            label="Start screen"
+            label={tr('Start screen')}
             value={draft.startPage}
             options={START_PAGES}
             onChange={(startPage) => patch({ startPage })}
@@ -326,7 +326,7 @@ function SettingsPage() {
           />
           <Select
             id="settings-lock"
-            label="Auto-lock"
+            label={tr('Auto-lock')}
             value={draft.autoLockMinutes}
             options={AUTO_LOCK_OPTIONS}
             onChange={(autoLockMinutes) => patch({ autoLockMinutes })}
@@ -342,7 +342,7 @@ function SettingsPage() {
       {changed.length > 0 && (
         <div
           role="region"
-          aria-label="Unsaved changes"
+          aria-label={tr('Unsaved changes')}
           className="sticky bottom-4 z-20 flex flex-wrap items-center gap-3 rounded-xl bg-white p-3 shadow-lg ring-1 ring-line"
         >
           <p className="min-w-0 flex-1 basis-48 text-xs text-ink">
@@ -350,11 +350,11 @@ function SettingsPage() {
             <span className="text-muted">{changed.map((key) => SETTING_LABELS[key]).join(', ')}</span>
           </p>
           <button type="button" onClick={() => setDraft(saved)} className={secondaryButton}>
-            Discard
+            {tr('Discard')}
           </button>
           <button type="button" onClick={save} className={primaryButton}>
             <Check className="size-4" aria-hidden="true" />
-            Save Changes
+            {tr('Save Changes')}
           </button>
         </div>
       )}

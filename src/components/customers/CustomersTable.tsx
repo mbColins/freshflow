@@ -28,6 +28,7 @@ import { iconButton } from '../orders/styles'
 import Menu, { MenuItem } from '../ui/Menu'
 import { Avatar, CustomerStatusBadge, TierBadge } from './CustomerBits'
 import { telHref, whatsappHref } from '../../utils/contact'
+import { tr } from '../../utils/settings'
 
 export type CustomerSort = { key: CustomerSortKey; direction: 'asc' | 'desc' }
 
@@ -115,14 +116,14 @@ function CustomersTable({
               <th scope="col" className={`${headClass} w-8`}>
                 <input
                   type="checkbox"
-                  aria-label="Select all customers on this page"
+                  aria-label={tr('Select all customers on this page')}
                   checked={allSelected}
                   onChange={(event) => onToggleAll(event.target.checked)}
                   className="size-4 accent-brand"
                 />
               </th>
               <SortHeader label="Customer" sortKey="name" sort={sort} onSort={onSort} />
-              {shows('contact') && <th scope="col" className={headClass}>Contact</th>}
+              {shows('contact') && <th scope="col" className={headClass}>{tr('Contact')}</th>}
               {shows('orders') && (
                 <SortHeader label="Orders" sortKey="orders" sort={sort} onSort={onSort} align="right" />
               )}
@@ -138,10 +139,10 @@ function CustomersTable({
               {shows('loyalty') && (
                 <SortHeader label="Loyalty" sortKey="points" sort={sort} onSort={onSort} />
               )}
-              {shows('service') && <th scope="col" className={headClass}>Preferred service</th>}
-              {shows('status') && <th scope="col" className={headClass}>Status</th>}
+              {shows('service') && <th scope="col" className={headClass}>{tr('Preferred service')}</th>}
+              {shows('status') && <th scope="col" className={headClass}>{tr('Status')}</th>}
               <th scope="col" className={`${headClass} right-0 z-20 text-right`}>
-                <span className="sr-only">Actions</span>
+                <span className="sr-only">{tr('Actions')}</span>
               </th>
             </tr>
           </thead>
@@ -241,7 +242,7 @@ function CustomersTable({
                         <Link
                           to={`/orders?new=1&customer=${customer.id}`}
                           aria-label={`New order for ${customer.name}`}
-                          title="New order"
+                          title={tr('New order')}
                           className={`${iconButton} text-brand`}
                         >
                           <ShoppingCart className="size-4" aria-hidden="true" />
@@ -250,7 +251,7 @@ function CustomersTable({
                       <a
                         href={telHref(customer.phone)}
                         aria-label={`Call ${customer.name}`}
-                        title="Call"
+                        title={tr('Call')}
                         className={iconButton}
                       >
                         <Phone className="size-4" aria-hidden="true" />
@@ -267,7 +268,7 @@ function CustomersTable({
                               className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-ink hover:bg-field"
                             >
                               <Eye className="size-4 text-muted" aria-hidden="true" />
-                              View Profile
+                              {tr('View Profile')}
                             </Link>
                             <a
                               href={whatsappHref(customer.phone)}
@@ -277,7 +278,7 @@ function CustomersTable({
                               className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-ink hover:bg-field"
                             >
                               <MessageCircle className="size-4 text-muted" aria-hidden="true" />
-                              Message on WhatsApp
+                              {tr('Message on WhatsApp')}
                             </a>
                             {permissions.financials && customer.outstanding > 0 && (
                               <MenuItem
@@ -342,7 +343,7 @@ function CustomersTable({
             <div className="grid grid-cols-4 border-t border-line text-xs font-semibold text-ink">
               <a href={telHref(customer.phone)} className="flex h-10 items-center justify-center gap-1 hover:bg-field">
                 <Phone className="size-3.5 text-muted" aria-hidden="true" />
-                Call
+                {tr('Call')}
               </a>
               <a
                 href={whatsappHref(customer.phone)}
@@ -351,7 +352,7 @@ function CustomersTable({
                 className="flex h-10 items-center justify-center gap-1 border-l border-line hover:bg-field"
               >
                 <MessageCircle className="size-3.5 text-muted" aria-hidden="true" />
-                Message
+                {tr('Message')}
               </a>
               {canCreateOrder ? (
                 <Link
@@ -359,7 +360,7 @@ function CustomersTable({
                   className="flex h-10 items-center justify-center gap-1 border-l border-line hover:bg-field"
                 >
                   <ShoppingCart className="size-3.5 text-muted" aria-hidden="true" />
-                  Order
+                  {tr('Order')}
                 </Link>
               ) : (
                 <span className="border-l border-line" />
@@ -369,7 +370,7 @@ function CustomersTable({
                 className="flex h-10 items-center justify-center gap-1 border-l border-line hover:bg-field"
               >
                 <Eye className="size-3.5 text-muted" aria-hidden="true" />
-                View
+                {tr('View')}
               </Link>
             </div>
           </li>
@@ -409,7 +410,7 @@ export function CustomerBulkBar({
   return (
     <div
       role="region"
-      aria-label="Bulk actions"
+      aria-label={tr('Bulk actions')}
       className="flex flex-wrap items-center gap-2 rounded-xl bg-ink px-3 py-2.5 text-white"
     >
       <p className="mr-2 text-xs font-bold">
@@ -418,12 +419,12 @@ export function CustomerBulkBar({
       {permissions.manage && (
         <button type="button" onClick={onMessage} className={bulkActionClass}>
           <Megaphone className="size-3.5" aria-hidden="true" />
-          Send SMS / WhatsApp / Email
+          {tr('Send SMS / WhatsApp / Email')}
         </button>
       )}
       <button type="button" onClick={onExport} className={bulkActionClass}>
         <Download className="size-3.5" aria-hidden="true" />
-        Export
+        {tr('Export')}
       </button>
       {permissions.edit && (
         <Menu
@@ -520,14 +521,14 @@ export function CustomerBulkBar({
             className={`${bulkActionClass} bg-danger/80 hover:bg-danger`}
           >
             <Trash2 className="size-3.5" aria-hidden="true" />
-            Delete
+            {tr('Delete')}
           </button>
         </>
       )}
       <button
         type="button"
         onClick={onClear}
-        aria-label="Clear selection"
+        aria-label={tr('Clear selection')}
         className={`${bulkActionClass} ml-auto w-8 justify-center px-0`}
       >
         <X className="size-4" aria-hidden="true" />

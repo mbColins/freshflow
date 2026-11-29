@@ -15,6 +15,7 @@ import type { OrderRole } from '../../types/order'
 import { fieldClass, primaryButton, secondaryButton } from '../orders/styles'
 import Menu, { MenuItem } from '../ui/Menu'
 import SegmentedControl from '../ui/SegmentedControl'
+import { tr } from '../../utils/settings'
 
 type CustomersHeaderProps = {
   role: OrderRole
@@ -45,7 +46,7 @@ function CustomersHeader({
     <div className="space-y-3">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-ink">Customers</h1>
+          <h1 className="text-xl font-bold text-ink">{tr('Customers')}</h1>
           <p className="text-xs text-muted">
             Manage your customers, relationships and laundry history
           </p>
@@ -55,7 +56,7 @@ function CustomersHeader({
           {permissions.manage && (
             <button type="button" onClick={onImport} className={secondaryButton}>
               <Upload className="size-4 text-muted" aria-hidden="true" />
-              Import Customers
+              {tr('Import Customers')}
             </button>
           )}
           <Menu
@@ -127,7 +128,7 @@ function CustomersHeader({
               className={`${primaryButton} max-md:hidden`}
             >
               <UserPlus className="size-4" aria-hidden="true" />
-              Add Customer
+              {tr('Add Customer')}
             </button>
           )}
         </div>

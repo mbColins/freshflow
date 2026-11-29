@@ -53,7 +53,8 @@ function App() {
 
   return (
     <BrowserRouter>
-      <Routes>
+      {/* The key remounts the pages when the language changes, so every label picks it up at once */}
+      <Routes key={settings.language}>
         {/* Signed-in pages */}
         <Route element={<RequireAuth />}>
           <Route element={<AppLayout />}>

@@ -67,6 +67,7 @@ import CustomerActivityChart from './CustomerActivityChart'
 import { HealthBadge, TierBadge } from './CustomerBits'
 import { PanelEmpty } from '../ui/Panel'
 import { DetailGrid } from '../ui/Details'
+import { tr } from '../../utils/settings'
 
 type Change = (change: (customer: CrmCustomer) => CrmCustomer) => void
 
@@ -128,7 +129,7 @@ function OutstandingBanner({
         </p>
       </div>
       <button type="button" onClick={onRecordPayment} className={primaryButton}>
-        Record Payment
+        {tr('Record Payment')}
       </button>
     </div>
   )
@@ -163,16 +164,16 @@ function RecentOrders({
       <table className="w-full min-w-[620px] text-left text-xs">
         <thead>
           <tr className="text-[9px] font-bold tracking-wider text-muted uppercase">
-            <th scope="col" className="py-1.5 pr-3">Order ID</th>
-            <th scope="col" className="py-1.5 pr-3">Date</th>
-            <th scope="col" className="py-1.5 pr-3">Services</th>
-            <th scope="col" className="py-1.5 pr-3">Items</th>
-            {showFinancials && <th scope="col" className="py-1.5 pr-3 text-right">Amount</th>}
-            {showFinancials && <th scope="col" className="py-1.5 pr-3">Payment</th>}
-            <th scope="col" className="py-1.5 pr-3">Status</th>
-            <th scope="col" className="py-1.5 pr-3">Delivery</th>
+            <th scope="col" className="py-1.5 pr-3">{tr('Order ID')}</th>
+            <th scope="col" className="py-1.5 pr-3">{tr('Date')}</th>
+            <th scope="col" className="py-1.5 pr-3">{tr('Services')}</th>
+            <th scope="col" className="py-1.5 pr-3">{tr('Items')}</th>
+            {showFinancials && <th scope="col" className="py-1.5 pr-3 text-right">{tr('Amount')}</th>}
+            {showFinancials && <th scope="col" className="py-1.5 pr-3">{tr('Payment')}</th>}
+            <th scope="col" className="py-1.5 pr-3">{tr('Status')}</th>
+            <th scope="col" className="py-1.5 pr-3">{tr('Delivery')}</th>
             <th scope="col" className="py-1.5 text-right">
-              <span className="sr-only">Actions</span>
+              <span className="sr-only">{tr('Actions')}</span>
             </th>
           </tr>
         </thead>
@@ -205,7 +206,7 @@ function RecentOrders({
               <td className="py-2 pr-3 capitalize">{order.method}</td>
               <td className="py-2 text-right">
                 <Link to={`/orders?order=${order.id}`} className={textLink}>
-                  View Order
+                  {tr('View Order')}
                 </Link>
               </td>
             </tr>
@@ -238,7 +239,7 @@ export function OverviewTab({
           <OutstandingBanner customer={customer} onRecordPayment={onRecordPayment} />
         )}
 
-        <Panel title="Customer activity">
+        <Panel title={tr('Customer activity')}>
           <CustomerActivityChart
             monthlyOrders={customer.monthlyOrders}
             monthlySpend={customer.monthlySpend}
@@ -248,7 +249,7 @@ export function OverviewTab({
         </Panel>
 
         <Panel
-          title="Recent orders"
+          title={tr('Recent orders')}
           action={
             <span className="text-[11px] text-muted">
               {customer.orders} orders in total
@@ -269,7 +270,7 @@ export function OverviewTab({
 
         {customer.corporate && (
           <Panel
-            title="Corporate account"
+            title={tr('Corporate account')}
             action={
               <Badge tone="brand">
                 <Building2 className="size-3" aria-hidden="true" />
@@ -298,12 +299,12 @@ export function OverviewTab({
       </div>
 
       <div className="min-w-0 space-y-4">
-        <Panel title="Customer health" action={<HealthBadge health={health} />}>
+        <Panel title={tr('Customer health')} action={<HealthBadge health={health} />}>
           <p className="text-xs leading-relaxed text-muted">{health.detail}</p>
         </Panel>
 
         {insights.length > 0 && (
-          <Panel title="Customer insights">
+          <Panel title={tr('Customer insights')}>
             <ul className="space-y-2">
               {insights.map((insight) => (
                 <li key={insight} className="flex items-start gap-2 text-xs text-ink">
@@ -319,7 +320,7 @@ export function OverviewTab({
         )}
 
         {permissions.financials && (
-          <Panel title="Customer lifetime value">
+          <Panel title={tr('Customer lifetime value')}>
             <p className="text-xl font-bold text-ink">{formatXaf(customer.spent)}</p>
             <p className="text-[11px] text-muted">
               Total revenue over the relationship
@@ -345,7 +346,7 @@ export function OverviewTab({
           </Panel>
         )}
 
-        <Panel title="Laundry preferences">
+        <Panel title={tr('Laundry preferences')}>
           <DetailGrid
             rows={[
               ['Detergent', customer.laundry.detergent],
@@ -374,7 +375,7 @@ export function OverviewTab({
         </Panel>
 
         <Panel
-          title="Customer notes"
+          title={tr('Customer notes')}
           action={
             permissions.edit && (
               <button type="button" onClick={onAddNote} className={textLink}>
@@ -399,7 +400,7 @@ export function OverviewTab({
                     <button
                       type="button"
                       onClick={() => void deleteNote({ id: customer.id, noteId: note.id })}
-                      aria-label="Delete note"
+                      aria-label={tr('Delete note')}
                       className={`${iconButton} size-7 shrink-0`}
                     >
                       <Trash2 className="size-3.5" aria-hidden="true" />
@@ -422,7 +423,7 @@ export function OrdersTab({ customer, now, permissions, canCreateOrder }: TabPro
 
   return (
     <Panel
-      title="Order history"
+      title={tr('Order history')}
       action={
         sampleCount > 0 && (
           <div className="relative">
@@ -432,8 +433,8 @@ export function OrdersTab({ customer, now, permissions, canCreateOrder }: TabPro
             />
             <input
               type="search"
-              aria-label="Search this customer's orders"
-              placeholder="Search order ID or service…"
+              aria-label={tr('Search this customer\'s orders')}
+              placeholder={tr('Search order ID or service…')}
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               className={`${fieldClass} h-8 w-56 pl-8`}
@@ -458,7 +459,7 @@ export function OrdersTab({ customer, now, permissions, canCreateOrder }: TabPro
               className={primaryButton}
             >
               <ShoppingCart className="size-4" aria-hidden="true" />
-              Create Order
+              {tr('Create Order')}
             </Link>
           )}
         </div>
@@ -484,7 +485,7 @@ export function PaymentsTab({ customer, now, onRecordPayment }: TabProps) {
   return (
     <div className="min-w-0 space-y-4">
       <OutstandingBanner customer={customer} onRecordPayment={onRecordPayment} />
-      <Panel title="Spending">
+      <Panel title={tr('Spending')}>
         <DetailGrid
           rows={[
             ['Total spent', formatXaf(customer.spent)],
@@ -494,7 +495,7 @@ export function PaymentsTab({ customer, now, onRecordPayment }: TabProps) {
           ]}
         />
       </Panel>
-      <Panel title="Payment history">
+      <Panel title={tr('Payment history')}>
         {customer.payments.length === 0 ? (
           <PanelEmpty>No payments recorded yet.</PanelEmpty>
         ) : (
@@ -502,14 +503,14 @@ export function PaymentsTab({ customer, now, onRecordPayment }: TabProps) {
             <table className="w-full min-w-[640px] text-left text-xs">
               <thead>
                 <tr className="text-[9px] font-bold tracking-wider text-muted uppercase">
-                  <th scope="col" className="py-1.5 pr-3">Payment ID</th>
-                  <th scope="col" className="py-1.5 pr-3">Date</th>
-                  <th scope="col" className="py-1.5 pr-3">Order</th>
-                  <th scope="col" className="py-1.5 pr-3 text-right">Amount</th>
-                  <th scope="col" className="py-1.5 pr-3">Method</th>
-                  <th scope="col" className="py-1.5 pr-3">Reference</th>
-                  <th scope="col" className="py-1.5 pr-3">Status</th>
-                  <th scope="col" className="py-1.5">Recorded by</th>
+                  <th scope="col" className="py-1.5 pr-3">{tr('Payment ID')}</th>
+                  <th scope="col" className="py-1.5 pr-3">{tr('Date')}</th>
+                  <th scope="col" className="py-1.5 pr-3">{tr('Order')}</th>
+                  <th scope="col" className="py-1.5 pr-3 text-right">{tr('Amount')}</th>
+                  <th scope="col" className="py-1.5 pr-3">{tr('Method')}</th>
+                  <th scope="col" className="py-1.5 pr-3">{tr('Reference')}</th>
+                  <th scope="col" className="py-1.5 pr-3">{tr('Status')}</th>
+                  <th scope="col" className="py-1.5">{tr('Recorded by')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -546,7 +547,7 @@ export function AddressesTab({
 }: TabProps) {
   return (
     <Panel
-      title="Addresses"
+      title={tr('Addresses')}
       action={
         permissions.edit && (
           <button
@@ -555,7 +556,7 @@ export function AddressesTab({
             className={linkButton}
           >
             <Plus className="size-3.5 text-muted" aria-hidden="true" />
-            Add Address
+            {tr('Add Address')}
           </button>
         )
       }
@@ -626,7 +627,7 @@ export function AddressesTab({
                   }
                   className={`${textLink} mt-2`}
                 >
-                  Set as Default
+                  {tr('Set as Default')}
                 </button>
               )}
             </li>
@@ -652,7 +653,7 @@ export function PreferencesTab({ customer, permissions, onChange }: TabProps) {
 
   return (
     <div className="grid gap-4 lg:grid-cols-2">
-      <Panel title="Laundry preferences">
+      <Panel title={tr('Laundry preferences')}>
         <div className="grid gap-3 sm:grid-cols-2">
           {(Object.keys(LAUNDRY_OPTIONS) as (keyof typeof LAUNDRY_OPTIONS)[]).map(
             (key) => (
@@ -686,13 +687,13 @@ export function PreferencesTab({ customer, permissions, onChange }: TabProps) {
           </label>
           <div className="sm:col-span-2">
             <label htmlFor="pref-instructions" className={labelClass}>
-              Special instructions
+              {tr('Special instructions')}
             </label>
             <textarea
               id="pref-instructions"
               rows={2}
               disabled={disabled}
-              placeholder="e.g. Do not use bleach."
+              placeholder={tr('e.g. Do not use bleach.')}
               value={customer.laundry.instructions}
               onChange={(event) => setLaundry({ instructions: event.target.value })}
               className={`${fieldClass} h-auto py-2`}
@@ -706,11 +707,11 @@ export function PreferencesTab({ customer, permissions, onChange }: TabProps) {
       </Panel>
 
       <div className="min-w-0 space-y-4">
-        <Panel title="Pickup & delivery preferences">
+        <Panel title={tr('Pickup & delivery preferences')}>
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
               <label htmlFor="pref-method" className={labelClass}>
-                Preferred method
+                {tr('Preferred method')}
               </label>
               <select
                 id="pref-method"
@@ -721,13 +722,13 @@ export function PreferencesTab({ customer, permissions, onChange }: TabProps) {
                 }
                 className={fieldClass}
               >
-                <option value="pickup">Customer pickup</option>
-                <option value="delivery">Delivery</option>
+                <option value="pickup">{tr('Customer pickup')}</option>
+                <option value="delivery">{tr('Delivery')}</option>
               </select>
             </div>
             <div>
               <label htmlFor="pref-window" className={labelClass}>
-                Preferred time
+                {tr('Preferred time')}
               </label>
               <input
                 id="pref-window"
@@ -740,12 +741,12 @@ export function PreferencesTab({ customer, permissions, onChange }: TabProps) {
             </div>
             <div className="sm:col-span-2">
               <label htmlFor="pref-delivery-notes" className={labelClass}>
-                Delivery instructions
+                {tr('Delivery instructions')}
               </label>
               <input
                 id="pref-delivery-notes"
                 disabled={disabled}
-                placeholder="e.g. Call before arriving."
+                placeholder={tr('e.g. Call before arriving.')}
                 value={customer.delivery.instructions}
                 onChange={(event) =>
                   setDelivery({ instructions: event.target.value })
@@ -756,7 +757,7 @@ export function PreferencesTab({ customer, permissions, onChange }: TabProps) {
           </div>
         </Panel>
 
-        <Panel title="Communication consent">
+        <Panel title={tr('Communication consent')}>
           <div className="grid gap-2 sm:grid-cols-2">
             {(
               [
@@ -819,7 +820,7 @@ export function LoyaltyTab({
           action={
             permissions.manage && (
               <button type="button" onClick={onAdjustPoints} className={linkButton}>
-                Adjust Points
+                {tr('Adjust Points')}
               </button>
             )
           }
@@ -834,7 +835,7 @@ export function LoyaltyTab({
           <div
             className="mt-2 h-2 overflow-hidden rounded-full bg-brand/15"
             role="meter"
-            aria-label="Progress to next tier"
+            aria-label={tr('Progress to next tier')}
             aria-valuenow={Math.round(progress)}
             aria-valuemin={0}
             aria-valuemax={100}
@@ -853,7 +854,7 @@ export function LoyaltyTab({
           </p>
         </Panel>
 
-        <Panel title="Loyalty tiers">
+        <Panel title={tr('Loyalty tiers')}>
           <ul className="space-y-1.5 text-xs">
             {LOYALTY_TIERS.map(({ id, label, min }, index) => {
               const upper = LOYALTY_TIERS[index + 1]?.min
@@ -882,7 +883,7 @@ export function LoyaltyTab({
       </div>
 
       <div className="min-w-0 space-y-4">
-        <Panel title="Rewards">
+        <Panel title={tr('Rewards')}>
           <ul className="space-y-2">
             {REWARDS.map(({ name, cost }) => {
               const available = customer.points >= cost
@@ -911,7 +912,7 @@ export function LoyaltyTab({
           </p>
         </Panel>
 
-        <Panel title="Loyalty history">
+        <Panel title={tr('Loyalty history')}>
           {ledger.isLoading ? (
             <PanelEmpty>Loading the points history…</PanelEmpty>
           ) : ledger.isError && !ledger.data ? (
@@ -950,7 +951,7 @@ export function ActivityTab({ customer }: TabProps) {
   const entries = timeline.data ?? []
 
   return (
-    <Panel title="Customer timeline">
+    <Panel title={tr('Customer timeline')}>
       {timeline.isLoading ? (
         <PanelEmpty>Loading the timeline…</PanelEmpty>
       ) : timeline.isError && !timeline.data ? (
@@ -1039,7 +1040,7 @@ export function CommunicationTab({ customer, permissions }: TabProps) {
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <div className="min-w-0 space-y-4">
-        <Panel title="Send a message">
+        <Panel title={tr('Send a message')}>
           {chosen ? (
             <>
               <p className="mb-2 text-[11px] text-muted">
@@ -1047,7 +1048,7 @@ export function CommunicationTab({ customer, permissions }: TabProps) {
                 this customer chose.
               </p>
               <label htmlFor="contact-template" className={labelClass}>
-                Message template
+                {tr('Message template')}
               </label>
               <select
                 id="contact-template"
@@ -1063,7 +1064,7 @@ export function CommunicationTab({ customer, permissions }: TabProps) {
                 ))}
               </select>
               <label htmlFor="contact-body" className={`${labelClass} mt-3 block`}>
-                Message
+                {tr('Message')}
               </label>
               <textarea
                 id="contact-body"
@@ -1098,31 +1099,31 @@ export function CommunicationTab({ customer, permissions }: TabProps) {
           <div className="mt-4 flex flex-wrap gap-2 border-t border-line pt-3">
             <a href={`tel:${phone}`} className={linkButton}>
               <Phone className="size-3.5 text-muted" aria-hidden="true" />
-              Call
+              {tr('Call')}
             </a>
             <a href={`sms:${phone}?body=${encodeURIComponent(template)}`} className={linkButton}>
               <MessageSquare className="size-3.5 text-muted" aria-hidden="true" />
-              SMS app
+              {tr('SMS app')}
             </a>
             <a href={whatsappHref(phone, template)} target="_blank" rel="noreferrer" className={linkButton}>
               <MessageCircle className="size-3.5 text-muted" aria-hidden="true" />
-              WhatsApp
+              {tr('WhatsApp')}
             </a>
             {customer.email && (
               <a href={`mailto:${customer.email}?body=${encodeURIComponent(template)}`} className={linkButton}>
                 <Mail className="size-3.5 text-muted" aria-hidden="true" />
-                Email app
+                {tr('Email app')}
               </a>
             )}
           </div>
         </Panel>
 
         {permissions.edit && (
-          <Panel title="Log a contact">
+          <Panel title={tr('Log a contact')}>
             <p className="mb-2 text-[11px] text-muted">Note a call or a message you made outside the app.</p>
             <div className="grid gap-2 sm:grid-cols-[8rem_1fr]">
               <select
-                aria-label="Contact channel"
+                aria-label={tr('Contact channel')}
                 value={logChannel}
                 onChange={(event) => setLogChannel(event.target.value as MessageChannel)}
                 className={fieldClass}
@@ -1134,8 +1135,8 @@ export function CommunicationTab({ customer, permissions }: TabProps) {
                 ))}
               </select>
               <input
-                aria-label="What was said"
-                placeholder="What was said"
+                aria-label={tr('What was said')}
+                placeholder={tr('What was said')}
                 value={logText}
                 onChange={(event) => setLogText(event.target.value)}
                 className={fieldClass}
@@ -1162,7 +1163,7 @@ export function CommunicationTab({ customer, permissions }: TabProps) {
         )}
       </div>
 
-      <Panel title="Communication history">
+      <Panel title={tr('Communication history')}>
         {history.isLoading ? (
           <PanelEmpty>Loading the history…</PanelEmpty>
         ) : history.isError && !history.data ? (

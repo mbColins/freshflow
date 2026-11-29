@@ -10,6 +10,7 @@ import { secondaryButton } from '../orders/styles'
 import Modal from '../ui/Modal'
 import { MethodLabel, TxnStatusBadge } from './PaymentsTable'
 import { DetailBox, DrawerSection } from '../ui/Details'
+import { tr } from '../../utils/settings'
 
 type PaymentDrawerProps = {
   txn: Transaction | null
@@ -38,7 +39,7 @@ function PaymentDrawer({
       subtitle={txn && <TxnStatusBadge txn={txn} />}
       footer={
         <button type="button" onClick={onClose} className={secondaryButton}>
-          Close Drawer
+          {tr('Close Drawer')}
         </button>
       }
     >
@@ -56,7 +57,7 @@ function PaymentDrawer({
           <div className="flex flex-wrap gap-2">
             <button type="button" onClick={() => onReceipt(txn.id)} className={secondaryButton}>
               <ReceiptText className="size-4 text-muted" aria-hidden="true" />
-              Receipt
+              {tr('Receipt')}
             </button>
             {getRefundable(txn) > 0 && (
               <button type="button" onClick={() => onRefund(txn.id)} className={secondaryButton}>
@@ -67,12 +68,12 @@ function PaymentDrawer({
             {permissions.approve && onReverse && txn.status === 'completed' && (
               <button type="button" onClick={() => onReverse(txn.id)} className={secondaryButton}>
                 <Undo2 className="size-4 text-danger" aria-hidden="true" />
-                Reverse
+                {tr('Reverse')}
               </button>
             )}
             <Link to={`/orders?order=${txn.orderId}`} className={secondaryButton}>
               <ExternalLink className="size-4 text-muted" aria-hidden="true" />
-              View Order
+              {tr('View Order')}
             </Link>
           </div>
 
@@ -89,7 +90,7 @@ function PaymentDrawer({
             </p>
           )}
 
-          <DrawerSection title="Payment information">
+          <DrawerSection title={tr('Payment information')}>
             <DetailBox
               rows={[
                 ['Amount', formatXaf(txn.amount)],
@@ -102,7 +103,7 @@ function PaymentDrawer({
             />
           </DrawerSection>
 
-          <DrawerSection title="Customer & order">
+          <DrawerSection title={tr('Customer & order')}>
             <DetailBox
               rows={[
                 ['Customer', txn.customer],
@@ -114,7 +115,7 @@ function PaymentDrawer({
           </DrawerSection>
 
           {txn.provider && (
-            <DrawerSection title="Payment provider">
+            <DrawerSection title={tr('Payment provider')}>
               <DetailBox
                 rows={[
                   ['Provider', txn.provider],
@@ -133,7 +134,7 @@ function PaymentDrawer({
             </DrawerSection>
           )}
 
-          <DrawerSection title="Recorded by">
+          <DrawerSection title={tr('Recorded by')}>
             <DetailBox
               rows={[
                 ['Staff member', txn.cashier],
@@ -142,7 +143,7 @@ function PaymentDrawer({
             />
           </DrawerSection>
 
-          <DrawerSection title="Timeline">
+          <DrawerSection title={tr('Timeline')}>
             <ol className="space-y-3 border-l border-line pl-4">
               {txn.timeline.map((entry, index) => (
                 <li key={entry.at + index} className="relative text-xs">

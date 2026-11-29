@@ -34,6 +34,7 @@ import FormAlert from '../ui/FormAlert'
 import Modal from '../ui/Modal'
 import { StaffAvatar, StaffStatusBadge } from './StaffBits'
 import FormField from '../ui/FormField'
+import { tr } from '../../utils/settings'
 
 const pickClass =
   'flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-xs transition focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none'
@@ -87,12 +88,12 @@ export function AssignWorkDialog({
     <Modal
       open
       onClose={onClose}
-      title="Assign Work"
-      subtitle="Staff on the floor, ranked by skill, availability and current workload."
+      title={tr('Assign Work')}
+      subtitle={tr('Staff on the floor, ranked by skill, availability and current workload.')}
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button
             type="button"
@@ -100,14 +101,14 @@ export function AssignWorkDialog({
             onClick={() => onAssign(staffId, task.label, reference.trim())}
             className={primaryButton}
           >
-            Assign
+            {tr('Assign')}
           </button>
         </>
       }
     >
       <div className="space-y-4">
         <div className="grid gap-3 sm:grid-cols-2">
-          <FormField label="Type of work" htmlFor="assign-task">
+          <FormField label={tr('Type of work')} htmlFor="assign-task">
             <select
               id="assign-task"
               value={task.label}
@@ -121,10 +122,10 @@ export function AssignWorkDialog({
               ))}
             </select>
           </FormField>
-          <FormField label="Order or job reference (optional)" htmlFor="assign-reference">
+          <FormField label={tr('Order or job reference (optional)')} htmlFor="assign-reference">
             <input
               id="assign-reference"
-              placeholder="e.g. ORD-10521"
+              placeholder={tr('e.g. ORD-10521')}
               value={reference}
               onChange={(event) => setReference(event.target.value)}
               className={fieldClass}
@@ -211,12 +212,12 @@ export function AttendanceDialog({
       open
       onClose={onClose}
       variant="sm"
-      title="Record Attendance"
+      title={tr('Record Attendance')}
       subtitle="Manual entry; recorded in the staff member’s activity."
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button
             type="button"
@@ -224,13 +225,13 @@ export function AttendanceDialog({
             onClick={() => onSubmit(staffId, action, time)}
             className={primaryButton}
           >
-            Record
+            {tr('Record')}
           </button>
         </>
       }
     >
       <div className="space-y-3">
-        <FormField label="Staff member" htmlFor="attendance-staff">
+        <FormField label={tr('Staff member')} htmlFor="attendance-staff">
           <select
             id="attendance-staff"
             value={staffId}
@@ -254,7 +255,7 @@ export function AttendanceDialog({
             {member.clockIn && ` · clocked in ${member.clockIn}`}
           </p>
         )}
-        <FormField label="Action" htmlFor="attendance-action">
+        <FormField label={tr('Action')} htmlFor="attendance-action">
           <select
             id="attendance-action"
             value={action}
@@ -267,7 +268,7 @@ export function AttendanceDialog({
           </select>
         </FormField>
         {action !== 'Mark absent' && (
-          <FormField label="Time" htmlFor="attendance-time">
+          <FormField label={tr('Time')} htmlFor="attendance-time">
             <input
               id="attendance-time"
               type="time"
@@ -318,12 +319,12 @@ export function FillShiftDialog({
     <Modal
       open
       onClose={onClose}
-      title="Fill Open Shift"
+      title={tr('Fill Open Shift')}
       subtitle={`${shift.title} · ${shift.start}–${shift.end} · ${shift.department}`}
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button
             type="button"
@@ -407,7 +408,7 @@ export function LeaveDialog({
     <Modal
       open
       onClose={onClose}
-      title="Request Leave"
+      title={tr('Request Leave')}
       footer={
         <>
           {member && (
@@ -417,7 +418,7 @@ export function LeaveDialog({
             </p>
           )}
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button
             type="button"
@@ -433,13 +434,13 @@ export function LeaveDialog({
             }
             className={primaryButton}
           >
-            Submit Request
+            {tr('Submit Request')}
           </button>
         </>
       }
     >
       <div className="grid gap-3 sm:grid-cols-2">
-        <FormField label="Staff member" htmlFor="leave-staff">
+        <FormField label={tr('Staff member')} htmlFor="leave-staff">
           <select
             id="leave-staff"
             value={staffId}
@@ -454,7 +455,7 @@ export function LeaveDialog({
             ))}
           </select>
         </FormField>
-        <FormField label="Leave type" htmlFor="leave-type">
+        <FormField label={tr('Leave type')} htmlFor="leave-type">
           <select
             id="leave-type"
             value={type}
@@ -466,7 +467,7 @@ export function LeaveDialog({
             ))}
           </select>
         </FormField>
-        <FormField label="Start date" htmlFor="leave-from">
+        <FormField label={tr('Start date')} htmlFor="leave-from">
           <input
             id="leave-from"
             type="date"
@@ -475,7 +476,7 @@ export function LeaveDialog({
             className={fieldClass}
           />
         </FormField>
-        <FormField label="End date" htmlFor="leave-to">
+        <FormField label={tr('End date')} htmlFor="leave-to">
           <input
             id="leave-to"
             type="date"
@@ -484,7 +485,7 @@ export function LeaveDialog({
             className={fieldClass}
           />
         </FormField>
-        <FormField label="Reason" htmlFor="leave-reason" wide>
+        <FormField label={tr('Reason')} htmlFor="leave-reason" wide>
           <input
             id="leave-reason"
             value={reason}
@@ -652,7 +653,7 @@ export function StaffWizard({
         type={options.type ?? 'text'}
         {...(options.type === 'number' ? { min: 0, inputMode: 'numeric' as const } : {})}
         autoComplete="off"
-        placeholder={options.placeholder}
+        placeholder={options.placeholder ? tr(options.placeholder) : undefined}
         value={draft[key]}
         onChange={(event) => patch({ [key]: event.target.value })}
         className={fieldClass}
@@ -689,7 +690,7 @@ export function StaffWizard({
       open
       onClose={onClose}
       variant="lg"
-      title="Add Staff"
+      title={tr('Add Staff')}
       subtitle={`Step ${step + 1} of ${WIZARD_STEPS.length}: ${WIZARD_STEPS[step]}`}
       footer={
         <>
@@ -700,12 +701,12 @@ export function StaffWizard({
               className={`${secondaryButton} mr-auto`}
             >
               <ArrowLeft className="size-4" aria-hidden="true" />
-              Back
+              {tr('Back')}
             </button>
           )}
           {step < WIZARD_STEPS.length - 1 ? (
             <button type="button" onClick={() => setStep(step + 1)} className={primaryButton}>
-              Continue
+              {tr('Continue')}
               <ArrowRight className="size-4" aria-hidden="true" />
             </button>
           ) : (
@@ -727,7 +728,7 @@ export function StaffWizard({
           <FormAlert>{error}</FormAlert>
         </div>
       )}
-      <ol className="mb-5 flex gap-1 overflow-x-auto" aria-label="Wizard steps">
+      <ol className="mb-5 flex gap-1 overflow-x-auto" aria-label={tr('Wizard steps')}>
         {WIZARD_STEPS.map((label, index) => (
           <li key={label} className="min-w-16 flex-1">
             <button
@@ -764,7 +765,7 @@ export function StaffWizard({
         <div className="grid gap-3 sm:grid-cols-2">
           {text('staff-title', 'Job title', 'jobTitle', { placeholder: 'e.g. Wash Operator' })}
           {choice('staff-department', 'Department', 'department', DEPARTMENTS)}
-          <FormField label="User type" htmlFor="staff-user-type">
+          <FormField label={tr('User type')} htmlFor="staff-user-type">
             <select
               id="staff-user-type"
               value={draft.userType}
@@ -779,7 +780,7 @@ export function StaffWizard({
             </select>
           </FormField>
           <FormField
-            label="Branch"
+            label={tr('Branch')}
             htmlFor="staff-branch"
             hint={branches.isError ? 'Couldn’t load the branches.' : undefined}
           >
@@ -802,14 +803,14 @@ export function StaffWizard({
           </FormField>
           {choice('staff-employment', 'Employment type', 'employment', EMPLOYMENT_TYPES)}
           {text('staff-hired', 'Hire date', 'hiredAt', { type: 'date' })}
-          <FormField label="Reports to" htmlFor="staff-manager" hint="Optional">
+          <FormField label={tr('Reports to')} htmlFor="staff-manager" hint={tr('Optional')}>
             <select
               id="staff-manager"
               value={draft.managerId}
               onChange={(event) => patch({ managerId: event.target.value })}
               className={fieldClass}
             >
-              <option value="">No manager</option>
+              <option value="">{tr('No manager')}</option>
               {managers.map(({ id, name }) => (
                 <option key={id} value={id}>
                   {name}
@@ -826,7 +827,7 @@ export function StaffWizard({
         <div className="space-y-3">
           <div className="grid gap-3 sm:grid-cols-2">
             <FormField
-              label="Role"
+              label={tr('Role')}
               htmlFor="staff-role"
               hint={roles.isError ? 'Couldn’t load the roles.' : undefined}
             >
@@ -889,7 +890,7 @@ export function StaffWizard({
 
       {step === 3 && (
         <div className="grid gap-3 sm:grid-cols-2">
-          <FormField label="Shift start" htmlFor="staff-start">
+          <FormField label={tr('Shift start')} htmlFor="staff-start">
             <input
               id="staff-start"
               type="time"
@@ -898,7 +899,7 @@ export function StaffWizard({
               className={fieldClass}
             />
           </FormField>
-          <FormField label="Shift end" htmlFor="staff-end">
+          <FormField label={tr('Shift end')} htmlFor="staff-end">
             <input
               id="staff-end"
               type="time"
@@ -908,7 +909,7 @@ export function StaffWizard({
             />
           </FormField>
           <fieldset className="sm:col-span-2">
-            <legend className="mb-1 text-[11px] font-semibold text-ink">Working days</legend>
+            <legend className="mb-1 text-[11px] font-semibold text-ink">{tr('Working days')}</legend>
             <div className="flex flex-wrap gap-1.5">
               {WEEKDAYS.map(({ code, short }) => {
                 const on = draft.workingDays.includes(code)
@@ -956,7 +957,7 @@ export function StaffWizard({
                 onChange={(event) => setSkill(skill, event.target.value as SkillLevel | '')}
                 className={`${fieldClass} h-8 w-36! bg-white`}
               >
-                <option value="">Not a skill</option>
+                <option value="">{tr('Not a skill')}</option>
                 {SKILL_LEVELS.map((level) => (
                   <option key={level}>{level}</option>
                 ))}
@@ -1054,12 +1055,12 @@ export function ShiftDialog({
     <Modal
       open
       onClose={onClose}
-      title="New Shift"
-      subtitle="Leave the person empty to publish it as an open shift."
+      title={tr('New Shift')}
+      subtitle={tr('Leave the person empty to publish it as an open shift.')}
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Cancel
+            {tr('Cancel')}
           </button>
           <button
             type="button"
@@ -1078,48 +1079,48 @@ export function ShiftDialog({
             }
             className={primaryButton}
           >
-            Create Shift
+            {tr('Create Shift')}
           </button>
         </>
       }
     >
       <div className="grid gap-3 sm:grid-cols-2">
-        <FormField label="Title" htmlFor="shift-title" wide>
+        <FormField label={tr('Title')} htmlFor="shift-title" wide>
           <input
             id="shift-title"
-            placeholder="e.g. Evening wash shift"
+            placeholder={tr('e.g. Evening wash shift')}
             value={shiftTitle}
             onChange={(event) => setShiftTitle(event.target.value)}
             className={fieldClass}
           />
         </FormField>
-        <FormField label="Department" htmlFor="shift-department">
+        <FormField label={tr('Department')} htmlFor="shift-department">
           <select id="shift-department" value={department} onChange={(event) => setDepartment(event.target.value)} className={fieldClass}>
             {Object.keys(DEPARTMENT_CODES).map((name) => (
               <option key={name}>{name}</option>
             ))}
           </select>
         </FormField>
-        <FormField label="Skill needed" htmlFor="shift-skill">
+        <FormField label={tr('Skill needed')} htmlFor="shift-skill">
           <select id="shift-skill" value={skill} onChange={(event) => setSkill(event.target.value)} className={fieldClass}>
             {Object.keys(SKILL_CODES).map((name) => (
               <option key={name}>{name}</option>
             ))}
           </select>
         </FormField>
-        <FormField label="Date" htmlFor="shift-date">
+        <FormField label={tr('Date')} htmlFor="shift-date">
           <input id="shift-date" type="date" value={workDate} onChange={(event) => setWorkDate(event.target.value)} className={fieldClass} />
         </FormField>
         <div className="grid grid-cols-2 gap-3">
-          <FormField label="Starts" htmlFor="shift-start">
+          <FormField label={tr('Starts')} htmlFor="shift-start">
             <input id="shift-start" type="time" value={startTime} onChange={(event) => setStartTime(event.target.value)} className={fieldClass} />
           </FormField>
-          <FormField label="Ends" htmlFor="shift-end">
+          <FormField label={tr('Ends')} htmlFor="shift-end">
             <input id="shift-end" type="time" value={endTime} onChange={(event) => setEndTime(event.target.value)} className={fieldClass} />
           </FormField>
         </div>
         {branches.length > 1 && (
-          <FormField label="Branch" htmlFor="shift-branch">
+          <FormField label={tr('Branch')} htmlFor="shift-branch">
             <select id="shift-branch" value={branch} onChange={(event) => setBranch(event.target.value)} className={fieldClass}>
               <option value="">Choose a branch…</option>
               {branches.map(({ uuid, name }) => (
@@ -1130,9 +1131,9 @@ export function ShiftDialog({
             </select>
           </FormField>
         )}
-        <FormField label="Person (optional)" htmlFor="shift-user">
+        <FormField label={tr('Person (optional)')} htmlFor="shift-user">
           <select id="shift-user" value={userId} onChange={(event) => setUserId(event.target.value)} className={fieldClass}>
-            <option value="">Open shift</option>
+            <option value="">{tr('Open shift')}</option>
             {staff.map((member) => (
               <option key={member.id} value={member.id}>
                 {member.name}

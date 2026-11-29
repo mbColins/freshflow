@@ -45,6 +45,7 @@ import {
   sectionTitle,
 } from './styles'
 import { toLocalInput } from '../../utils/dates'
+import { tr } from '../../utils/settings'
 
 const STEPS = ['Customer', 'Services & Items', 'Options', 'Payment', 'Confirm']
 
@@ -292,11 +293,11 @@ function NewOrderDialog({
       open
       onClose={onClose}
       variant="lg"
-      title="New Order"
+      title={tr('New Order')}
       subtitle={`${customerName ? `For ${customerName} · ` : ''}Step ${step + 1} of ${STEPS.length}: ${STEPS[step]}`}
       footer={
         <>
-          <p className="mr-auto text-xs font-bold text-ink" title="The server sets the final price">
+          <p className="mr-auto text-xs font-bold text-ink" title={tr('The server sets the final price')}>
             Estimated total: {formatXaf(total)}
           </p>
           {step > 0 && (
@@ -306,7 +307,7 @@ function NewOrderDialog({
               className={secondaryButton}
             >
               <ArrowLeft className="size-4" aria-hidden="true" />
-              Back
+              {tr('Back')}
             </button>
           )}
           {step < STEPS.length - 1 ? (
@@ -316,7 +317,7 @@ function NewOrderDialog({
               onClick={() => setStep(step + 1)}
               className={primaryButton}
             >
-              Continue
+              {tr('Continue')}
               <ArrowRight className="size-4" aria-hidden="true" />
             </button>
           ) : (
@@ -328,7 +329,7 @@ function NewOrderDialog({
                 className={secondaryButton}
               >
                 <Send className="size-4 text-muted" aria-hidden="true" />
-                Create & Send Confirmation
+                {tr('Create & Send Confirmation')}
               </button>
               <button
                 type="button"
@@ -337,7 +338,7 @@ function NewOrderDialog({
                 className={secondaryButton}
               >
                 <Printer className="size-4 text-muted" aria-hidden="true" />
-                Create & Print Receipt
+                {tr('Create & Print Receipt')}
               </button>
               <button
                 type="button"
@@ -359,7 +360,7 @@ function NewOrderDialog({
         </div>
       )}
 
-      <ol className="mb-5 flex gap-1" aria-label="Progress">
+      <ol className="mb-5 flex gap-1" aria-label={tr('Progress')}>
         {STEPS.map((label, index) => (
           <li
             key={label}
@@ -384,13 +385,13 @@ function NewOrderDialog({
             <>
               <div>
                 <label htmlFor="customer-search" className={labelClass}>
-                  Find customer
+                  {tr('Find customer')}
                 </label>
                 <input
                   id="customer-search"
                   type="search"
                   autoFocus
-                  placeholder="Search customer by name, company or phone"
+                  placeholder={tr('Search customer by name, company or phone')}
                   value={customerQuery}
                   onChange={(event) => setCustomerQuery(event.target.value)}
                   className={fieldClass}
@@ -455,7 +456,7 @@ function NewOrderDialog({
                 className={secondaryButton}
               >
                 <UserPlus className="size-4 text-muted" aria-hidden="true" />
-                Create New Customer
+                {tr('Create New Customer')}
               </button>
             </>
           ) : (
@@ -463,7 +464,7 @@ function NewOrderDialog({
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
                   <label htmlFor="new-customer-name" className={labelClass}>
-                    Name
+                    {tr('Name')}
                   </label>
                   <input
                     id="new-customer-name"
@@ -476,13 +477,13 @@ function NewOrderDialog({
                 </div>
                 <div>
                   <label htmlFor="new-customer-phone" className={labelClass}>
-                    Phone
+                    {tr('Phone')}
                   </label>
                   <input
                     id="new-customer-phone"
                     type="tel"
                     autoComplete="off"
-                    placeholder="+237 6XX XXX XXX"
+                    placeholder={tr('+237 6XX XXX XXX')}
                     value={newPhone}
                     onChange={(event) => setNewPhone(event.target.value)}
                     className={fieldClass}
@@ -490,7 +491,7 @@ function NewOrderDialog({
                 </div>
                 <div className="sm:col-span-2">
                   <label htmlFor="new-customer-email" className={labelClass}>
-                    Email (optional)
+                    {tr('Email (optional)')}
                   </label>
                   <input
                     id="new-customer-email"
@@ -508,7 +509,7 @@ function NewOrderDialog({
                 className={secondaryButton}
               >
                 <ArrowLeft className="size-4 text-muted" aria-hidden="true" />
-                Select existing customer
+                {tr('Select existing customer')}
               </button>
             </>
           )}
@@ -543,7 +544,7 @@ function NewOrderDialog({
               >
                 <div>
                   <label htmlFor={`line-item-${line.key}`} className={labelClass}>
-                    Item
+                    {tr('Item')}
                   </label>
                   <select
                     id={`line-item-${line.key}`}
@@ -562,7 +563,7 @@ function NewOrderDialog({
                 </div>
                 <div>
                   <label htmlFor={`line-qty-${line.key}`} className={labelClass}>
-                    Qty
+                    {tr('Qty')}
                   </label>
                   <input
                     id={`line-qty-${line.key}`}
@@ -581,7 +582,7 @@ function NewOrderDialog({
                     htmlFor={`line-service-${line.key}`}
                     className={labelClass}
                   >
-                    Service
+                    {tr('Service')}
                   </label>
                   <select
                     id={`line-service-${line.key}`}
@@ -628,7 +629,7 @@ function NewOrderDialog({
               className={primaryButton}
             >
               <Plus className="size-4" aria-hidden="true" />
-              Add Item
+              {tr('Add Item')}
             </button>
             <span className="text-[11px] text-muted">Quick add:</span>
             {services.slice(0, 4).map(({ uuid, name }) => (
@@ -649,7 +650,7 @@ function NewOrderDialog({
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="sm:col-span-2">
             <label htmlFor="order-branch" className={labelClass}>
-              Branch
+              {tr('Branch')}
             </label>
             <select
               id="order-branch"
@@ -659,7 +660,7 @@ function NewOrderDialog({
               className={`${fieldClass} disabled:opacity-60`}
             >
               {branchList.isLoading && <option value="">Loading branches…</option>}
-              {!branchList.isLoading && branches.length === 0 && <option value="">No branches</option>}
+              {!branchList.isLoading && branches.length === 0 && <option value="">{tr('No branches')}</option>}
               {branches.map(({ uuid, name }) => (
                 <option key={uuid} value={uuid}>
                   {name}
@@ -670,14 +671,14 @@ function NewOrderDialog({
               <p role="alert" className="mt-1 text-[11px] font-semibold text-danger">
                 Couldn’t load your branches.{' '}
                 <button type="button" onClick={() => void branchList.refetch()} className="text-brand hover:underline">
-                  Retry
+                  {tr('Retry')}
                 </button>
               </p>
             )}
           </div>
           <div className="sm:col-span-2">
             <label htmlFor="order-assignee" className={labelClass}>
-              Assign to (optional)
+              {tr('Assign to (optional)')}
             </label>
             <select
               id="order-assignee"
@@ -685,7 +686,7 @@ function NewOrderDialog({
               onChange={(event) => setAssignee(event.target.value)}
               className={fieldClass}
             >
-              <option value="">Nobody yet</option>
+              <option value="">{tr('Nobody yet')}</option>
               {staff.map(({ uuid, name }) => (
                 <option key={uuid} value={uuid}>
                   {name}
@@ -707,7 +708,7 @@ function NewOrderDialog({
           </label>
           <div>
             <label htmlFor="order-method" className={labelClass}>
-              Handover
+              {tr('Handover')}
             </label>
             <select
               id="order-method"
@@ -717,7 +718,7 @@ function NewOrderDialog({
               }
               className={fieldClass}
             >
-              <option value="pickup">Customer pickup</option>
+              <option value="pickup">{tr('Customer pickup')}</option>
               <option value="delivery">
                 Delivery (+{formatXaf(DELIVERY_FEE)})
               </option>
@@ -725,7 +726,7 @@ function NewOrderDialog({
           </div>
           <div>
             <label htmlFor="order-due" className={labelClass}>
-              Preferred completion time
+              {tr('Preferred completion time')}
             </label>
             <input
               id="order-due"
@@ -738,7 +739,7 @@ function NewOrderDialog({
           {method === 'delivery' && (
             <div className="sm:col-span-2">
               <label htmlFor="order-address" className={labelClass}>
-                Delivery address
+                {tr('Delivery address')}
               </label>
               <input
                 id="order-address"
@@ -750,7 +751,7 @@ function NewOrderDialog({
           )}
           <div>
             <label htmlFor="order-notes" className={labelClass}>
-              Customer notes
+              {tr('Customer notes')}
             </label>
             <textarea
               id="order-notes"
@@ -762,7 +763,7 @@ function NewOrderDialog({
           </div>
           <div>
             <label htmlFor="order-handling" className={labelClass}>
-              Special handling instructions
+              {tr('Special handling instructions')}
             </label>
             <textarea
               id="order-handling"
@@ -780,7 +781,7 @@ function NewOrderDialog({
           <div className="space-y-3">
             <div>
               <label htmlFor="order-discount" className={labelClass}>
-                Discount (XAF)
+                {tr('Discount (XAF)')}
               </label>
               <input
                 id="order-discount"
@@ -795,7 +796,7 @@ function NewOrderDialog({
             </div>
             <div>
               <label htmlFor="order-pay-method" className={labelClass}>
-                Payment method
+                {tr('Payment method')}
               </label>
               <select
                 id="order-pay-method"
@@ -814,7 +815,7 @@ function NewOrderDialog({
               <>
                 <div>
                   <label htmlFor="order-provider" className={labelClass}>
-                    Provider
+                    {tr('Provider')}
                   </label>
                   <select
                     id="order-provider"
@@ -835,7 +836,7 @@ function NewOrderDialog({
                 </div>
                 <div>
                   <label htmlFor="order-reference" className={labelClass}>
-                    Transaction / reference number
+                    {tr('Transaction / reference number')}
                   </label>
                   <input
                     id="order-reference"
@@ -850,7 +851,7 @@ function NewOrderDialog({
             {paid > 0 && payMethod === 'Cash' && (
               <div>
                 <label htmlFor="order-cash-received" className={labelClass}>
-                  Cash handed over (optional, for the change)
+                  {tr('Cash handed over (optional, for the change)')}
                 </label>
                 <input
                   id="order-cash-received"
@@ -866,7 +867,7 @@ function NewOrderDialog({
             )}
             <div>
               <label htmlFor="order-paid" className={labelClass}>
-                Amount received now (XAF)
+                {tr('Amount received now (XAF)')}
               </label>
               <input
                 id="order-paid"
@@ -891,14 +892,14 @@ function NewOrderDialog({
                 onClick={() => setAmountPaid(String(total))}
                 className={`${secondaryButton} h-8`}
               >
-                Paid in full
+                {tr('Paid in full')}
               </button>
               <button
                 type="button"
                 onClick={() => setAmountPaid('')}
                 className={`${secondaryButton} h-8`}
               >
-                Unpaid
+                {tr('Unpaid')}
               </button>
             </div>
           </div>
@@ -917,7 +918,7 @@ function NewOrderDialog({
               <dd className="tabular-nums">{formatXaf(total)}</dd>
             </div>
             <div className="flex justify-between gap-4">
-              <dt className="text-muted">Payment status</dt>
+              <dt className="text-muted">{tr('Payment status')}</dt>
               <dd className="font-semibold">{paymentLabel}</dd>
             </div>
           </dl>
@@ -927,7 +928,7 @@ function NewOrderDialog({
       {step === 4 && (
         <div className="space-y-4 text-xs">
           <section>
-            <h3 className={sectionTitle}>Customer</h3>
+            <h3 className={sectionTitle}>{tr('Customer')}</h3>
             <p className="mt-1 font-semibold text-ink">
               {customerName}
               <span className="font-normal text-muted">
@@ -937,7 +938,7 @@ function NewOrderDialog({
             </p>
           </section>
           <section>
-            <h3 className={sectionTitle}>Items</h3>
+            <h3 className={sectionTitle}>{tr('Items')}</h3>
             <ul className="mt-1 space-y-1">
               {lines.map((line) => (
                 <li key={line.key} className="flex justify-between gap-4">
@@ -953,7 +954,7 @@ function NewOrderDialog({
             </ul>
           </section>
           <section>
-            <h3 className={sectionTitle}>Options</h3>
+            <h3 className={sectionTitle}>{tr('Options')}</h3>
             <p className="mt-1 text-ink">
               {express ? 'Express' : 'Standard'} ·{' '}
               {method === 'delivery' ? `Delivery to ${address}` : 'Customer pickup'}{' '}
@@ -969,7 +970,7 @@ function NewOrderDialog({
             )}
           </section>
           <section>
-            <h3 className={sectionTitle}>Payment</h3>
+            <h3 className={sectionTitle}>{tr('Payment')}</h3>
             <p className="mt-1 text-ink">
               <span className="font-bold">{formatXaf(total)}</span> ·{' '}
               {paymentLabel}

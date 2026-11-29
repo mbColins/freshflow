@@ -63,6 +63,7 @@ import {
   compareJobs,
 } from '../utils/operations'
 import { downloadFile } from '../utils/orders'
+import { tr } from '../utils/settings'
 
 const TOAST_MS = 5000
 // After this long without a refresh the figures are flagged as possibly stale
@@ -290,7 +291,7 @@ function OperationsPage() {
     <div className="space-y-3">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-ink">Laundry Operations</h1>
+          <h1 className="text-xl font-bold text-ink">{tr('Laundry Operations')}</h1>
           <p className="text-xs text-muted">
             Monitor and manage today’s laundry processing{workplace ? ` at ${workplace}` : ''}.
           </p>
@@ -305,16 +306,16 @@ function OperationsPage() {
             className={secondaryButton}
           >
             <Download className="size-4 text-muted" aria-hidden="true" />
-            Export
+            {tr('Export')}
           </button>
           <button type="button" onClick={() => setDialog({ name: 'scan' })} className={secondaryButton}>
             <ScanLine className="size-4 text-muted" aria-hidden="true" />
-            Scan Order
+            {tr('Scan Order')}
           </button>
           {permissions.process && (
             <button type="button" onClick={() => showQueue({ view: 'waiting' })} className={primaryButton}>
               <Play className="size-4" aria-hidden="true" />
-              Start Processing
+              {tr('Start Processing')}
             </button>
           )}
         </div>
@@ -333,7 +334,7 @@ function OperationsPage() {
           className="inline-flex items-center gap-1 rounded-sm font-semibold text-brand hover:underline focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none disabled:opacity-50"
         >
           <RefreshCw className={`size-3 ${jobsQuery.isFetching ? 'animate-spin' : ''}`} aria-hidden="true" />
-          Refresh
+          {tr('Refresh')}
         </button>
       </p>
     </div>
@@ -371,7 +372,7 @@ function OperationsPage() {
       <>
         {header}
         <div role="alert" className="flex flex-col items-center gap-2 rounded-xl bg-white px-4 py-14 text-center ring-1 ring-line">
-          <h2 className="text-sm font-bold text-ink">Couldn’t load the production floor</h2>
+          <h2 className="text-sm font-bold text-ink">{tr('Couldn’t load the production floor')}</h2>
           <p className="max-w-md text-xs text-muted">{describeError(jobsQuery.error, 'The server refused the request.')}</p>
           <button type="button" onClick={() => void jobsQuery.refetch()} disabled={jobsQuery.isFetching} className={`${secondaryButton} mt-2`}>
             <RotateCcw className="size-3.5" aria-hidden="true" />
@@ -399,10 +400,10 @@ function OperationsPage() {
           <h2 className="text-sm font-bold text-ink">
             Processing Queue{' '}
             <span className="font-normal text-muted">
-              ({filtered.length} of {jobs.length} jobs, express and soonest due first)
+              ({filtered.length} of {jobs.length} {tr('jobs, express and soonest due first)')}
             </span>
           </h2>
-          <div role="group" aria-label="Queue view" className="inline-flex gap-0.5 rounded-md bg-field p-0.5">
+          <div role="group" aria-label={tr('Queue view')} className="inline-flex gap-0.5 rounded-md bg-field p-0.5">
             {(
               [
                 ['table', 'Table', Table2],
@@ -440,7 +441,7 @@ function OperationsPage() {
           <p className="text-xs text-muted">{filtersActive ? 'That part of the floor is clear.' : 'Everything is currently up to date.'}</p>
           {filtersActive && (
             <button type="button" onClick={() => setFilters(EMPTY_OPS_FILTERS)} className={`${secondaryButton} mt-2`}>
-              Show all jobs
+              {tr('Show all jobs')}
             </button>
           )}
         </div>

@@ -12,6 +12,7 @@ import {
 } from 'lucide-react'
 import { useGetKpisQuery } from '../../services/dashboardCardsApi'
 import type { KpiPeriod, KpiTile } from '../../services/dashboardCardsApi'
+import { tr } from '../../utils/settings'
 
 type Kpi = {
   label: string
@@ -158,7 +159,7 @@ function KpiStrip({ branch }: { branch?: string }) {
   return (
     <div>
       <div className="mb-2 flex justify-end">
-        <div role="group" aria-label="KPI period" className="inline-flex rounded-md bg-field p-0.5">
+        <div role="group" aria-label={tr('KPI period')} className="inline-flex rounded-md bg-field p-0.5">
           {PERIODS.map(({ value, label }) => (
             <button
               key={value}
@@ -188,7 +189,7 @@ function KpiStrip({ branch }: { branch?: string }) {
               </div>
 
               {state === 'skeleton' ? (
-                <div className="mt-3 animate-pulse space-y-2" aria-label="Loading">
+                <div className="mt-3 animate-pulse space-y-2" aria-label={tr('Loading')}>
                   <div className="h-6 w-20 rounded bg-field" />
                   <div className="h-3 w-24 rounded bg-field" />
                 </div>

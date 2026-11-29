@@ -5,6 +5,7 @@ import Badge from '../components/ui/Badge'
 import { AUDIT_ENTITY_TYPES, useListAuditQuery } from '../services/auditApi'
 import type { AuditEntityType, AuditEntry } from '../services/auditApi'
 import { NETWORK_ERROR_MESSAGE, errorMessage, serverMessage } from '../utils/apiErrors'
+import { tr } from '../utils/settings'
 
 const PAGE_SIZE = 20
 
@@ -33,9 +34,9 @@ function EntryDetails({ entry }: { entry: AuditEntry }) {
     <table className="w-full max-w-3xl text-left text-[11px]">
       <thead className="text-muted">
         <tr>
-          <th scope="col" className="py-1 pr-3 font-bold">Field</th>
-          <th scope="col" className="py-1 pr-3 font-bold">Before</th>
-          <th scope="col" className="py-1 font-bold">After</th>
+          <th scope="col" className="py-1 pr-3 font-bold">{tr('Field')}</th>
+          <th scope="col" className="py-1 pr-3 font-bold">{tr('Before')}</th>
+          <th scope="col" className="py-1 font-bold">{tr('After')}</th>
         </tr>
       </thead>
       <tbody className="divide-y divide-line">
@@ -79,7 +80,7 @@ function AuditLogPage() {
   return (
     <>
       <div>
-        <h1 className="text-xl font-bold text-ink">Audit Log</h1>
+        <h1 className="text-xl font-bold text-ink">{tr('Audit Log')}</h1>
         <p className="text-xs text-muted">Who changed what, and when. Entries can’t be edited or deleted.</p>
       </div>
 
@@ -92,7 +93,7 @@ function AuditLogPage() {
               onChange={(event) => filter(() => setEntityType(event.target.value as AuditEntityType | ''))}
               className={`${fieldClass} mt-1 w-44 capitalize`}
             >
-              <option value="">All types</option>
+              <option value="">{tr('All types')}</option>
               {AUDIT_ENTITY_TYPES.map((type) => (
                 <option key={type} value={type}>{label(type)}</option>
               ))}
@@ -112,7 +113,7 @@ function AuditLogPage() {
               onClick={() => filter(() => { setEntityType(''); setFrom(''); setTo('') })}
               className={secondaryButton}
             >
-              Clear filters
+              {tr('Clear filters')}
             </button>
           )}
           <p className="ml-auto text-[11px] text-muted" aria-live="polite">
@@ -134,7 +135,7 @@ function AuditLogPage() {
           </div>
         ) : isError && entries.length === 0 ? (
           <div role="alert" className="flex flex-col items-center gap-2 px-4 py-14 text-center">
-            <h2 className="text-sm font-bold text-ink">Couldn’t load the audit log</h2>
+            <h2 className="text-sm font-bold text-ink">{tr('Couldn’t load the audit log')}</h2>
             <p className="max-w-md text-xs text-muted">
               {serverMessage(error) ?? errorMessage(error, 'The server refused the request.') ?? NETWORK_ERROR_MESSAGE}
             </p>
@@ -156,11 +157,11 @@ function AuditLogPage() {
             <table className="w-full min-w-[720px] text-left text-xs">
               <thead className="bg-field text-[11px] text-muted">
                 <tr>
-                  <th scope="col" className="px-3 py-2 font-bold">When</th>
-                  <th scope="col" className="px-3 py-2 font-bold">Who</th>
-                  <th scope="col" className="px-3 py-2 font-bold">Type</th>
-                  <th scope="col" className="px-3 py-2 font-bold">What happened</th>
-                  <th scope="col" className="px-3 py-2"><span className="sr-only">Details</span></th>
+                  <th scope="col" className="px-3 py-2 font-bold">{tr('When')}</th>
+                  <th scope="col" className="px-3 py-2 font-bold">{tr('Who')}</th>
+                  <th scope="col" className="px-3 py-2 font-bold">{tr('Type')}</th>
+                  <th scope="col" className="px-3 py-2 font-bold">{tr('What happened')}</th>
+                  <th scope="col" className="px-3 py-2"><span className="sr-only">{tr('Details')}</span></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
@@ -209,7 +210,7 @@ function AuditLogPage() {
             <div className="flex gap-1.5">
               <button type="button" onClick={() => setPage(page - 1)} disabled={page === 0 || isFetching} className={secondaryButton}>
                 <ChevronLeft className="size-3.5" aria-hidden="true" />
-                Previous
+                {tr('Previous')}
               </button>
               <button type="button" onClick={() => setPage(page + 1)} disabled={page + 1 >= totalPages || isFetching} className={secondaryButton}>
                 Next

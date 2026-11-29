@@ -2,6 +2,7 @@ import { useForm } from 'react-hook-form'
 import type { Tenant } from '../../types/tenant'
 import { dangerButton, fieldClass, labelClass, secondaryButton } from '../orders/styles'
 import Modal from '../ui/Modal'
+import { tr } from '../../utils/settings'
 
 const FORM_ID = 'suspend-tenant'
 
@@ -28,14 +29,14 @@ function SuspendTenantDialog({
       onClose={onClose}
       variant="sm"
       title={`Suspend ${tenant.name}?`}
-      subtitle="Staff can't sign in until the tenant is reactivated. Data is kept."
+      subtitle={tr('Staff can\'t sign in until the tenant is reactivated. Data is kept.')}
       footer={
         <>
           <button type="button" onClick={onClose} className={secondaryButton}>
-            Keep active
+            {tr('Keep active')}
           </button>
           <button type="submit" form={FORM_ID} className={dangerButton}>
-            Suspend Tenant
+            {tr('Suspend Tenant')}
           </button>
         </>
       }
@@ -46,13 +47,13 @@ function SuspendTenantDialog({
         onSubmit={handleSubmit(({ reason }) => onConfirm(reason.trim()))}
       >
         <label htmlFor="suspend-reason" className={labelClass}>
-          Reason
+          {tr('Reason')}
         </label>
         <textarea
           id="suspend-reason"
           rows={3}
           autoFocus
-          placeholder="e.g. Invoice overdue by 30 days"
+          placeholder={tr('e.g. Invoice overdue by 30 days')}
           aria-invalid={errors.reason ? true : undefined}
           aria-describedby={errors.reason ? 'suspend-reason-error' : undefined}
           {...register('reason', {

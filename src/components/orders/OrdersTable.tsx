@@ -28,6 +28,7 @@ import {
   StatusBadge,
 } from './OrderBadges'
 import { iconButton } from './styles'
+import { tr } from '../../utils/settings'
 
 export type SortState = { key: SortKey; direction: 'asc' | 'desc' }
 
@@ -131,7 +132,7 @@ function OrdersTable({
               <th scope="col" className={`${headClass} w-8`}>
                 <input
                   type="checkbox"
-                  aria-label="Select all orders on this page"
+                  aria-label={tr('Select all orders on this page')}
                   checked={allSelected}
                   onChange={(event) => onToggleAll(event.target.checked)}
                   className="size-4 accent-brand"
@@ -139,28 +140,28 @@ function OrdersTable({
               </th>
               <SortHeader label="Order" sortKey="id" sort={sort} onSort={onSort} />
               <SortHeader label="Customer" sortKey="customer" sort={sort} onSort={onSort} />
-              {shows('items') && <th scope="col" className={headClass}>Items</th>}
-              {shows('service') && <th scope="col" className={headClass}>Service</th>}
+              {shows('items') && <th scope="col" className={headClass}>{tr('Items')}</th>}
+              {shows('service') && <th scope="col" className={headClass}>{tr('Service')}</th>}
               {showAmount && (
                 <SortHeader label="Amount" sortKey="amount" sort={sort} onSort={onSort} align="right" />
               )}
-              {showPayment && <th scope="col" className={headClass}>Payment</th>}
+              {showPayment && <th scope="col" className={headClass}>{tr('Payment')}</th>}
               <SortHeader label="Current stage" sortKey="status" sort={sort} onSort={onSort} />
               {shows('due') && (
                 <SortHeader label="Due" sortKey="due" sort={sort} onSort={onSort} />
               )}
               {shows('method') && (
                 <th scope="col" className={headClass}>
-                  Pickup /<br />
-                  Delivery
+                  {tr('Pickup /')}<br />
+                  {tr('Delivery')}
                 </th>
               )}
               {shows('priority') && (
                 <SortHeader label="Priority" sortKey="priority" sort={sort} onSort={onSort} />
               )}
-              {shows('assigned') && <th scope="col" className={headClass}>Assigned to</th>}
+              {shows('assigned') && <th scope="col" className={headClass}>{tr('Assigned to')}</th>}
               <th scope="col" className={`${headClass} right-0 z-20 text-right`}>
-                <span className="sr-only">Actions</span>
+                <span className="sr-only">{tr('Actions')}</span>
               </th>
             </tr>
           </thead>
@@ -351,7 +352,7 @@ function OrdersTable({
                   className="flex h-10 items-center justify-center gap-1.5 hover:bg-field"
                 >
                   <Phone className="size-3.5 text-muted" aria-hidden="true" />
-                  Call
+                  {tr('Call')}
                 </a>
                 <button
                   type="button"
@@ -359,7 +360,7 @@ function OrdersTable({
                   className="flex h-10 items-center justify-center gap-1.5 border-x border-line hover:bg-field"
                 >
                   <RefreshCw className="size-3.5 text-muted" aria-hidden="true" />
-                  Update
+                  {tr('Update')}
                 </button>
                 <button
                   type="button"
@@ -367,7 +368,7 @@ function OrdersTable({
                   className="flex h-10 items-center justify-center gap-1.5 hover:bg-field"
                 >
                   <Eye className="size-3.5 text-muted" aria-hidden="true" />
-                  View
+                  {tr('View')}
                 </button>
               </div>
             </li>
