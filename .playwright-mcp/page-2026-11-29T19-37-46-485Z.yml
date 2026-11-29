@@ -1,0 +1,65 @@
+- main [ref=e217]:
+  - complementary [ref=e218]:
+    - generic [ref=e219]:
+      - generic [ref=e220]: Next-gen laundry ops
+      - heading "Effortless linen & commercial wash operations." [level=1] [ref=e225]
+      - paragraph [ref=e226]: Continuous real-time washer cycle telemetry, multi-store dispatch, and counter intake synced automatically across your network.
+    - generic [ref=e227]:
+      - heading "Everything your laundry runs on" [level=2] [ref=e228]
+      - list [ref=e229]:
+        - listitem [ref=e230]:
+          - generic [ref=e234]:
+            - paragraph [ref=e235]: Counter intake
+            - paragraph [ref=e236]: Take in orders at the counter and track each one from drop-off to pickup.
+        - listitem [ref=e237]:
+          - generic [ref=e243]:
+            - paragraph [ref=e244]: Multi-store operations
+            - paragraph [ref=e245]: Run every branch from one workspace with shared customers and pricing.
+        - listitem [ref=e246]:
+          - generic [ref=e253]:
+            - paragraph [ref=e254]: Pickup & delivery
+            - paragraph [ref=e255]: Plan routes and keep customers updated as their laundry moves.
+        - listitem [ref=e256]:
+          - generic [ref=e260]:
+            - paragraph [ref=e261]: Machine tracking
+            - paragraph [ref=e262]: Follow washer and dryer cycles so nothing sits waiting.
+    - figure [ref=e264]:
+      - generic [ref=e269]:
+        - blockquote [ref=e270]: “Turnaround time dropped 35% in week one.”
+        - generic [ref=e271]: Marcus V. — Lead Facility Manager
+  - generic [ref=e272]:
+    - group "Language" [ref=e278]:
+      - button "English" [pressed] [ref=e279]
+      - button "Français" [ref=e280]
+    - generic [ref=e281]:
+      - generic [ref=e282]:
+        - generic [ref=e289]:
+          - heading "Sign in to FreshFlow" [level=2] [ref=e290]
+          - paragraph [ref=e291]: Enterprise laundry & store management console
+        - generic [ref=e292]: "Terminal #402"
+      - generic [ref=e294]:
+        - generic [ref=e295]:
+          - generic [ref=e296]: Username
+          - textbox "Username" [ref=e299]:
+            - /placeholder: Enter your username
+        - generic [ref=e300]:
+          - generic [ref=e301]:
+            - generic [ref=e302]: Password
+            - link "Forgot password?" [ref=e303] [cursor=pointer]:
+              - /url: /forgot-password
+          - generic [ref=e304]:
+            - textbox "Password" [ref=e305]:
+              - /placeholder: ••••••••••••
+            - button "Show password" [ref=e306]
+        - generic [ref=e311] [cursor=pointer]:
+          - checkbox "Remember this terminal workstation" [ref=e312]
+          - text: Remember this terminal workstation
+        - button "Sign in to Workspace" [ref=e313]
+      - generic [ref=e316]:
+        - generic [ref=e317]:
+          - paragraph [ref=e318]: 256-bit SSL Hardware Encryption Active
+          - paragraph
+        - paragraph [ref=e322]:
+          - text: Assistance or locked account? Call Central Dispatch or
+          - link "Support Portal" [ref=e323] [cursor=pointer]:
+            - /url: "#"

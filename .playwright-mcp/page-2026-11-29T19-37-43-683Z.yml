@@ -1,0 +1,65 @@
+- main [ref=e110]:
+  - complementary [ref=e111]:
+    - generic [ref=e112]:
+      - generic [ref=e113]: Next-gen laundry ops
+      - heading "Le linge et le lavage professionnel, sans effort." [level=1] [ref=e118]
+      - paragraph [ref=e119]: Continuous real-time washer cycle telemetry, multi-store dispatch, and counter intake synced automatically across your network.
+    - generic [ref=e120]:
+      - heading "Tout ce qui fait tourner votre blanchisserie" [level=2] [ref=e121]
+      - list [ref=e122]:
+        - listitem [ref=e123]:
+          - generic [ref=e127]:
+            - paragraph [ref=e128]: Counter intake
+            - paragraph [ref=e129]: Take in orders at the counter and track each one from drop-off to pickup.
+        - listitem [ref=e130]:
+          - generic [ref=e136]:
+            - paragraph [ref=e137]: Multi-store operations
+            - paragraph [ref=e138]: Run every branch from one workspace with shared customers and pricing.
+        - listitem [ref=e139]:
+          - generic [ref=e146]:
+            - paragraph [ref=e147]: Pickup & delivery
+            - paragraph [ref=e148]: Plan routes and keep customers updated as their laundry moves.
+        - listitem [ref=e149]:
+          - generic [ref=e153]:
+            - paragraph [ref=e154]: Machine tracking
+            - paragraph [ref=e155]: Follow washer and dryer cycles so nothing sits waiting.
+    - figure [ref=e157]:
+      - generic [ref=e162]:
+        - blockquote [ref=e163]: “Turnaround time dropped 35% in week one.”
+        - generic [ref=e164]: Marcus V. — Lead Facility Manager
+  - generic [ref=e165]:
+    - group "Langue" [ref=e171]:
+      - button "English" [ref=e172]
+      - button "Français" [pressed] [ref=e173]
+    - generic [ref=e174]:
+      - generic [ref=e175]:
+        - generic [ref=e182]:
+          - heading "Se connecter à FreshFlow" [level=2] [ref=e183]
+          - paragraph [ref=e184]: Console de gestion de blanchisserie et de magasins
+        - generic [ref=e185]: "Terminal #402"
+      - generic [ref=e187]:
+        - generic [ref=e188]:
+          - generic [ref=e189]: Nom d'utilisateur
+          - textbox "Nom d'utilisateur" [ref=e192]:
+            - /placeholder: Saisissez votre nom d'utilisateur
+        - generic [ref=e193]:
+          - generic [ref=e194]:
+            - generic [ref=e195]: Mot de passe
+            - link "Mot de passe oublié ?" [ref=e196] [cursor=pointer]:
+              - /url: /forgot-password
+          - generic [ref=e197]:
+            - textbox "Mot de passe" [ref=e198]:
+              - /placeholder: ••••••••••••
+            - button "Show password" [ref=e199]
+        - generic [ref=e204] [cursor=pointer]:
+          - checkbox "Remember this terminal workstation" [ref=e205]
+          - text: Remember this terminal workstation
+        - button "Sign in to Workspace" [ref=e206]
+      - generic [ref=e209]:
+        - generic [ref=e210]:
+          - paragraph [ref=e211]: 256-bit SSL Hardware Encryption Active
+          - paragraph
+        - paragraph [ref=e215]:
+          - text: Assistance or locked account? Call Central Dispatch or
+          - link "Portail d’assistance" [ref=e216] [cursor=pointer]:
+            - /url: "#"
