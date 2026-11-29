@@ -17,8 +17,8 @@ services:
       - "8080"
     # Direct access for testing at http://<server-ip>:3000. Remove once the
     # app is served only through a domain.
-    ports:
-      - "3000:8080"
+    # ports:
+    #   - "3000:8080"
     healthcheck:
       test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/healthz"]
       interval: 30s
