@@ -17,6 +17,7 @@ function AuthFooter({ showAssistance = true }: AuthFooterProps) {
           Core Ops:
           <span className="font-bold text-success">Operational (99.98%)</span> */}
         </p>
+        
       </div>
       {showAssistance && (
         <p>
