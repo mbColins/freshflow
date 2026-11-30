@@ -1,4 +1,5 @@
 import { ACCENTS } from '../constants/settings'
+import { FRENCH_ARTICLES } from '../i18n/frenchArticles'
 import { FRENCH_FORMS } from '../i18n/frenchForms'
 import { FRENCH_UI_A } from '../i18n/frenchUiA'
 import { FRENCH_UI_B } from '../i18n/frenchUiB'
@@ -35,6 +36,7 @@ export function applySettings(settings: AppSettings) {
 
 // Navigation labels; the rest of the interface is English only for now
 const FRENCH: Record<string, string> = {
+  ...FRENCH_ARTICLES,
   ...FRENCH_FORMS,
   ...FRENCH_UI_A,
   ...FRENCH_UI_B,

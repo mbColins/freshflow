@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Pencil, Plus, Tag, Trash2 } from 'lucide-react'
-import { ARTICLE_TYPES, articleLabel } from '../../constants/articleTypes'
+import { ARTICLE_TYPES, articleName } from '../../constants/articleTypes'
 import { useGetBranchDropdownQuery } from '../../services/branchApi'
 import {
   useCreatePriceConfigMutation,
@@ -121,7 +121,7 @@ function ConfigDialog({
           <label htmlFor="price-article" className={labelClass}>{tr('Article')}</label>
           <select id="price-article" value={form.articleType} onChange={(event) => set({ articleType: event.target.value })} className={fieldClass}>
             {ARTICLE_TYPES.map(({ id, label }) => (
-              <option key={id} value={id}>{label}</option>
+              <option key={id} value={id}>{tr(label)}</option>
             ))}
           </select>
         </div>
@@ -210,7 +210,7 @@ function PriceConfigsPanel({ canManage, onToast }: { canManage: boolean; onToast
                   <td className="py-2 pr-3 font-mono text-[11px] text-ink">{config.code}</td>
                   <td className="py-2 pr-3">
                     <span className="block font-semibold text-ink">{config.name}</span>
-                    <span className="text-[11px] text-muted">{articleLabel(config.articleType)}</span>
+                    <span className="text-[11px] text-muted">{articleName(config.articleType)}</span>
                   </td>
                   <td className="py-2 pr-3 text-ink">{config.serviceName}</td>
                   <td className="py-2 pr-3 text-ink">{config.branchName}</td>

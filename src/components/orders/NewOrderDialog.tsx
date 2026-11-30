@@ -9,7 +9,7 @@ import {
   Trash2,
   UserPlus,
 } from 'lucide-react'
-import { ARTICLE_TYPES, articleLabel } from '../../constants/articleTypes'
+import { ARTICLE_TYPES, articleLabel, articleName } from '../../constants/articleTypes'
 import {
   DELIVERY_FEE,
   EXPRESS_SURCHARGE_RATE,
@@ -556,7 +556,7 @@ function NewOrderDialog({
                   >
                     {ARTICLE_TYPES.map(({ id, label }) => (
                       <option key={id} value={id}>
-                        {label}
+                        {tr(label)}
                       </option>
                     ))}
                   </select>
@@ -614,7 +614,7 @@ function NewOrderDialog({
                     setLines(lines.filter(({ key }) => key !== line.key))
                   }
                   disabled={lines.length === 1}
-                  aria-label={`Remove ${articleLabel(line.name)}`}
+                  aria-label={`${tr('Remove')} ${articleName(line.name)}`}
                   className={`${iconButton} disabled:opacity-40`}
                 >
                   <Trash2 className="size-4" aria-hidden="true" />
@@ -943,7 +943,7 @@ function NewOrderDialog({
               {lines.map((line) => (
                 <li key={line.key} className="flex justify-between gap-4">
                   <span>
-                    {articleLabel(line.name)} × {line.qty}
+                    {articleName(line.name)} × {line.qty}
                     <span className="text-muted"> · {serviceFor(line)?.name}</span>
                   </span>
                   <span className="tabular-nums">
