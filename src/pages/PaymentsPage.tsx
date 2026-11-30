@@ -592,9 +592,9 @@ function PaymentsPage() {
         <OpenSessionDialog
           suggestedFloat={closedSession?.counted ?? 0}
           onClose={() => setDialog(null)}
-          onOpen={async (register, openingFloat) => {
+          onOpen={async (branch, register, openingFloat) => {
             try {
-              await openSession({ register, openingFloat }).unwrap()
+              await openSession({ branch, register, openingFloat }).unwrap()
             } catch (error) {
               throw new Error(describe(error, 'The register wasn’t opened.'), { cause: error })
             }

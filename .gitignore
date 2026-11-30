@@ -33,3 +33,6 @@ docs
 e2e
 playwright.config.ts
 .claude
+
+# Playwright MCP browser snapshots and screenshots
+.playwright-mcp/

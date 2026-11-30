@@ -7,6 +7,8 @@ import {
   REMINDER_CHANNELS,
   VARIANCE_REASONS,
 } from '../../constants/payments'
+import useCurrentUser from '../../hooks/useCurrentUser'
+import { useGetBranchDropdownQuery } from '../../services/branchApi'
 import { useGetReceiptQuery } from '../../services/paymentApi'
 import type { PaymentProvider } from '../../services/paymentApi'
 import type {
@@ -863,14 +865,23 @@ export function OpenSessionDialog({
   // What the last session was counted at, if any
   suggestedFloat: number
   onClose: () => void
-  onOpen: (register: string, openingFloat: number) => Promise<void>
+  onOpen: (branch: string, register: string, openingFloat: number) => Promise<void>
 }) {
+  const me = useCurrentUser()
+  const branches = useGetBranchDropdownQuery()
+  // Someone who works at a branch opens a register for that branch. A tenant-level user has
+  // no branch of their own, so they choose which one the register belongs to.
+  const ownBranch = me.user?.branchUuid ?? ''
+  const [chosenBranch, setChosenBranch] = useState('')
+  const options = branches.data ?? []
+  const branch = ownBranch || chosenBranch || (options.length === 1 ? options[0].uuid : '')
+  const branchName = options.find((option) => option.uuid === branch)?.name ?? me.user?.branch ?? ''
   const [register, setRegister] = useState('Main register')
   const [float, setFloat] = useState(suggestedFloat > 0 ? String(suggestedFloat) : '')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const value = float === '' ? null : Number(float)
-  const valid = register.trim() !== '' && value !== null && value >= 0
+  const valid = branch !== '' && register.trim() !== '' && value !== null && value >= 0
 
   return (
     <Modal
@@ -892,7 +903,7 @@ export function OpenSessionDialog({
               setSaving(true)
               setError(null)
               try {
-                await onOpen(register.trim(), value)
+                await onOpen(branch, register.trim(), value)
               } catch (caught) {
                 setError(caught instanceof Error ? caught.message : 'The register wasn’t opened.')
               } finally {
@@ -913,10 +924,38 @@ export function OpenSessionDialog({
           </p>
         )}
         <div>
+          <label htmlFor="open-branch" className={labelClass}>
+            {tr('Branch')}
+          </label>
+          {ownBranch || options.length === 1 ? (
+            <p id="open-branch" className="rounded-md bg-field px-3 py-2 text-sm font-semibold text-ink">
+              {branchName || '…'}
+            </p>
+          ) : (
+            <>
+              <select
+                id="open-branch"
+                value={branch}
+                disabled={branches.isLoading}
+                onChange={(event) => setChosenBranch(event.target.value)}
+                className={fieldClass}
+              >
+                <option value="">{branches.isLoading ? tr('Loading') : tr('Choose a branch')}</option>
+                {options.map((option) => (
+                  <option key={option.uuid} value={option.uuid}>
+                    {option.name}
+                  </option>
+                ))}
+              </select>
+              {branches.isError && <p className="mt-1 text-[11px] font-semibold text-danger">{tr('Couldn’t load the branches.')}</p>}
+            </>
+          )}
+        </div>
+        <div>
           <label htmlFor="open-register" className={labelClass}>
             {tr('Register')}
           </label>
-          <input id="open-register" autoFocus value={register} onChange={(event) => setRegister(event.target.value)} className={fieldClass} />
+          <input id="open-register" autoFocus={branch !== ''} value={register} onChange={(event) => setRegister(event.target.value)} className={fieldClass} />
         </div>
         <div>
           <label htmlFor="open-float" className={labelClass}>
