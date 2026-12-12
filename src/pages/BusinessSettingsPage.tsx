@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Globe, Mail, Palette, Plus, Trash2 } from 'lucide-react'
+import { Globe, Palette, Plus, Trash2 } from 'lucide-react'
 import { ConfirmDialog } from '../components/orders/OrderDialogs'
 import type { ConfirmRequest } from '../components/orders/OrderDialogs'
 import { fieldClass, labelClass, primaryButton, secondaryButton } from '../components/orders/styles'
@@ -13,14 +13,12 @@ import {
   useCreateTenantConfigurationMutation,
   useDeleteDomainMutation,
   useGetTenantConfigurationQuery,
-  useListAppConfigsQuery,
   useListDomainsQuery,
   useRequestCustomDomainMutation,
-  useUpdateAppConfigMutation,
   useUpdateTenantConfigurationMutation,
   useUploadTenantLogoMutation,
 } from '../services/businessSettingsApi'
-import type { AppConfig, AppConfigChanges, ConfigChannel, DomainStatus, TenantConfiguration } from '../services/businessSettingsApi'
+import type { ConfigChannel, DomainStatus, TenantConfiguration } from '../services/businessSettingsApi'
 import { useGetTenantDropdownQuery } from '../services/tenantApi'
 import { describeError } from '../utils/apiReasons'
 import { logoProblem } from '../utils/logo'
@@ -332,79 +330,6 @@ function DomainsPanel({ tenantId, onToast }: { tenantId: string; onToast: (messa
   )
 }
 
-// The platform's mail account and one-time-code settings. Secrets are blank
-// and only sent when something is typed in them
-function AppConfigPanel({ config, onToast }: { config: AppConfig; onToast: (message: string) => void }) {
-  const [update, { isLoading }] = useUpdateAppConfigMutation()
-  const [draft, setDraft] = useState({
-    email: config.email,
-    host: config.host,
-    port: config.port === null ? '' : String(config.port),
-    appEmail: config.appEmail,
-    optExpiryTime: config.optExpiryTime === null ? '' : String(config.optExpiryTime),
-    smsPublicKey: config.smsPublicKey,
-    emailPassword: '',
-    smsPrivateKey: '',
-  })
-  const set = (key: keyof typeof draft, value: string) => setDraft({ ...draft, [key]: value })
-
-  async function handleSave() {
-    const changes: AppConfigChanges = {
-      email: draft.email,
-      host: draft.host,
-      appEmail: draft.appEmail,
-      smsPublicKey: draft.smsPublicKey,
-      ...(draft.port ? { port: Number(draft.port) } : {}),
-      ...(draft.optExpiryTime ? { optExpiryTime: Number(draft.optExpiryTime) } : {}),
-      ...(draft.emailPassword ? { emailPassword: draft.emailPassword } : {}),
-      ...(draft.smsPrivateKey ? { smsPrivateKey: draft.smsPrivateKey } : {}),
-    }
-    try {
-      await update({ id: config.id, changes }).unwrap()
-      setDraft({ ...draft, emailPassword: '', smsPrivateKey: '' })
-      onToast('Platform mail settings saved')
-    } catch (caught) {
-      onToast(describeError(caught, 'The settings weren’t saved.'))
-    }
-  }
-
-  return (
-    <Panel title={tr('Platform Mail & SMS')} subtitle={tr('The account the platform sends from. Platform admins only')} icon={Mail}>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <Field id="app-email" label={tr('Mail account')}>
-          <input id="app-email" value={draft.email} onChange={(event) => set('email', event.target.value)} className={fieldClass} />
-        </Field>
-        <Field id="app-password" label={tr('Mail password')}>
-          <input id="app-password" type="password" autoComplete="new-password" placeholder={tr('Leave blank to keep it')} value={draft.emailPassword} onChange={(event) => set('emailPassword', event.target.value)} className={fieldClass} />
-        </Field>
-        <Field id="app-host" label={tr('Mail server')}>
-          <input id="app-host" value={draft.host} onChange={(event) => set('host', event.target.value)} className={fieldClass} />
-        </Field>
-        <Field id="app-port" label={tr('Port')}>
-          <input id="app-port" type="number" inputMode="numeric" value={draft.port} onChange={(event) => set('port', event.target.value)} className={fieldClass} />
-        </Field>
-        <Field id="app-from" label={tr('Sender address')}>
-          <input id="app-from" value={draft.appEmail} onChange={(event) => set('appEmail', event.target.value)} className={fieldClass} />
-        </Field>
-        <Field id="app-otp" label={tr('One-time code validity (minutes)')}>
-          <input id="app-otp" type="number" inputMode="numeric" value={draft.optExpiryTime} onChange={(event) => set('optExpiryTime', event.target.value)} className={fieldClass} />
-        </Field>
-        <Field id="app-sms-public" label={tr('SMS public key')}>
-          <input id="app-sms-public" value={draft.smsPublicKey} onChange={(event) => set('smsPublicKey', event.target.value)} className={fieldClass} />
-        </Field>
-        <Field id="app-sms-private" label={tr('SMS private key')}>
-          <input id="app-sms-private" type="password" autoComplete="new-password" placeholder={tr('Leave blank to keep it')} value={draft.smsPrivateKey} onChange={(event) => set('smsPrivateKey', event.target.value)} className={fieldClass} />
-        </Field>
-      </div>
-      <div className="mt-3 flex justify-end">
-        <button type="button" onClick={() => void handleSave()} disabled={isLoading} className={primaryButton}>
-          {isLoading ? 'Saving…' : 'Save'}
-        </button>
-      </div>
-    </Panel>
-  )
-}
-
 function BusinessSettingsPage() {
   const { user, isPlatformAdmin } = useCurrentUser()
   const isOwner = user?.userType === 'TENANT'
@@ -412,7 +337,6 @@ function BusinessSettingsPage() {
   // A platform admin picks the business; an owner has only their own
   const [chosen, setChosen] = useState('')
   const tenantId = chosen || tenants.data?.[0]?.uuid || ''
-  const appConfigs = useListAppConfigsQuery(undefined, { skip: !isPlatformAdmin })
   const [toast, setToast] = useState<string | null>(null)
 
   useEffect(() => {
@@ -454,8 +378,6 @@ function BusinessSettingsPage() {
       ) : (
         <p className="rounded-xl bg-white px-4 py-14 text-center text-xs text-muted ring-1 ring-line">No business to configure.</p>
       )}
-
-      {isPlatformAdmin && (appConfigs.data ?? []).map((config) => <AppConfigPanel key={config.id} config={config} onToast={setToast} />)}
 
       {toast && (
         <p role="status" className="fixed bottom-4 left-1/2 z-50 max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-md bg-ink px-4 py-2.5 text-xs font-semibold text-white shadow-lg">

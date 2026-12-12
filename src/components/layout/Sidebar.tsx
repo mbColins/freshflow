@@ -21,6 +21,7 @@ import {
   PanelLeftOpen,
   Settings,
   Shirt,
+  SlidersHorizontal,
   Store,
   Tag,
   Truck,
@@ -103,6 +104,8 @@ const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
       { label: 'Promotions', menu: 'PROMOTIONS', icon: Megaphone, to: '/promotions' },
       { label: 'Subscription', menu: 'SETTINGS', icon: Gem, to: '/billing' },
       { label: 'Audit Log', menu: 'SETTINGS', icon: History, to: '/audit' },
+      // System admin only (APP_CONFIG is a platform menu)
+      { label: 'App Config', menu: 'APP_CONFIG', icon: SlidersHorizontal, to: '/app-config' },
       {
         label: 'Settings',
         menu: 'SETTINGS',

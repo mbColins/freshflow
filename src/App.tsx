@@ -31,6 +31,7 @@ import ReportsPage from './pages/ReportsPage'
 import ResetPasswordPage from './pages/ResetPasswordPage'
 import ServiceDetailPage from './pages/ServiceDetailPage'
 import ServicesPage from './pages/ServicesPage'
+import AppConfigPage from './pages/AppConfigPage'
 import AuditLogPage from './pages/AuditLogPage'
 import BillingPage from './pages/BillingPage'
 import BusinessSettingsPage from './pages/BusinessSettingsPage'
@@ -119,6 +120,9 @@ function App() {
             {/* Platform operator only: closed unless the user is a confirmed platform admin */}
             <Route element={<RequireMenu menu="TENANTS" />}>
               <Route path="/tenants" element={<TenantsPage />} />
+            </Route>
+            <Route element={<RequireMenu menu="APP_CONFIG" />}>
+              <Route path="/app-config" element={<AppConfigPage />} />
             </Route>
             <Route element={<RequireMenu menu="PLATFORM_PLANS" />}>
               <Route path="/platform/plans" element={<PlatformPlansPage />} />

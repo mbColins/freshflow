@@ -3,7 +3,7 @@ import { useGetMeQuery } from '../services/userApi'
 import type { AppUser } from '../types/user'
 
 // Menus that belong to the platform operator, not to a business
-export const PLATFORM_MENUS = new Set(['TENANTS', 'PLATFORM_PLANS', 'ACCOUNT_REQUESTS', 'DEMO_REQUESTS'])
+export const PLATFORM_MENUS = new Set(['TENANTS', 'PLATFORM_PLANS', 'ACCOUNT_REQUESTS', 'DEMO_REQUESTS', 'APP_CONFIG'])
 
 // From the username, else the email's local part: "marcus.vance" or
 // "marcus_vance@x.com" -> "MV", "admin" -> "AD"

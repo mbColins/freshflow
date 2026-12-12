@@ -95,6 +95,11 @@ export type AppConfig = {
   // How long a one-time code stays valid, in minutes
   optExpiryTime: number | null
   smsPublicKey: string
+  // Shown to everyone before sign-in
+  supportEmail: string
+  termsUrl: string
+  maintenanceMode: boolean
+  maintenanceMessage: string
 }
 
 // Secrets are only sent when changed
@@ -107,7 +112,20 @@ export type AppConfigChanges = Partial<{
   optExpiryTime: number
   smsPrivateKey: string
   smsPublicKey: string
+  supportEmail: string
+  termsUrl: string
+  maintenanceMode: boolean
+  maintenanceMessage: string
 }>
+
+// What GET /app_config sends without signing in: no secrets, no id
+export type PublicAppConfig = {
+  otpChannels: string[]
+  supportEmail: string
+  termsUrl: string
+  maintenanceMode: boolean
+  maintenanceMessage: string
+}
 
 type RawAppConfig = {
   id?: number
@@ -117,6 +135,10 @@ type RawAppConfig = {
   appEmail?: string | null
   optExpiryTime?: number | null
   smsPublicKey?: string | null
+  supportEmail?: string | null
+  termsUrl?: string | null
+  maintenanceMode?: boolean | null
+  maintenanceMessage?: string | null
 }
 
 const CONFIG = (id: string) => ({ type: 'TenantConfig' as const, id })
@@ -224,8 +246,21 @@ export const businessSettingsApi = api.injectEndpoints({
       invalidatesTags: (_result, _error, { tenantId }) => [DOMAINS(tenantId)],
     }),
 
-    listAppConfigs: build.query<AppConfig[], void>({
+    // Public: the slice the sign-in page may show (support contact, terms, maintenance banner)
+    getPublicAppConfig: build.query<PublicAppConfig, void>({
       query: () => '/app_config',
+      transformResponse: (response: ApiResponse<Partial<PublicAppConfig> & { supportEmail?: string | null; termsUrl?: string | null; maintenanceMessage?: string | null }>) => ({
+        otpChannels: response.content?.otpChannels ?? [],
+        supportEmail: response.content?.supportEmail ?? '',
+        termsUrl: response.content?.termsUrl ?? '',
+        maintenanceMode: response.content?.maintenanceMode === true,
+        maintenanceMessage: response.content?.maintenanceMessage ?? '',
+      }),
+      providesTags: [APP],
+    }),
+    // System admin only (403 only_platform_admin): includes the mail and SMS settings
+    listAppConfigs: build.query<AppConfig[], void>({
+      query: () => '/app_config/all',
       transformResponse: (response: ApiResponse<RawAppConfig[]>) =>
         (Array.isArray(response.content) ? response.content : []).flatMap((raw) =>
           raw?.id !== undefined
@@ -238,6 +273,10 @@ export const businessSettingsApi = api.injectEndpoints({
                   appEmail: raw.appEmail ?? '',
                   optExpiryTime: raw.optExpiryTime ?? null,
                   smsPublicKey: raw.smsPublicKey ?? '',
+                  supportEmail: raw.supportEmail ?? '',
+                  termsUrl: raw.termsUrl ?? '',
+                  maintenanceMode: raw.maintenanceMode === true,
+                  maintenanceMessage: raw.maintenanceMessage ?? '',
                 },
               ]
             : [],
@@ -264,6 +303,7 @@ export const {
   useCreatePlatformSubdomainMutation,
   useRequestCustomDomainMutation,
   useDeleteDomainMutation,
+  useGetPublicAppConfigQuery,
   useListAppConfigsQuery,
   useUpdateAppConfigMutation,
 } = businessSettingsApi
