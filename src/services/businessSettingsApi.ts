@@ -95,6 +95,9 @@ export type AppConfig = {
   // How long a one-time code stays valid, in minutes
   optExpiryTime: number | null
   smsPublicKey: string
+  // The payment provider account; its key is never sent back
+  paymentApiUser: string
+  paymentBaseUrl: string
   // Shown to everyone before sign-in
   supportEmail: string
   termsUrl: string
@@ -112,6 +115,9 @@ export type AppConfigChanges = Partial<{
   optExpiryTime: number
   smsPrivateKey: string
   smsPublicKey: string
+  paymentApiKey: string
+  paymentApiUser: string
+  paymentBaseUrl: string
   supportEmail: string
   termsUrl: string
   maintenanceMode: boolean
@@ -135,6 +141,8 @@ type RawAppConfig = {
   appEmail?: string | null
   optExpiryTime?: number | null
   smsPublicKey?: string | null
+  paymentApiUser?: string | null
+  paymentBaseUrl?: string | null
   supportEmail?: string | null
   termsUrl?: string | null
   maintenanceMode?: boolean | null
@@ -273,6 +281,8 @@ export const businessSettingsApi = api.injectEndpoints({
                   appEmail: raw.appEmail ?? '',
                   optExpiryTime: raw.optExpiryTime ?? null,
                   smsPublicKey: raw.smsPublicKey ?? '',
+                  paymentApiUser: raw.paymentApiUser ?? '',
+                  paymentBaseUrl: raw.paymentBaseUrl ?? '',
                   supportEmail: raw.supportEmail ?? '',
                   termsUrl: raw.termsUrl ?? '',
                   maintenanceMode: raw.maintenanceMode === true,

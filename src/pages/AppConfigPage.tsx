@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Mail, Wrench } from 'lucide-react'
+import { CreditCard, Mail, Wrench } from 'lucide-react'
 import { fieldClass, labelClass, primaryButton } from '../components/orders/styles'
 import Panel from '../components/ui/Panel'
 import { useListAppConfigsQuery, useUpdateAppConfigMutation } from '../services/businessSettingsApi'
@@ -30,6 +30,9 @@ function AppConfigForm({ config, onToast }: { config: AppConfig; onToast: (messa
     appEmail: config.appEmail,
     optExpiryTime: config.optExpiryTime === null ? '' : String(config.optExpiryTime),
     smsPublicKey: config.smsPublicKey,
+    paymentApiUser: config.paymentApiUser,
+    paymentBaseUrl: config.paymentBaseUrl,
+    paymentApiKey: '',
     supportEmail: config.supportEmail,
     termsUrl: config.termsUrl,
     maintenanceMode: config.maintenanceMode,
@@ -45,6 +48,8 @@ function AppConfigForm({ config, onToast }: { config: AppConfig; onToast: (messa
       host: draft.host,
       appEmail: draft.appEmail,
       smsPublicKey: draft.smsPublicKey,
+      paymentApiUser: draft.paymentApiUser,
+      paymentBaseUrl: draft.paymentBaseUrl,
       supportEmail: draft.supportEmail,
       termsUrl: draft.termsUrl,
       maintenanceMode: draft.maintenanceMode,
@@ -53,10 +58,11 @@ function AppConfigForm({ config, onToast }: { config: AppConfig; onToast: (messa
       ...(draft.optExpiryTime ? { optExpiryTime: Number(draft.optExpiryTime) } : {}),
       ...(draft.emailPassword ? { emailPassword: draft.emailPassword } : {}),
       ...(draft.smsPrivateKey ? { smsPrivateKey: draft.smsPrivateKey } : {}),
+      ...(draft.paymentApiKey ? { paymentApiKey: draft.paymentApiKey } : {}),
     }
     try {
       await update({ id: config.id, changes }).unwrap()
-      setDraft({ ...draft, emailPassword: '', smsPrivateKey: '' })
+      setDraft({ ...draft, emailPassword: '', smsPrivateKey: '', paymentApiKey: '' })
       onToast(tr('Platform settings saved'))
     } catch (caught) {
       onToast(describeError(caught, 'The settings weren’t saved.'))
@@ -90,6 +96,20 @@ function AppConfigForm({ config, onToast }: { config: AppConfig; onToast: (messa
           </Field>
           <Field id="app-sms-private" label={tr('SMS private key')}>
             <input id="app-sms-private" type="password" autoComplete="new-password" placeholder={tr('Leave blank to keep it')} value={draft.smsPrivateKey} onChange={(event) => set('smsPrivateKey', event.target.value)} className={fieldClass} />
+          </Field>
+        </div>
+      </Panel>
+
+      <Panel title={tr('Payment Provider')} subtitle={tr('The account the platform collects payments with. Platform admins only')} icon={CreditCard}>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Field id="app-pay-url" label={tr('API base URL')}>
+            <input id="app-pay-url" type="url" value={draft.paymentBaseUrl} onChange={(event) => set('paymentBaseUrl', event.target.value)} className={fieldClass} />
+          </Field>
+          <Field id="app-pay-user" label={tr('API user')}>
+            <input id="app-pay-user" value={draft.paymentApiUser} onChange={(event) => set('paymentApiUser', event.target.value)} className={fieldClass} />
+          </Field>
+          <Field id="app-pay-key" label={tr('API key')}>
+            <input id="app-pay-key" type="password" autoComplete="new-password" placeholder={tr('Leave blank to keep it')} value={draft.paymentApiKey} onChange={(event) => set('paymentApiKey', event.target.value)} className={fieldClass} />
           </Field>
         </div>
       </Panel>

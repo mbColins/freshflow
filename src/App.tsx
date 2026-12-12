@@ -31,6 +31,7 @@ import ReportsPage from './pages/ReportsPage'
 import ResetPasswordPage from './pages/ResetPasswordPage'
 import ServiceDetailPage from './pages/ServiceDetailPage'
 import ServicesPage from './pages/ServicesPage'
+import AdvertisementsPage from './pages/AdvertisementsPage'
 import AppConfigPage from './pages/AppConfigPage'
 import AuditLogPage from './pages/AuditLogPage'
 import BillingPage from './pages/BillingPage'
@@ -97,6 +98,7 @@ function App() {
             </Route>
             <Route element={<RequireMenu menu="PROMOTIONS" />}>
               <Route path="/promotions" element={<PromotionsPage />} />
+              <Route path="/promotions/advertisements" element={<AdvertisementsPage />} />
             </Route>
             <Route element={<RequireMenu menu="REPORTS" />}>
               <Route path="/reports" element={<ReportsPage />} />

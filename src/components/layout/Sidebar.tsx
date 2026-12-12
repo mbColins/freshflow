@@ -101,7 +101,16 @@ const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
           { label: 'Subscription Plans', to: '/pricing/subscriptions' },
         ],
       },
-      { label: 'Promotions', menu: 'PROMOTIONS', icon: Megaphone, to: '/promotions' },
+      {
+        label: 'Promotions',
+        menu: 'PROMOTIONS',
+        icon: Megaphone,
+        to: '/promotions',
+        children: [
+          { label: 'Campaigns', to: '/promotions' },
+          { label: 'Advertisements', to: '/promotions/advertisements' },
+        ],
+      },
       { label: 'Subscription', menu: 'SETTINGS', icon: Gem, to: '/billing' },
       { label: 'Audit Log', menu: 'SETTINGS', icon: History, to: '/audit' },
       // System admin only (APP_CONFIG is a platform menu)
