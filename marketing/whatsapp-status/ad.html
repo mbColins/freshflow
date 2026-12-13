@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FreshFlow WhatsApp status ad</title>
+<style>
+  html, body { margin: 0; background: #111; height: 100%; display: flex; align-items: center; justify-content: center; }
+  canvas { height: 96vh; width: auto; aspect-ratio: 9 / 16; border-radius: 12px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// ---------- Edit these, then run render.mjs to make a new video ----------
+const BRAND = 'FreshFlow'
+const TAGLINE = 'Laundry & Pressing'
+const CTA = 'Order on WhatsApp'
+const SCENES = [
+  { head: ['Laundry day', 'again?'], sub: 'Skip it. Seriously.' },
+  { head: ['We pick up', 'at your door'], sub: 'You stay home, we do the rest' },
+  { head: ['We wash,', 'press & fold'], sub: 'Every piece cared for' },
+  { head: ['Delivered', 'fresh.'], sub: 'Fresh clothes, zero stress' },
+]
+const SCENE_SECONDS = 3
+// -------------------------------------------------------------------------
+
+const W = 1080, H = 1920
+const DURATION = SCENES.length * SCENE_SECONDS
+const canvas = document.getElementById('c')
+const ctx = canvas.getContext('2d')
+const FONT = 'system-ui, "Segoe UI", Roboto, Arial, sans-serif'
+const C = { blue: '#2a78d6', deep: '#0b2f66', sun: '#ffd166', white: '#ffffff', green: '#25d366', mint: '#bfe3ff' }
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
+const span = (t, a, b) => clamp((t - a) / (b - a))
+const easeOut = (x) => 1 - Math.pow(1 - x, 3)
+const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2)
+const back = (x) => { const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2) }
+const rand = (i, s) => { const x = Math.sin(i * 12.9898 + s * 78.233) * 43758.5453; return x - Math.floor(x) }
+
+function background(t) {
+  const g = ctx.createLinearGradient(0, 0, 0, H)
+  g.addColorStop(0, C.blue)
+  g.addColorStop(1, C.deep)
+  ctx.fillStyle = g
+  ctx.fillRect(0, 0, W, H)
+  // Slow glow that drifts
+  const gx = W * (0.3 + 0.4 * (0.5 + 0.5 * Math.sin(t * 0.5)))
+  const glow = ctx.createRadialGradient(gx, 700, 0, gx, 700, 700)
+  glow.addColorStop(0, 'rgba(255,255,255,0.18)')
+  glow.addColorStop(1, 'rgba(255,255,255,0)')
+  ctx.fillStyle = glow
+  ctx.fillRect(0, 0, W, H)
+  // Bubbles rise the whole time
+  for (let i = 0; i < 30; i += 1) {
+    const r = 12 + rand(i, 1) * 46
+    const speed = 60 + rand(i, 2) * 140
+    const travel = H + r * 2
+    const y = H + r - ((t * speed + rand(i, 3) * travel) % travel)
+    const x = rand(i, 4) * W + Math.sin(t * 1.4 + i) * 22
+    ctx.fillStyle = 'rgba(255,255,255,0.10)'
+    ctx.strokeStyle = 'rgba(255,255,255,0.35)'
+    ctx.lineWidth = 3
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke()
+    ctx.fillStyle = 'rgba(255,255,255,0.5)'
+    ctx.beginPath(); ctx.arc(x - r * 0.35, y - r * 0.35, r * 0.17, 0, Math.PI * 2); ctx.fill()
+  }
+}
+
+function text(lines, x, y, size, weight, color, alpha = 1, lift = 0, line = 1.12) {
+  ctx.save()
+  ctx.globalAlpha = clamp(alpha)
+  ctx.fillStyle = color
+  ctx.font = `${weight} ${size}px ${FONT}`
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'alphabetic'
+  ;[].concat(lines).forEach((l, i) => ctx.fillText(l, x, y + lift + i * size * line))
+  ctx.restore()
+}
+
+function brandBar(t) {
+  const a = easeOut(span(t, 0.1, 0.8))
+  ctx.save()
+  ctx.globalAlpha = a
+  // Mark: a washing drum
+  ctx.translate(W / 2 - 205, 330)
+  ctx.fillStyle = C.white
+  ctx.beginPath(); ctx.arc(0, 0, 36, 0, Math.PI * 2); ctx.fill()
+  ctx.fillStyle = C.blue
+  ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.fill()
+  ctx.strokeStyle = C.white; ctx.lineWidth = 5
+  ctx.beginPath()
+  for (let x = -22; x <= 22; x += 2) ctx.lineTo(x, 4 + Math.sin(x * 0.28 + t * 4) * 6)
+  ctx.stroke()
+  ctx.restore()
+  text(BRAND, W / 2 + 40, 350, 64, 800, C.white, a)
+  text(TAGLINE.toUpperCase(), W / 2, 404, 26, 600, C.mint, a * 0.9)
+}
+
+function shirtPath(s) {
+  ctx.beginPath()
+  ctx.moveTo(-0.25 * s, -0.5 * s)
+  ctx.lineTo(-0.5 * s, -0.3 * s)
+  ctx.lineTo(-0.38 * s, -0.08 * s)
+  ctx.lineTo(-0.28 * s, -0.16 * s)
+  ctx.lineTo(-0.28 * s, 0.5 * s)
+  ctx.lineTo(0.28 * s, 0.5 * s)
+  ctx.lineTo(0.28 * s, -0.16 * s)
+  ctx.lineTo(0.38 * s, -0.08 * s)
+  ctx.lineTo(0.5 * s, -0.3 * s)
+  ctx.lineTo(0.25 * s, -0.5 * s)
+  ctx.quadraticCurveTo(0, -0.34 * s, -0.25 * s, -0.5 * s)
+  ctx.closePath()
+}
+
+function shirt(x, y, s, rot, fill) {
+  ctx.save()
+  ctx.translate(x, y); ctx.rotate(rot)
+  shirtPath(s)
+  ctx.fillStyle = fill
+  ctx.shadowColor = 'rgba(0,0,0,0.25)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 10
+  ctx.fill()
+  ctx.restore()
+}
+
+function sparkle(x, y, r, a, rot = 0) {
+  if (a <= 0) return
+  ctx.save()
+  ctx.translate(x, y); ctx.rotate(rot); ctx.globalAlpha = clamp(a)
+  ctx.fillStyle = C.white
+  ctx.beginPath()
+  for (let i = 0; i < 8; i += 1) {
+    const rr = i % 2 === 0 ? r : r * 0.22
+    const ang = (i / 8) * Math.PI * 2
+    ctx.lineTo(Math.sin(ang) * rr, -Math.cos(ang) * rr)
+  }
+  ctx.closePath(); ctx.fill()
+  ctx.restore()
+}
+
+// Scene 1: a pile of shirts pops up, with a question mark
+function iconPile(lt) {
+  const cx = W / 2, cy = 1030
+  const fills = [C.white, C.sun, C.mint]
+  const spots = [[-190, 40, -0.28], [190, 60, 0.3], [0, -40, 0.02]]
+  spots.forEach(([dx, dy, rot], i) => {
+    const k = back(span(lt, 0.5 + i * 0.18, 1.1 + i * 0.18))
+    const bob = Math.sin(lt * 3 + i) * 8
+    shirt(cx + dx, cy + dy + bob, 430 * k, rot + Math.sin(lt * 2 + i) * 0.04, fills[i])
+  })
+}
+
+// Scene 2: a delivery van drives in
+function wheel(x, y, r, spin) {
+  ctx.save()
+  ctx.translate(x, y); ctx.rotate(spin)
+  ctx.fillStyle = '#10243e'; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill()
+  ctx.fillStyle = '#cfd8e6'; ctx.beginPath(); ctx.arc(0, 0, r * 0.5, 0, Math.PI * 2); ctx.fill()
+  ctx.strokeStyle = '#10243e'; ctx.lineWidth = 6
+  for (let i = 0; i < 4; i += 1) { ctx.rotate(Math.PI / 4); ctx.beginPath(); ctx.moveTo(-r * 0.5, 0); ctx.lineTo(r * 0.5, 0); ctx.stroke() }
+  ctx.restore()
+}
+function iconVan(lt) {
+  const road = 1190
+  // Road and dashes streaming past
+  ctx.fillStyle = 'rgba(8,30,66,0.55)'
+  ctx.fillRect(0, road, W, 120)
+  ctx.fillStyle = 'rgba(255,255,255,0.7)'
+  for (let i = -1; i < 9; i += 1) ctx.fillRect(((i * 160 - lt * 520) % 1440 + 1440) % 1440 - 180, road + 56, 90, 10)
+  const arrive = easeOut(span(lt, 0.2, 1.4))
+  const x = -520 + arrive * (W / 2 + 520) + Math.sin(lt * 14) * (1 - arrive) * 2
+  const y = road + 30 + Math.sin(lt * 18) * 3 * (1 - arrive * 0.6)
+  ctx.save()
+  ctx.translate(x, y)
+  // Body
+  ctx.fillStyle = C.white
+  ctx.beginPath(); ctx.roundRect(-250, -300, 360, 270, 28); ctx.fill()
+  // Cab
+  ctx.fillStyle = C.sun
+  ctx.beginPath()
+  ctx.moveTo(110, -300); ctx.lineTo(210, -300); ctx.quadraticCurveTo(250, -300, 270, -250); ctx.lineTo(310, -150); ctx.lineTo(310, -30); ctx.lineTo(110, -30); ctx.closePath(); ctx.fill()
+  ctx.fillStyle = '#cfe8ff'
+  ctx.beginPath(); ctx.moveTo(150, -270); ctx.lineTo(205, -270); ctx.quadraticCurveTo(225, -268, 238, -240); ctx.lineTo(262, -170); ctx.lineTo(150, -170); ctx.closePath(); ctx.fill()
+  // Logo on the body
+  ctx.fillStyle = C.blue
+  ctx.beginPath(); ctx.arc(-70, -165, 62, 0, Math.PI * 2); ctx.fill()
+  ctx.save(); ctx.translate(-70, -165); shirtPath(100); ctx.fillStyle = C.white; ctx.fill(); ctx.restore()
+  // Wheels
+  const spin = lt * 14 * (1 - arrive * 0.85)
+  wheel(-130, -10, 52, spin)
+  wheel(200, -10, 52, spin)
+  ctx.restore()
+  // Speed lines while it moves
+  const fast = 1 - arrive
+  for (let i = 0; i < 5; i += 1) {
+    ctx.fillStyle = `rgba(255,255,255,${0.5 * fast})`
+    ctx.fillRect(x - 300 - i * 70, road - 230 + i * 48, 160 + rand(i, 9) * 120, 8)
+  }
+  // Pin with a house, so it reads as "at your door"
+  const pin = back(span(lt, 1.5, 2.1))
+  ctx.save(); ctx.translate(W / 2, 800); ctx.scale(pin, pin)
+  ctx.fillStyle = C.green
+  ctx.beginPath(); ctx.arc(0, 0, 70, Math.PI, 0); ctx.lineTo(0, 120); ctx.closePath(); ctx.fill()
+  ctx.fillStyle = C.white
+  ctx.beginPath(); ctx.moveTo(-34, 6); ctx.lineTo(0, -32); ctx.lineTo(34, 6); ctx.lineTo(24, 6); ctx.lineTo(24, 34); ctx.lineTo(-24, 34); ctx.lineTo(-24, 6); ctx.closePath(); ctx.fill()
+  ctx.restore()
+}
+
+// Scene 3: a washing machine with a spinning drum
+function iconWasher(lt) {
+  const cx = W / 2, cy = 1070
+  const k = back(span(lt, 0.2, 0.9))
+  ctx.save()
+  ctx.translate(cx, cy); ctx.scale(k, k)
+  ctx.shadowColor = 'rgba(0,0,0,0.3)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 20
+  ctx.fillStyle = C.white
+  ctx.beginPath(); ctx.roundRect(-270, -330, 540, 660, 46); ctx.fill()
+  ctx.shadowColor = 'transparent'
+  // Control strip
+  ctx.fillStyle = '#e3ecf8'
+  ctx.beginPath(); ctx.roundRect(-270, -330, 540, 120, [46, 46, 0, 0]); ctx.fill()
+  ctx.fillStyle = C.blue
+  ctx.beginPath(); ctx.arc(-190, -270, 30, 0, Math.PI * 2); ctx.fill()
+  ctx.fillStyle = C.green
+  ctx.beginPath(); ctx.arc(200, -270, 14 + Math.sin(lt * 6) * 2, 0, Math.PI * 2); ctx.fill()
+  ctx.fillStyle = '#b9c8de'
+  ctx.beginPath(); ctx.roundRect(-110, -285, 220, 30, 15); ctx.fill()
+  // Door
+  ctx.translate(0, 50)
+  ctx.fillStyle = '#c9d6ea'
+  ctx.beginPath(); ctx.arc(0, 0, 205, 0, Math.PI * 2); ctx.fill()
+  ctx.save()
+  ctx.beginPath(); ctx.arc(0, 0, 172, 0, Math.PI * 2); ctx.clip()
+  ctx.fillStyle = '#0d3a78'; ctx.fillRect(-180, -180, 360, 360)
+  // Water
+  const level = 60 - easeOut(span(lt, 0.8, 1.8)) * 150
+  ctx.fillStyle = '#4aa3ff'
+  ctx.beginPath(); ctx.moveTo(-180, 180)
+  for (let x = -180; x <= 180; x += 6) ctx.lineTo(x, level + Math.sin(x * 0.04 + lt * 6) * 12)
+  ctx.lineTo(180, 180); ctx.closePath(); ctx.fill()
+  // Tumbling clothes
+  const spin = lt * 5
+  ;[[0, C.white], [2.1, C.sun], [4.2, C.mint]].forEach(([ph, fill]) => {
+    ctx.save(); ctx.rotate(spin + ph); ctx.translate(86, 0); ctx.rotate(-(spin + ph) * 1.3)
+    shirtPath(90); ctx.fillStyle = fill; ctx.fill(); ctx.restore()
+  })
+  // Suds
+  for (let i = 0; i < 9; i += 1) {
+    const by = 150 - ((lt * 80 + rand(i, 5) * 300) % 300)
+    ctx.fillStyle = 'rgba(255,255,255,0.45)'
+    ctx.beginPath(); ctx.arc(-120 + rand(i, 6) * 240, by, 8 + rand(i, 7) * 12, 0, Math.PI * 2); ctx.fill()
+  }
+  ctx.restore()
+  // Glass shine
+  ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 12; ctx.lineCap = 'round'
+  ctx.beginPath(); ctx.arc(0, 0, 150, Math.PI * 1.1, Math.PI * 1.4); ctx.stroke()
+  ctx.restore()
+  // Pressed and folded: a fold of shirt slides in beside the machine at the end
+  const fold = easeOut(span(lt, 1.9, 2.6))
+  sparkle(cx - 330, cy - 220, 46 * fold, fold * (0.6 + 0.4 * Math.sin(lt * 8)), lt)
+  sparkle(cx + 340, cy - 120, 36 * fold, fold * (0.6 + 0.4 * Math.sin(lt * 8 + 2)), -lt)
+  sparkle(cx + 300, cy + 280, 52 * fold, fold * (0.6 + 0.4 * Math.sin(lt * 8 + 4)), lt * 0.7)
+}
+
+// Scene 4: a fresh shirt on a hanger, swaying, with sparkles
+function iconHanger(lt) {
+  const cx = W / 2, top = 740
+  const drop = easeOut(span(lt, 0.2, 1))
+  const sway = Math.sin(lt * 2.4) * 0.07 * (1 - 0.3 * span(lt, 0, 3))
+  ctx.save()
+  ctx.translate(cx, top - (1 - drop) * 500); ctx.rotate(sway)
+  // Hook and bar
+  ctx.strokeStyle = C.white; ctx.lineWidth = 14; ctx.lineCap = 'round'
+  ctx.beginPath(); ctx.moveTo(0, 130); ctx.lineTo(0, 100); ctx.arc(0, 58, 42, Math.PI / 2, -Math.PI * 0.1, false); ctx.stroke()
+  ctx.beginPath(); ctx.moveTo(0, 130); ctx.lineTo(-210, 215); ctx.lineTo(210, 215); ctx.closePath(); ctx.stroke()
+  ctx.translate(0, 350)
+  shirt(0, 0, 440, 0, C.white)
+  // Shirt details
+  ctx.fillStyle = C.blue
+  ctx.beginPath(); ctx.arc(0, -20, 16, 0, Math.PI * 2); ctx.arc(0, 50, 16, 0, Math.PI * 2); ctx.arc(0, 120, 16, 0, Math.PI * 2); ctx.fill()
+  ctx.restore()
+  ;[[-330, 880, 60, 0], [340, 800, 44, 0.7], [-260, 1300, 38, 1.3], [320, 1260, 64, 1.9], [0, 700, 34, 2.4]].forEach(([x, y, r, ph], i) => {
+    const a = span(lt, 0.9 + ph * 0.12, 1.3 + ph * 0.12) * (0.55 + 0.45 * Math.sin(lt * 5 + ph * 3))
+    sparkle(cx + x, y, r * (0.8 + 0.2 * Math.sin(lt * 5 + i)), a, lt * 0.8)
+  })
+}
+
+function cta(lt) {
+  const k = back(span(lt, 1.5, 2.2))
+  if (k <= 0) return
+  const pulse = 1 + Math.sin(lt * 6) * 0.025
+  ctx.save()
+  ctx.translate(W / 2, 1500); ctx.scale(k * pulse, k * pulse)
+  ctx.shadowColor = 'rgba(0,0,0,0.3)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 12
+  ctx.fillStyle = C.green
+  ctx.beginPath(); ctx.roundRect(-330, -70, 660, 140, 70); ctx.fill()
+  ctx.shadowColor = 'transparent'
+  // Chat bubble mark
+  ctx.fillStyle = C.white
+  ctx.beginPath(); ctx.arc(-240, 0, 40, 0, Math.PI * 2); ctx.fill()
+  ctx.beginPath(); ctx.moveTo(-268, 32); ctx.lineTo(-290, 62); ctx.lineTo(-250, 44); ctx.closePath(); ctx.fill()
+  ctx.fillStyle = C.green
+  ctx.beginPath(); ctx.arc(-240, 0, 24, 0, Math.PI * 2); ctx.fill()
+  ctx.fillStyle = C.white
+  ctx.beginPath(); ctx.arc(-240, 0, 12, 0, Math.PI * 2); ctx.fill()
+  ctx.restore()
+  text(CTA, W / 2 + 50, 1500 + 22, 50, 800, C.white, k, 0)
+}
+
+const ICONS = [iconPile, iconVan, iconWasher, iconHanger]
+
+function scene(i, lt, isLast) {
+  const sc = SCENES[i]
+  const inA = easeOut(span(lt, 0, 0.6))
+  const outA = isLast ? 1 : 1 - easeInOut(span(lt, SCENE_SECONDS - 0.35, SCENE_SECONDS))
+  const a = inA * outA
+  ctx.save()
+  ctx.globalAlpha = clamp(a)
+  // Headline words rise in one line at a time
+  sc.head.forEach((line, n) => {
+    const k = easeOut(span(lt, 0.15 + n * 0.18, 0.75 + n * 0.18))
+    text(line, W / 2, 560 + n * 112, 108, 900, C.white, k * outA, (1 - k) * 70)
+  })
+  ICONS[i](lt)
+  const subK = easeOut(span(lt, 1.0, 1.6))
+  text(sc.sub, W / 2, isLast ? 1370 : 1440, 44, 600, C.mint, subK * outA, (1 - subK) * 30)
+  if (isLast) cta(lt)
+  ctx.restore()
+}
+
+// One frame of the ad at time t seconds
+function draw(t, { loop = false } = {}) {
+  t = clamp(t, 0, DURATION - 0.001)
+  background(t)
+  brandBar(t)
+  const i = Math.min(SCENES.length - 1, Math.floor(t / SCENE_SECONDS))
+  const lt = t - i * SCENE_SECONDS
+  scene(i, lt, i === SCENES.length - 1)
+  // Previous scene fades out while the next fades in
+  if (i > 0 && lt < 0.35) { /* the outgoing scene is already faded by its own tail */ }
+  // Fade in at the very start so the first frame isn't abrupt
+  const intro = 1 - easeOut(span(t, 0, 0.35))
+  // For looping files: fade out so the restart is seamless
+  const outro = loop ? easeInOut(span(t, DURATION - 0.4, DURATION)) : 0
+  if (outro > 0) { ctx.fillStyle = `rgba(11,47,102,${outro})`; ctx.fillRect(0, 0, W, H) }
+  if (intro > 0) { ctx.fillStyle = `rgba(11,47,102,${intro})`; ctx.fillRect(0, 0, W, H) }
+}
+
+window.draw = draw
+window.DURATION = DURATION
+draw(0)
+
+// Preview in the browser: loops. render.mjs uses window.draw directly
+if (!new URLSearchParams(location.search).has('still')) {
+  const start = performance.now()
+  const tick = (now) => { draw(((now - start) / 1000) % DURATION); requestAnimationFrame(tick) }
+  requestAnimationFrame(tick)
+}
+</script>
+</body>
+</html>

@@ -3,6 +3,7 @@ import { Check, Ellipsis, RotateCcw } from 'lucide-react'
 import { ConfirmDialog } from '../components/orders/OrderDialogs'
 import type { ConfirmRequest } from '../components/orders/OrderDialogs'
 import { iconButton, primaryButton, secondaryButton } from '../components/orders/styles'
+import SubscriptionPayDialog from '../components/billing/SubscriptionPayDialog'
 import Badge from '../components/ui/Badge'
 import type { BadgeTone } from '../components/ui/Badge'
 import Menu, { MenuItem } from '../components/ui/Menu'
@@ -10,6 +11,7 @@ import { PLATFORM_MODULES } from '../constants/platformPlans'
 import useCurrentUser from '../hooks/useCurrentUser'
 import { usePlatformPlansQuery } from '../hooks/usePlatformPlans'
 import {
+  useGetCurrentSubscriptionQuery,
   useListSubscriptionsQuery,
   useSetSubscriptionStatusMutation,
   useSubscribeMutation,
@@ -33,6 +35,7 @@ const STATUS: Record<SubscriptionStatus, { label: string; tone: BadgeTone }> = {
   EXPIRED: { label: 'Expired', tone: 'danger' },
   PAST_DUE: { label: 'Past due', tone: 'danger' },
   CANCELLED: { label: 'Cancelled', tone: 'neutral' },
+  PENDING_PAYMENT: { label: 'Awaiting payment', tone: 'warning' },
 }
 
 // The statuses a platform admin can set directly
@@ -44,15 +47,18 @@ const failure = (error: unknown, rejected: string) =>
 const formatDate = (iso: string) =>
   iso ? new Date(`${iso.slice(0, 10)}T00:00:00`).toLocaleDateString(undefined, { dateStyle: 'medium' }) : '—'
 
-// What subscribing will do, so the owner knows before confirming
+// What subscribing will do, so the owner knows before confirming. Only the very first subscription
+// is free (a trial); every later one is paid by mobile money before it starts
 function outcome(plan: PlatformPlan, running: Subscription | undefined, everSubscribed: boolean) {
-  if (running) {
-    const ends = formatDate(running.status === 'TRIAL' ? running.trialEndsAt : running.endsAt)
-    return `${plan.name} starts when your current ${STATUS[running.status].label.toLowerCase()} period ends on ${ends}. Nothing changes until then.`
+  const price = formatXaf(plan.monthlyPrice)
+  if (everSubscribed) {
+    if (running) {
+      const ends = formatDate(running.status === 'TRIAL' ? running.trialEndsAt : running.endsAt)
+      return `${plan.name} costs ${price} a month, paid by mobile money on the next step. Once paid, it starts when your current ${STATUS[running.status].label.toLowerCase()} period ends on ${ends}.`
+    }
+    return `${plan.name} costs ${price} a month, paid by mobile money on the next step. It starts as soon as the payment is confirmed.`
   }
-  return everSubscribed
-    ? `${plan.name} starts today at ${formatXaf(plan.monthlyPrice)} a month.`
-    : plan.trialPeriodDays > 0
+  return plan.trialPeriodDays > 0
       ? `${plan.name} starts today with a ${plan.trialPeriodDays}-day trial.`
       : `${plan.name} starts today.`
 }
@@ -63,17 +69,25 @@ function BillingPage() {
   const { user, isPlatformAdmin } = useCurrentUser()
   const isOwner = user?.userType === 'TENANT'
   const subscriptions = useListSubscriptionsQuery(HISTORY)
+  // What waits for payment comes from here. A platform admin has no business of their own (403)
+  const current = useGetCurrentSubscriptionQuery(undefined, { skip: !isOwner })
   const history = subscriptions.data?.items ?? NO_SUBSCRIPTIONS
   const plansQuery = usePlatformPlansQuery()
   const plans = (plansQuery.data?.items ?? NO_PLANS).filter(({ active }) => active)
   const [subscribe, { isLoading: subscribing }] = useSubscribeMutation()
   const [setStatus] = useSetSubscriptionStatusMutation()
   const [confirm, setConfirm] = useState<ConfirmRequest | null>(null)
+  // What is being paid, kept after it succeeds so the dialog can say so before it closes
+  const [paying, setPaying] = useState<{ id: string; planName: string } | null>(null)
   const [toast, setToast] = useState<string | null>(null)
 
   const running = history.find(({ status }) => status === 'TRIAL' || status === 'ACTIVE')
   const scheduled = history.find(({ status }) => status === 'SCHEDULED')
-  const expired = !running && history.length > 0
+  // Chosen but not paid: it has no dates and grants nothing yet
+  const pending = current.data?.awaitingPayment ?? null
+  const everSubscribed = history.some(({ status }) => status !== 'PENDING_PAYMENT')
+  const expired = !running && everSubscribed
+  const pendingPlan = plans.find(({ code }) => code === pending?.plan)
   const runningPlan = plans.find(({ code }) => code === running?.plan)
 
   useEffect(() => {
@@ -85,11 +99,16 @@ function BillingPage() {
   function requestSubscribe(plan: PlatformPlan) {
     setConfirm({
       title: `Subscribe to ${plan.name}?`,
-      body: outcome(plan, running, history.length > 0),
-      confirmLabel: running ? 'Schedule Plan' : 'Subscribe',
+      body: outcome(plan, running, everSubscribed),
+      confirmLabel: everSubscribed ? 'Continue to Payment' : 'Subscribe',
       onConfirm: async () => {
         try {
-          await subscribe({ plan: plan.code }).unwrap()
+          const result = await subscribe({ plan: plan.code }).unwrap()
+          if (result.status === 'PENDING_PAYMENT' && result.id) {
+            // Chosen, not active yet: go straight to paying for it
+            setPaying({ id: result.id, planName: plan.name })
+            return
+          }
           setToast(running ? `${plan.name} scheduled` : `Subscribed to ${plan.name}`)
         } catch (error) {
           setToast(failure(error, `Couldn’t subscribe to ${plan.name}.`))
@@ -159,6 +178,26 @@ function BillingPage() {
             )}
           </section>
         )
+      )}
+
+      {!isPlatformAdmin && pending && (
+        <section className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white p-4 ring-2 ring-warning/60" aria-label={tr('Payment due')}>
+          <div>
+            <p className="flex flex-wrap items-center gap-2 text-sm font-bold text-ink">
+              {pendingPlan?.name ?? pending.plan}
+              <Badge tone={STATUS.PENDING_PAYMENT.tone}>{STATUS.PENDING_PAYMENT.label}</Badge>
+            </p>
+            <p className="mt-1 text-xs text-muted">
+              {tr('This plan starts as soon as it is paid.')}
+              {pendingPlan && ` ${formatXaf(pendingPlan.monthlyPrice)} ${tr('a month')}.`}
+            </p>
+          </div>
+          {isOwner && (
+            <button type="button" onClick={() => setPaying({ id: pending.id, planName: pendingPlan?.name ?? pending.plan })} className={primaryButton}>
+              {tr('Pay with mobile money')}
+            </button>
+          )}
+        </section>
       )}
 
       {!isPlatformAdmin && (
@@ -293,6 +332,17 @@ function BillingPage() {
         </p>
       )}
       {confirm && <ConfirmDialog request={confirm} onClose={() => setConfirm(null)} />}
+      {paying && (
+        <SubscriptionPayDialog
+          subscriptionId={paying.id}
+          planName={paying.planName}
+          // Paid, yet still listed as unpaid once the data has reloaded
+          stillAwaiting={current.data?.awaitingPayment?.id === paying.id && !current.isFetching}
+          onClose={() => setPaying(null)}
+          onPaid={() => setToast(tr('Payment received. Your subscription is active.'))}
+          onStale={() => void current.refetch()}
+        />
+      )}
     </>
   )
 }

@@ -87,16 +87,14 @@ type RawDomain = {
 
 export type AppConfig = {
   id: number
-  // The SMTP account the platform sends mail from
-  email: string
+  // The SMTP account (email) and the payment API user and key are stored encrypted and never read
+  // back: they can only be replaced, see AppConfigChanges
   host: string
   port: number | null
   appEmail: string
   // How long a one-time code stays valid, in minutes
   optExpiryTime: number | null
   smsPublicKey: string
-  // The payment provider account; its key is never sent back
-  paymentApiUser: string
   paymentBaseUrl: string
   // Shown to everyone before sign-in
   supportEmail: string
@@ -135,13 +133,11 @@ export type PublicAppConfig = {
 
 type RawAppConfig = {
   id?: number
-  email?: string | null
   host?: string | null
   port?: number | null
   appEmail?: string | null
   optExpiryTime?: number | null
   smsPublicKey?: string | null
-  paymentApiUser?: string | null
   paymentBaseUrl?: string | null
   supportEmail?: string | null
   termsUrl?: string | null
@@ -275,13 +271,11 @@ export const businessSettingsApi = api.injectEndpoints({
             ? [
                 {
                   id: raw.id,
-                  email: raw.email ?? '',
                   host: raw.host ?? '',
                   port: raw.port ?? null,
                   appEmail: raw.appEmail ?? '',
                   optExpiryTime: raw.optExpiryTime ?? null,
                   smsPublicKey: raw.smsPublicKey ?? '',
-                  paymentApiUser: raw.paymentApiUser ?? '',
                   paymentBaseUrl: raw.paymentBaseUrl ?? '',
                   supportEmail: raw.supportEmail ?? '',
                   termsUrl: raw.termsUrl ?? '',

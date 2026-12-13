@@ -24,13 +24,14 @@ function Field({ id, label, children }: { id: string; label: string; children: R
 function AppConfigForm({ config, onToast }: { config: AppConfig; onToast: (message: string) => void }) {
   const [update, { isLoading }] = useUpdateAppConfigMutation()
   const [draft, setDraft] = useState({
-    email: config.email,
+    // Stored encrypted, so these start blank and are only sent when typed
+    email: '',
     host: config.host,
     port: config.port === null ? '' : String(config.port),
     appEmail: config.appEmail,
     optExpiryTime: config.optExpiryTime === null ? '' : String(config.optExpiryTime),
     smsPublicKey: config.smsPublicKey,
-    paymentApiUser: config.paymentApiUser,
+    paymentApiUser: '',
     paymentBaseUrl: config.paymentBaseUrl,
     paymentApiKey: '',
     supportEmail: config.supportEmail,
@@ -44,16 +45,16 @@ function AppConfigForm({ config, onToast }: { config: AppConfig; onToast: (messa
 
   async function handleSave() {
     const changes: AppConfigChanges = {
-      email: draft.email,
       host: draft.host,
       appEmail: draft.appEmail,
       smsPublicKey: draft.smsPublicKey,
-      paymentApiUser: draft.paymentApiUser,
       paymentBaseUrl: draft.paymentBaseUrl,
       supportEmail: draft.supportEmail,
       termsUrl: draft.termsUrl,
       maintenanceMode: draft.maintenanceMode,
       maintenanceMessage: draft.maintenanceMessage,
+      ...(draft.email ? { email: draft.email } : {}),
+      ...(draft.paymentApiUser ? { paymentApiUser: draft.paymentApiUser } : {}),
       ...(draft.port ? { port: Number(draft.port) } : {}),
       ...(draft.optExpiryTime ? { optExpiryTime: Number(draft.optExpiryTime) } : {}),
       ...(draft.emailPassword ? { emailPassword: draft.emailPassword } : {}),
@@ -62,7 +63,7 @@ function AppConfigForm({ config, onToast }: { config: AppConfig; onToast: (messa
     }
     try {
       await update({ id: config.id, changes }).unwrap()
-      setDraft({ ...draft, emailPassword: '', smsPrivateKey: '', paymentApiKey: '' })
+      setDraft({ ...draft, email: '', paymentApiUser: '', emailPassword: '', smsPrivateKey: '', paymentApiKey: '' })
       onToast(tr('Platform settings saved'))
     } catch (caught) {
       onToast(describeError(caught, 'The settings weren’t saved.'))
@@ -74,7 +75,7 @@ function AppConfigForm({ config, onToast }: { config: AppConfig; onToast: (messa
       <Panel title={tr('Platform Mail & SMS')} subtitle={tr('The account the platform sends from. Platform admins only')} icon={Mail}>
         <div className="grid gap-3 sm:grid-cols-2">
           <Field id="app-email" label={tr('Mail account')}>
-            <input id="app-email" value={draft.email} onChange={(event) => set('email', event.target.value)} className={fieldClass} />
+            <input id="app-email" autoComplete="off" placeholder={tr('Leave blank to keep it')} value={draft.email} onChange={(event) => set('email', event.target.value)} className={fieldClass} />
           </Field>
           <Field id="app-password" label={tr('Mail password')}>
             <input id="app-password" type="password" autoComplete="new-password" placeholder={tr('Leave blank to keep it')} value={draft.emailPassword} onChange={(event) => set('emailPassword', event.target.value)} className={fieldClass} />
@@ -106,7 +107,7 @@ function AppConfigForm({ config, onToast }: { config: AppConfig; onToast: (messa
             <input id="app-pay-url" type="url" value={draft.paymentBaseUrl} onChange={(event) => set('paymentBaseUrl', event.target.value)} className={fieldClass} />
           </Field>
           <Field id="app-pay-user" label={tr('API user')}>
-            <input id="app-pay-user" value={draft.paymentApiUser} onChange={(event) => set('paymentApiUser', event.target.value)} className={fieldClass} />
+            <input id="app-pay-user" autoComplete="off" placeholder={tr('Leave blank to keep it')} value={draft.paymentApiUser} onChange={(event) => set('paymentApiUser', event.target.value)} className={fieldClass} />
           </Field>
           <Field id="app-pay-key" label={tr('API key')}>
             <input id="app-pay-key" type="password" autoComplete="new-password" placeholder={tr('Leave blank to keep it')} value={draft.paymentApiKey} onChange={(event) => set('paymentApiKey', event.target.value)} className={fieldClass} />
